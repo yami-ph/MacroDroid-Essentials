@@ -15,6 +15,12 @@ All five complete `.macro` exports have passed the current MacroDroid macro vali
 
 The controllers are installed before their dependent automations so the user can control the master and notification switches before enabling the monitors.
 
+## Security Monitor email setup
+
+The reusable failed-login HTML body is maintained separately at [the security-alert email template](templates/failed-login-security-alert.html). Follow the [Gmail SMTP and security-alert email setup guide](EMAIL-SETUP.md) to configure the sender, recipient alias, SMTP authentication, public-IP lookup and photo attachment.
+
+The documented Gmail example (`smtp.gmail.com:587`, STARTTLS enabled) was confirmed working by the maintainer on one device. Do not copy personal account addresses or credentials into distributable exports. The HTML body includes a clickable map link; verify the link and attached photo independently with a harmless test email.
+
 ## Current macro dependency map
 
 | Macro | Category | Reads | Writes | Device status |
