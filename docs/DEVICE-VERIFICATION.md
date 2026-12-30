@@ -57,3 +57,21 @@ This is a single-device verification, not broad compatibility certification. Res
 **Result:** Passed for this existing Integer variable and this Add-import flow. The test confirms that this import did not remove or change the tested global's value.
 
 **Limitations:** This does not establish behavior for **Clear Existing and Import All**, other variable types, new-variable creation, name/type conflicts, other MacroDroid versions or every import scenario. The test is not a reason to skip a backup or conflict review. Keep automatic overwrite disabled and preserve the existing manual global-review step.
+
+## Gmail SMTP delivery — 2026-12-30
+
+**Device context:** Project maintainer's Xiaomi/Redmi Android 16 device. The account address and App Password are intentionally not recorded.
+
+| Check | Observed result |
+|---|---|
+| SMTP host | `smtp.gmail.com` |
+| Port | `587` |
+| Connection security | STARTTLS enabled |
+| SMTP authentication | Enabled |
+| Password method | Google App Password |
+| Test email delivery | Confirmed successful by the device owner |
+| Recipient alias pattern | Gmail plus-addressing (for example, `username+macrodroid@gmail.com`) |
+
+**Result:** Passed for this Gmail account and device configuration.
+
+**Limitations:** This verifies SMTP delivery only. It does not certify other Gmail accounts, providers, networks or MacroDroid versions. HTML rendering, Magic Text substitution, map-link navigation and photo attachment must be checked separately. Do not record or publish the sender's actual address, recipient address or App Password in repository files.
