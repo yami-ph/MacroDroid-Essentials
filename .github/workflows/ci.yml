@@ -45,6 +45,7 @@ jobs:
           python -m json.tool config/capabilities.json
           python -m json.tool config/app-configuration.json
           python -m json.tool config/global-variables.json
+          python -m json.tool config/integrations.json
 
       - name: Check shell script syntax
         run: |
