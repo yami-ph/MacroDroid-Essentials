@@ -256,8 +256,23 @@
     }
   ],
   "releaseBlockers": [
-    "Verify actual global-variable import behavior with a backup and a controlled disposable-variable test before distributing any importable globals package.",
+    "Expand global-variable preservation testing across additional variable types and supported MacroDroid import paths before distributing an importable globals package.",
     "Decide whether reserved globals remain in the shared contract or are assigned to future modules.",
     "Import and safely inspect the corrected Security Monitor on-device; do not induce failed unlock attempts."
-  ]
+  ],
+  "globalVariableImportVerification": {
+    "date": "2026-12-30",
+    "device": "Xiaomi/Redmi Android 16",
+    "importMethod": "Add",
+    "archive": "ZIP containing 9 macros",
+    "disposableVariable": {
+      "name": "g_test_import_preserve",
+      "type": "Integer",
+      "valueBefore": 731942,
+      "valueAfter": 731942,
+      "presentAfterImport": true
+    },
+    "result": "passed",
+    "scope": "The existing disposable Integer global remained present with the same value after this Add import. This does not verify Clear Existing and Import All, other variable types, other MacroDroid versions or every import path."
+  }
 }
