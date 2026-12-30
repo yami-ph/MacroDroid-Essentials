@@ -1,7 +1,6 @@
 {
   "schemaVersion": 1,
   "product": "MacroDroid Essentials",
-  "targetMacroDroid": "6.4.3 Pro",
   "accessMethods": {
     "standard": {
       "recommended": false,
@@ -27,5 +26,11 @@
     "storeCredentials": false,
     "silentPermissionGranting": false,
     "destructiveOperationsDefault": "disabled"
+  },
+  "macroDroidCompatibility": {
+    "recommendedMinimumMajor": 6,
+    "recommendedText": "MacroDroid version 6 and newer",
+    "proRequired": false,
+    "editionPolicy": "Free and Pro may both be used; verify license availability only for individual features that require it."
   }
 }
