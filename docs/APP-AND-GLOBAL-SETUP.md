@@ -1,0 +1,42 @@
+# MacroDroid application and shared-variable baseline
+
+This release defines two declarative manifests for MacroDroid 6.4.3 Pro. They are setup references, not executable installers.
+
+## Application configuration
+
+`config/app-configuration.json` groups the first-run review into:
+- App/version/license verification.
+- Background/startup, battery, notification channels, logs and macro defaults.
+- Android permission and special-access review.
+- Backup creation and verification.
+
+Items are intentionally manual because settings and permission labels vary across Android releases and manufacturers. Optional access should be granted only when an enabled macro needs it.
+
+## Shared global variables
+
+`config/global-variables.json` defines the shared 11-variable foundation used by the initial Essentials macros.
+
+| Name | Type | Initial value |
+|---|---|---|
+| `g_master_enabled` | Boolean | `true` |
+| `g_security_enabled` | Boolean | `true` |
+| `g_notifications_enabled` | Boolean | `true` |
+| `g_battery_saver_active` | Boolean | `false` |
+| `g_charging` | Boolean | `false` |
+| `g_wifi_connected` | Boolean | `false` |
+| `g_network_type` | String | `Unknown` |
+| `g_last_alert_time` | Integer | `0` |
+| `g_last_backup_time` | Integer | `0` |
+| `g_last_security_event` | String | empty |
+| `g_automation_status` | String | `Normal` |
+
+### Import and migration safety
+
+- Back up MacroDroid before importing any macro or variable.
+- Create a global only when it is missing and the user approves.
+- Never overwrite a same-name variable's current value.
+- Never silently change an existing variable's type.
+- Show conflicts for manual resolution; do not reset variables during migration.
+- Local variables are declared only in the macros that need them. They are not a separate global import collection.
+
+The manifests do not yet generate an importable MacroDroid export. Macro exports will be built and validated independently against the MacroDroid schema before being added.
