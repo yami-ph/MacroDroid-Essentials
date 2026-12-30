@@ -32,7 +32,7 @@
 - [ ] Dry-run, confirmation, execution and post-check contracts
 
 ## M3 — Macro suite integration
-- [ ] Import-order/dependency manifest
+- [x] Draft import-order/dependency manifest based on the five tested foundation macros
 - [ ] Validated macro exports for shared globals and foundation controllers
 - [ ] Preserve existing user customizations
 - [ ] Notification, battery and connectivity automation collections
