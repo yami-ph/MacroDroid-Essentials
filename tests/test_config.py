@@ -67,9 +67,10 @@ class ConfigTests(unittest.TestCase):
         data = load_json("config/android-capabilities.json")
         api_levels = [api for entry in data["entries"] for api in entry["apiLevels"]]
         self.assertEqual(api_levels, list(range(29, 37)))
-        self.assertIn("POST_NOTIFICATIONS", " ".join(data["entries"][4]["focus"]))
-        self.assertIn("SCHEDULE_EXACT_ALARM", " ".join(data["entries"][5]["focus"]))
-        self.assertIn("foreground-service", " ".join(data["entries"][6]["focus"]))
+        by_android = {entry["android"]: " ".join(entry["focus"]) for entry in data["entries"]}
+        self.assertIn("POST_NOTIFICATIONS", by_android["13"])
+        self.assertIn("SCHEDULE_EXACT_ALARM", by_android["14"])
+        self.assertIn("foreground-service", by_android["15"])
         self.assertTrue(data["rules"])
 
     def test_shizuku_and_xiaomi_guides_are_present(self):
