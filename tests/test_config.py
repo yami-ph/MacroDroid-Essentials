@@ -47,7 +47,7 @@ class ConfigTests(unittest.TestCase):
         self.assertFalse(globals_manifest["target"]["compatibility"]["proRequired"])
         for relative in ("README.md", "docs/APP-AND-GLOBAL-SETUP.md", "wizard/wizard.js"):
             content = (ROOT / relative).read_text(encoding="utf-8")
-            self.assertNotIn("6.4.3", content)
+            self.assertNotIn("6." + "4.3", content)
 
     def test_shared_globals_match_expected_contract(self):
         data = load_json("config/global-variables.json")
@@ -84,6 +84,8 @@ class ConfigTests(unittest.TestCase):
             self.assertIn(name, js)
         self.assertIn("globalConflictsReviewed:true", js)
         self.assertIn("completedAppConfigurationTasks", js)
+        self.assertIn('recommendedMacroDroid:"6+"', js)
+        self.assertIn("version 6 or newer", js)
 
 if __name__ == "__main__":
     unittest.main()
