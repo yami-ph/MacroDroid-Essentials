@@ -1,11 +1,11 @@
 # MacroDroid application and shared-variable baseline
 
-This release defines two declarative manifests for MacroDroid 6.4.3 Pro. They are setup references, not executable installers.
+This release defines two declarative manifests for MacroDroid version 6 and newer. They are setup references, not executable installers. Pro is not required for the Essentials baseline; individual features may have separate license requirements.
 
 ## Application configuration
 
 `config/app-configuration.json` groups the first-run review into:
-- App/version/license verification.
+- MacroDroid version 6+ verification and optional review of license-dependent features.
 - Background/startup, battery, notification channels, logs and macro defaults.
 - Android permission and special-access review.
 - Backup creation and verification.
