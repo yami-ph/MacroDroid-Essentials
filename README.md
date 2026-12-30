@@ -65,7 +65,7 @@ See [docs/CI.md](docs/CI.md) for automated checks and [docs/TERMUX-CHECKPOINT.md
 
 ## Compatibility
 
-Initial target: MacroDroid 6.4.3 Pro. Macro exports will be independently schema-validated before inclusion. Android permission behavior must be verified on each target OS and manufacturer.
+Recommended baseline: MacroDroid version 6 and newer. Pro is not a project-wide requirement; license-dependent features will be identified individually. Macro exports will be independently schema-validated, and Android permission behavior must be verified on each target OS and manufacturer.
 
 ## Project status
 
