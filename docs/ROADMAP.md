@@ -22,7 +22,8 @@
 - [ ] Capture and verify a target-device inventory
 - [x] Xiaomi HyperOS/MIUI device-specific setup notes
 - [x] Document Shizuku startup and reboot recovery requirements
-- [ ] Validate Shizuku startup and reboot recovery on a target device
+- [x] Validate Shizuku startup and reboot recovery on a Xiaomi/Redmi Android 16 target device
+- [x] Verify MacroDroid Shizuku shell execution before and after reboot recovery
 
 ## M2 — Safe bootstrap
 - [ ] ADB preflight and explicit command preview
@@ -51,6 +52,8 @@
 ## Current working scope
 
 The homepage and browser wizard are usable as an offline guide. The wizard builds checklists and exports a local profile; it does not configure Android or MacroDroid automatically. The macro dependency map is documentation and validation metadata, not a verified import archive.
+
+Shizuku's wireless-debugging startup, post-reboot recovery and MacroDroid shell execution have been exercised on one Xiaomi/Redmi Android 16 device. This is a target-device verification, not a guarantee for every Android build, manufacturer skin, MacroDroid release or action.
 
 ## Acceptance criteria
 
