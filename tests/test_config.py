@@ -143,6 +143,11 @@ class ConfigTests(unittest.TestCase):
         variables = data["variables"]
         self.assertEqual(len(variables), 11)
         self.assertEqual(len({v["name"] for v in variables}), 11)
+        by_name = {v["name"]: v for v in variables}
+        reserved = {"g_battery_saver_active", "g_last_alert_time", "g_last_backup_time", "g_automation_status"}
+        self.assertEqual({name for name, item in by_name.items() if item["status"] == "reserved"}, reserved)
+        self.assertTrue(all(item["status"] == "active" for name, item in by_name.items() if name not in reserved))
+        self.assertIn("do not create them until an enabled feature requires them", data["importPolicy"]["reservedVariablePolicy"])
         self.assertTrue(data["importPolicy"]["neverOverwriteExistingValues"])
         self.assertTrue(data["importPolicy"]["neverChangeExistingTypes"])
         self.assertTrue(data["importPolicy"]["requireConflictReview"])
