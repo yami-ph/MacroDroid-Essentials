@@ -26,36 +26,83 @@ const plans={
   ["integrations","Configure optional email, cloud and plugin integrations","Credentials stay on device"]
  ]
 };
-const state={mode:"shizuku",done:new Set()};
+const appTasks=[
+ ["version","Verify MacroDroid version","Target baseline: 6.4.3"],
+ ["edition","Verify Pro entitlement","Do not export account credentials"],
+ ["startup","Review launch and background behavior","Include manufacturer autostart restrictions"],
+ ["battery","Review Android battery optimization","Base exemption on enabled automations"],
+ ["notifications","Review MacroDroid notification channels","Keep required service/automation channels enabled"],
+ ["logs","Review System Log and history retention","Balance diagnostics and storage/privacy"],
+ ["defaults","Review macro defaults and interface preferences","Preserve existing choices"],
+ ["accessibility","Review Accessibility service","Only enable when a selected feature requires it"],
+ ["notification_access","Review Notification access","Only if notification features need it"],
+ ["usage_access","Review Usage access","Only if app-usage features need it"],
+ ["overlay","Review display-over-other-apps access","Only if overlays need it"],
+ ["modify_settings","Review modify-system-settings access","Only if system-setting actions need it"],
+ ["alarms","Review exact-alarm access","Only if scheduled automations require it"],
+ ["location_devices","Review location and nearby-device permissions","Only for selected location/Bluetooth features"],
+ ["backup_export","Create a MacroDroid backup","Back up macros and global variables"],
+ ["backup_verify","Verify backup can be located","Keep it in a known, durable location"]
+];
+const globals=[
+ ["g_master_enabled","Boolean","true"],
+ ["g_security_enabled","Boolean","true"],
+ ["g_notifications_enabled","Boolean","true"],
+ ["g_battery_saver_active","Boolean","false"],
+ ["g_charging","Boolean","false"],
+ ["g_wifi_connected","Boolean","false"],
+ ["g_network_type","String","Unknown"],
+ ["g_last_alert_time","Integer","0"],
+ ["g_last_backup_time","Integer","0"],
+ ["g_last_security_event","String",'"" (empty)'],
+ ["g_automation_status","String","Normal"]
+];
+const state={mode:"shizuku",done:new Set(),appDone:new Set()};
 const tasks=document.querySelector("#tasks"),progress=document.querySelector("#progress"),exportBtn=document.querySelector("#export"),feedback=document.querySelector("#feedback");
+function addTask(container,id,label,hint,checked,onChange){
+ const row=document.createElement("label");row.className="task";
+ const box=document.createElement("input");box.type="checkbox";box.checked=checked;
+ box.addEventListener("change",()=>onChange(box.checked));
+ const text=document.createElement("span");text.append(document.createTextNode(label));
+ const small=document.createElement("small");small.textContent=hint;text.append(small);row.append(box,text);container.append(row);
+}
 function render(){
  tasks.innerHTML="";
- const list=plans[state.mode];
- list.forEach(([id,label,hint])=>{
-  const row=document.createElement("label");row.className="task";
-  const box=document.createElement("input");box.type="checkbox";box.checked=state.done.has(state.mode+":"+id);
-  box.addEventListener("change",()=>{box.checked?state.done.add(state.mode+":"+id):state.done.delete(state.mode+":"+id);update()});
-  const text=document.createElement("span");text.append(document.createTextNode(label));
-  const small=document.createElement("small");small.textContent=hint;text.append(small);row.append(box,text);tasks.append(row);
- });
+ plans[state.mode].forEach(([id,label,hint])=>addTask(tasks,id,label,hint,state.done.has(state.mode+":"+id),checked=>{checked?state.done.add(state.mode+":"+id):state.done.delete(state.mode+":"+id);update()}));
+ const appContainer=document.querySelector("#appTasks");appContainer.innerHTML="";
+ appTasks.forEach(([id,label,hint])=>addTask(appContainer,id,label,hint,state.appDone.has(id),checked=>{checked?state.appDone.add(id):state.appDone.delete(id);update()}));
+ const rows=document.querySelector("#globalRows");rows.innerHTML="";
+ globals.forEach(([name,type,value])=>{const tr=document.createElement("tr");[name,type,value].forEach((v,i)=>{const td=document.createElement("td");td.textContent=v;if(i===0)td.className="mono";tr.append(td)});rows.append(tr)});
  update();
 }
 function update(){
- const list=plans[state.mode];const n=list.filter(x=>state.done.has(state.mode+":"+x[0])).length;
+ const list=plans[state.mode],n=list.filter(x=>state.done.has(state.mode+":"+x[0])).length;
  progress.textContent=Math.round(n/list.length*100)+"%";
- const safe=document.querySelector("#ackBackup").checked&&document.querySelector("#ackSecrets").checked;
+ const safe=document.querySelector("#ackBackup").checked&&document.querySelector("#ackSecrets").checked&&document.querySelector("#ackGlobals").checked;
  exportBtn.disabled=!safe;
- feedback.textContent=safe?"Safety acknowledgements complete. Export when ready.":"Complete both safety checks to export your profile.";
+ feedback.textContent=safe?"Safety acknowledgements complete. Export when ready.":"Complete all three safety acknowledgements to export your profile.";
 }
 document.querySelectorAll('input[name="mode"]').forEach(el=>el.addEventListener("change",()=>{state.mode=el.value;render()}));
 document.querySelectorAll(".choice").forEach(el=>el.addEventListener("click",()=>{document.querySelectorAll(".choice").forEach(x=>x.classList.remove("selected"));el.classList.add("selected")}));
-document.querySelector("#ackBackup").addEventListener("change",update);
-document.querySelector("#ackSecrets").addEventListener("change",update);
-document.querySelector("#reset").addEventListener("click",()=>{state.done.clear();document.querySelector("#ackBackup").checked=false;document.querySelector("#ackSecrets").checked=false;render()});
+["#ackBackup","#ackSecrets","#ackGlobals"].forEach(id=>document.querySelector(id).addEventListener("change",update));
+document.querySelector("#reset").addEventListener("click",()=>{
+ state.done.clear();state.appDone.clear();
+ ["#ackBackup","#ackSecrets","#ackGlobals"].forEach(id=>document.querySelector(id).checked=false);
+ render();
+});
 exportBtn.addEventListener("click",()=>{
- const profile={formatVersion:1,product:"MacroDroid Essentials",createdAt:new Date().toISOString(),accessMethod:state.mode,completedTasks:[...state.done].filter(x=>x.startsWith(state.mode+":")).map(x=>x.split(":")[1]),safety:{existingConfigurationBackupConfirmed:true,noSecretsInProfileConfirmed:true}};
+ const profile={
+  formatVersion:2,
+  product:"MacroDroid Essentials",
+  createdAt:new Date().toISOString(),
+  accessMethod:state.mode,
+  completedPreparationTasks:[...state.done].filter(x=>x.startsWith(state.mode+":")).map(x=>x.split(":")[1]),
+  completedAppConfigurationTasks:[...state.appDone],
+  manifests:{appConfiguration:"macrodroid-app-baseline@1",sharedGlobals:"macrodroid-shared-global-variables@1"},
+  safety:{existingConfigurationBackupConfirmed:true,noSecretsInProfileConfirmed:true,globalConflictsReviewed:true}
+ };
  const blob=new Blob([JSON.stringify(profile,null,2)],{type:"application/json"});
- const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download="macrodroid-setup-profile.json";a.click();URL.revokeObjectURL(url);
- feedback.textContent="Profile exported. Keep it private if you later add any device-specific details.";
+ const url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="macrodroid-setup-profile.json";a.click();URL.revokeObjectURL(url);
+ feedback.textContent="Profile exported. It contains checklist state and manifest references, not device credentials.";
 });
 render();
