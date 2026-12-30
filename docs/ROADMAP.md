@@ -37,7 +37,7 @@
 - [x] Custom dependency validation for exported macro JSON
 - [x] Validate all five complete macro exports with the current MacroDroid macro validator
 - [ ] Verify corrected Security Monitor import/configuration safely on-device
-- [ ] Verify global-variable import preservation with a disposable test variable
+- [x] Verify global-variable import preservation for a disposable Integer variable using Add
 - [ ] Package a distributable macro collection with safe global-variable migration
 - [ ] Preserve existing user customizations
 
@@ -53,7 +53,7 @@
 
 The homepage and browser wizard are usable as an offline guide. The wizard builds checklists and exports a local profile; it does not configure Android or MacroDroid automatically. The macro dependency map is documentation and validation metadata, not a verified import archive.
 
-Shizuku's wireless-debugging startup, post-reboot recovery and MacroDroid shell execution have been exercised on one Xiaomi/Redmi Android 16 device. This is a target-device verification, not a guarantee for every Android build, manufacturer skin, MacroDroid release or action.
+Shizuku's wireless-debugging startup, post-reboot recovery and MacroDroid shell execution have been exercised on one Xiaomi/Redmi Android 16 device. A disposable Integer global was also confirmed to retain its value through one ZIP Add import. These are scoped target-device checks, not broad compatibility certification.
 
 ## Acceptance criteria
 
