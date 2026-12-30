@@ -7,11 +7,19 @@ A portable, offline-first setup toolkit for preparing and deploying MacroDroid c
 - Non-rooted Android with **Shizuku (recommended advanced path)**
 - Rooted Android
 
-> **Project status:** Foundation release. The wizard provides guided checklists and a local setup-profile export. It does not grant permissions, pair Shizuku, execute privileged operations, or import macros automatically.
+> **Project status:** Foundation + initial configuration manifests. The wizard provides guided checklists and a local setup-profile export. It does not grant permissions, pair Shizuku, execute privileged operations, create globals, or import macros automatically.
 
 ## Start here
 
 Open [START-HERE.html](START-HERE.html), or open [wizard/index.html](wizard/index.html).
+
+## Initial setup manifests
+
+- [MacroDroid application configuration](config/app-configuration.json) — version/license, app behavior, notification channels, Android access review and backup.
+- [Shared global variables](config/global-variables.json) — the 11-variable Essentials contract with safe migration rules.
+- [Manifest setup guide](docs/APP-AND-GLOBAL-SETUP.md) — explains manual review, import order and conflict handling.
+
+The wizard displays these setup steps and records checklist completion. It does not apply settings or create variables on the device.
 
 ## Safety principles
 
@@ -26,9 +34,9 @@ Open [START-HERE.html](START-HERE.html), or open [wizard/index.html](wizard/inde
 ## Repository layout
 
 - `wizard/` — browser-based setup experience.
-- `config/` — capability and setup metadata.
+- `config/` — capability, application setup and global-variable manifests.
 - `scripts/` — read-only diagnostics and local checkpoint.
-- `docs/` — installation, security, recovery, CI and architecture guidance.
+- `docs/` — installation, security, recovery, CI and setup guidance.
 - `tests/` — offline validation.
 
 ## Development
