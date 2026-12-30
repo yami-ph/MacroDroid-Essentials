@@ -13,7 +13,7 @@
     <header class="intro">
       <div class="eyebrow">DEVICE PREPARATION</div>
       <h1>Let's prepare<br><span>your device.</span></h1>
-      <p>This wizard builds a checklist for your chosen installation path. It does not silently change Android settings.</p>
+      <p>This wizard builds a checklist for your chosen installation path. It does not silently change Android settings or create variables.</p>
     </header>
     <section class="panel">
       <div class="panel-heading"><div><div class="eyebrow">STEP 1 OF 4</div><h2>Choose access method</h2></div><span class="counter" id="progress">0%</span></div>
@@ -28,10 +28,35 @@
       <div class="panel-heading section-heading"><div><div class="eyebrow">STEP 3 OF 4</div><h2>Review safety checks</h2></div></div>
       <label class="ack"><input type="checkbox" id="ackBackup"> I will back up my existing MacroDroid configuration before importing or changing anything.</label>
       <label class="ack"><input type="checkbox" id="ackSecrets"> I will not put passwords, tokens or Shizuku pairing codes in exported macros or this profile.</label>
-      <div class="panel-heading section-heading"><div><div class="eyebrow">STEP 4 OF 4</div><h2>Save setup profile</h2></div></div>
-      <p class="muted">The profile stores choices and checklist progress only. It contains no credentials or device identifiers.</p>
+    </section>
+
+    <section class="panel manifest-panel">
+      <div class="eyebrow">FOUNDATION MANIFEST 01</div>
+      <h2>MacroDroid application setup</h2>
+      <p class="muted">Review these initial settings manually. Optional permissions should be granted only when an enabled feature needs them.</p>
+      <div id="appTasks" class="tasks" aria-live="polite"></div>
+      <div class="notice"><b>Important</b><p>Menu names and permission availability vary by Android version and manufacturer. This checklist does not change settings for you.</p></div>
+    </section>
+
+    <section class="panel manifest-panel">
+      <div class="eyebrow">FOUNDATION MANIFEST 02</div>
+      <h2>Shared global variables</h2>
+      <p class="muted">These 11 globals form the shared Essentials foundation. Review existing names and types before importing any macro collection.</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Global name</th><th>Type</th><th>Initial value if missing</th></tr></thead>
+          <tbody id="globalRows"></tbody>
+        </table>
+      </div>
+      <div class="notice"><b>Migration protection</b><p>Create only missing variables after review. Never reset existing values or silently change types. Local variables are declared inside the macros that need them.</p></div>
+      <label class="ack"><input type="checkbox" id="ackGlobals"> I reviewed existing global variable names and types and will resolve conflicts before importing.</label>
+    </section>
+
+    <section class="panel">
+      <div class="panel-heading"><div><div class="eyebrow">STEP 4 OF 4</div><h2>Save setup profile</h2></div></div>
+      <p class="muted">The profile stores access method, checklist progress and manifest versions only. It contains no credentials or device identifiers.</p>
       <div class="actions"><button class="secondary" id="reset">Reset checklist</button><button class="primary" id="export" disabled>Export setup profile ↓</button></div>
-      <p id="feedback" class="feedback" role="status">Complete both safety checks to export your profile.</p>
+      <p id="feedback" class="feedback" role="status">Complete the safety acknowledgements to export your profile.</p>
     </section>
     <footer>Local-only wizard · Profile export is generated in your browser.</footer>
   </main>
