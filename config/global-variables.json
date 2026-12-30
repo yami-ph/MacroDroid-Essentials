@@ -4,8 +4,12 @@
   "title": "MacroDroid Essentials shared global variables",
   "target": {
     "product": "MacroDroid",
-    "version": "6.4.3",
-    "edition": "Pro"
+    "compatibility": {
+      "recommendedMinimumMajor": 6,
+      "recommendedText": "Version 6 and newer",
+      "proRequired": false,
+      "editionPolicy": "Free or Pro; individual macro features may have separate license requirements."
+    }
   },
   "importPolicy": {
     "createOnlyWhenMissing": true,
@@ -16,17 +20,72 @@
     "backupBeforeImport": true
   },
   "variables": [
-    {"name":"g_master_enabled","type":"Boolean","default":true,"purpose":"Global master switch for Essentials automations."},
-    {"name":"g_security_enabled","type":"Boolean","default":true,"purpose":"Enables or disables security-related automations independently."},
-    {"name":"g_notifications_enabled","type":"Boolean","default":true,"purpose":"Controls optional Essentials-generated notifications."},
-    {"name":"g_battery_saver_active","type":"Boolean","default":false,"purpose":"Cached battery-saver state for shared automation decisions."},
-    {"name":"g_charging","type":"Boolean","default":false,"purpose":"Cached charging/external-power state."},
-    {"name":"g_wifi_connected","type":"Boolean","default":false,"purpose":"Cached Wi-Fi connectivity state."},
-    {"name":"g_network_type","type":"String","default":"Unknown","purpose":"Cached active network transport label."},
-    {"name":"g_last_alert_time","type":"Integer","default":0,"purpose":"Unix timestamp of the most recent Essentials alert; zero means unset."},
-    {"name":"g_last_backup_time","type":"Integer","default":0,"purpose":"Unix timestamp of the most recent verified backup; zero means unset."},
-    {"name":"g_last_security_event","type":"String","default":"","purpose":"Description and timestamp of the latest recorded security event."},
-    {"name":"g_automation_status","type":"String","default":"Normal","purpose":"Human-readable overall automation status."}
+    {
+      "name": "g_master_enabled",
+      "type": "Boolean",
+      "default": true,
+      "purpose": "Global master switch for Essentials automations."
+    },
+    {
+      "name": "g_security_enabled",
+      "type": "Boolean",
+      "default": true,
+      "purpose": "Enables or disables security-related automations independently."
+    },
+    {
+      "name": "g_notifications_enabled",
+      "type": "Boolean",
+      "default": true,
+      "purpose": "Controls optional Essentials-generated notifications."
+    },
+    {
+      "name": "g_battery_saver_active",
+      "type": "Boolean",
+      "default": false,
+      "purpose": "Cached battery-saver state for shared automation decisions."
+    },
+    {
+      "name": "g_charging",
+      "type": "Boolean",
+      "default": false,
+      "purpose": "Cached charging/external-power state."
+    },
+    {
+      "name": "g_wifi_connected",
+      "type": "Boolean",
+      "default": false,
+      "purpose": "Cached Wi-Fi connectivity state."
+    },
+    {
+      "name": "g_network_type",
+      "type": "String",
+      "default": "Unknown",
+      "purpose": "Cached active network transport label."
+    },
+    {
+      "name": "g_last_alert_time",
+      "type": "Integer",
+      "default": 0,
+      "purpose": "Unix timestamp of the most recent Essentials alert; zero means unset."
+    },
+    {
+      "name": "g_last_backup_time",
+      "type": "Integer",
+      "default": 0,
+      "purpose": "Unix timestamp of the most recent verified backup; zero means unset."
+    },
+    {
+      "name": "g_last_security_event",
+      "type": "String",
+      "default": "",
+      "purpose": "Description and timestamp of the latest recorded security event."
+    },
+    {
+      "name": "g_automation_status",
+      "type": "String",
+      "default": "Normal",
+      "purpose": "Human-readable overall automation status."
+    }
   ],
   "notes": [
     "These are shared globals; local variables belong inside the macros that use them.",
