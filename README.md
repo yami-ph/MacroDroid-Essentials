@@ -33,6 +33,7 @@ The wizard records setup progress; it does not apply settings or create variable
 - [Device inventory schema](config/device-inventory.schema.json) and [inventory guide](docs/INVENTORY.md) — privacy-minimized, read-only migration planning.
 - [Macro dependency manifest](config/macro-dependencies.json) and [import-order guide](docs/MACRO-IMPORT-ORDER.md) — foundation macro ordering and release checks.
 - [Shizuku guide](docs/SHIZUKU.md) and [Xiaomi HyperOS/MIUI notes](docs/XIAOMI-HYPEROS.md) — setup, reboot and manufacturer-specific checks.
+- [Target-device verification record](docs/DEVICE-VERIFICATION.md) — observed Shizuku startup, reboot recovery and MacroDroid execution results.
 
 ## Safety principles
 
