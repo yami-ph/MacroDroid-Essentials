@@ -21,6 +21,7 @@ Open [START-HERE.html](START-HERE.html), or open [wizard/index.html](wizard/inde
 - [Integrations manifest](config/integrations.json) and [integration setup guide](docs/INTEGRATIONS.md) — email, cloud storage, plugins and webhooks with credential-safety rules.
 - [Android capability matrix](config/android-capabilities.json) and [compatibility guide](docs/ANDROID-COMPATIBILITY.md) — API-level permission and background behavior.
 - [Device inventory schema](config/device-inventory.schema.json) and [inventory guide](docs/INVENTORY.md) — privacy-minimized, read-only migration planning.
+- [Macro dependency manifest](config/macro-dependencies.json) and [import-order guide](docs/MACRO-IMPORT-ORDER.md) — foundation macro ordering and release checks.
 - [Shizuku guide](docs/SHIZUKU.md) and [Xiaomi HyperOS/MIUI notes](docs/XIAOMI-HYPEROS.md) — setup, reboot and manufacturer-specific checks.
 
 The wizard displays these setup steps and records checklist completion. It does not apply settings or create variables on the device.
