@@ -4,8 +4,12 @@
   "title": "MacroDroid application baseline",
   "target": {
     "product": "MacroDroid",
-    "version": "6.4.3",
-    "edition": "Pro"
+    "compatibility": {
+      "recommendedMinimumMajor": 6,
+      "recommendedText": "Version 6 and newer",
+      "proRequired": false,
+      "editionPolicy": "Free or Pro; feature availability may vary by license."
+    }
   },
   "principles": {
     "manualReviewRequired": true,
@@ -19,40 +23,136 @@
       "id": "app_identity",
       "title": "Application and license",
       "items": [
-        {"id":"version","title":"Verify MacroDroid version","detail":"Confirm the installed version is compatible with this setup baseline.","method":"manual","required":true},
-        {"id":"edition","title":"Verify Pro entitlement","detail":"Confirm the intended license/edition is active on this device. Do not export account credentials.","method":"manual","required":true}
+        {
+          "id": "version",
+          "title": "Verify MacroDroid version",
+          "detail": "The recommended baseline is MacroDroid version 6 or newer. Check individual feature compatibility when using older version 6 releases.",
+          "method": "manual",
+          "required": true
+        },
+        {
+          "id": "edition",
+          "title": "Review license-dependent features",
+          "detail": "Pro is not required for the Essentials setup baseline. Verify the license requirement only for individual features you choose to use; never export account credentials.",
+          "method": "manual",
+          "required": false
+        }
       ]
     },
     {
       "id": "app_behavior",
       "title": "Application behavior",
       "items": [
-        {"id":"startup","title":"Review launch and background behavior","detail":"Check the app's startup/background configuration and manufacturer-specific restrictions.","method":"manual","required":true},
-        {"id":"battery","title":"Review Android battery optimization","detail":"Decide whether MacroDroid should be exempted from battery optimization based on the automations you enable.","method":"manual","required":true},
-        {"id":"notifications","title":"Review MacroDroid notification channels","detail":"Ensure required persistent/service and automation notification channels are enabled and appropriately configured.","method":"manual","required":true},
-        {"id":"logs","title":"Review System Log and history retention","detail":"Choose a practical retention level and verify available storage; avoid collecting unnecessary sensitive notification content.","method":"manual","required":false},
-        {"id":"defaults","title":"Review macro defaults and user interface preferences","detail":"Record preferred defaults without replacing existing user choices.","method":"manual","required":false}
+        {
+          "id": "startup",
+          "title": "Review launch and background behavior",
+          "detail": "Check the app's startup/background configuration and manufacturer-specific restrictions.",
+          "method": "manual",
+          "required": true
+        },
+        {
+          "id": "battery",
+          "title": "Review Android battery optimization",
+          "detail": "Decide whether MacroDroid should be exempted from battery optimization based on the automations you enable.",
+          "method": "manual",
+          "required": true
+        },
+        {
+          "id": "notifications",
+          "title": "Review MacroDroid notification channels",
+          "detail": "Ensure required persistent/service and automation notification channels are enabled and appropriately configured.",
+          "method": "manual",
+          "required": true
+        },
+        {
+          "id": "logs",
+          "title": "Review System Log and history retention",
+          "detail": "Choose a practical retention level and verify available storage; avoid collecting unnecessary sensitive notification content.",
+          "method": "manual",
+          "required": false
+        },
+        {
+          "id": "defaults",
+          "title": "Review macro defaults and user interface preferences",
+          "detail": "Record preferred defaults without replacing existing user choices.",
+          "method": "manual",
+          "required": false
+        }
       ]
     },
     {
       "id": "android_access",
       "title": "Android permissions and special access",
       "items": [
-        {"id":"accessibility","title":"Review Accessibility service","detail":"Enable only if selected MacroDroid features require it; verify service remains active.","method":"manual","required":true},
-        {"id":"notification_access","title":"Review Notification access","detail":"Grant only if notification triggers or actions require it.","method":"manual","required":false},
-        {"id":"usage_access","title":"Review Usage access","detail":"Grant only for app-usage or foreground-app features that need it.","method":"manual","required":false},
-        {"id":"overlay","title":"Review display-over-other-apps access","detail":"Grant only for overlays or UI interactions that need it.","method":"manual","required":false},
-        {"id":"modify_settings","title":"Review modify-system-settings access","detail":"Grant only for automations that change supported system settings.","method":"manual","required":false},
-        {"id":"alarms","title":"Review exact-alarm access","detail":"Check whether scheduled automations require exact alarms on this Android version.","method":"manual","required":false},
-        {"id":"location_devices","title":"Review location and nearby-device permissions","detail":"Grant only for location, Bluetooth or nearby-device automations that are actually enabled.","method":"manual","required":false}
+        {
+          "id": "accessibility",
+          "title": "Review Accessibility service",
+          "detail": "Enable only if selected MacroDroid features require it; verify service remains active.",
+          "method": "manual",
+          "required": true
+        },
+        {
+          "id": "notification_access",
+          "title": "Review Notification access",
+          "detail": "Grant only if notification triggers or actions require it.",
+          "method": "manual",
+          "required": false
+        },
+        {
+          "id": "usage_access",
+          "title": "Review Usage access",
+          "detail": "Grant only for app-usage or foreground-app features that need it.",
+          "method": "manual",
+          "required": false
+        },
+        {
+          "id": "overlay",
+          "title": "Review display-over-other-apps access",
+          "detail": "Grant only for overlays or UI interactions that need it.",
+          "method": "manual",
+          "required": false
+        },
+        {
+          "id": "modify_settings",
+          "title": "Review modify-system-settings access",
+          "detail": "Grant only for automations that change supported system settings.",
+          "method": "manual",
+          "required": false
+        },
+        {
+          "id": "alarms",
+          "title": "Review exact-alarm access",
+          "detail": "Check whether scheduled automations require exact alarms on this Android version.",
+          "method": "manual",
+          "required": false
+        },
+        {
+          "id": "location_devices",
+          "title": "Review location and nearby-device permissions",
+          "detail": "Grant only for location, Bluetooth or nearby-device automations that are actually enabled.",
+          "method": "manual",
+          "required": false
+        }
       ]
     },
     {
       "id": "backup",
       "title": "Backup and recovery",
       "items": [
-        {"id":"backup_export","title":"Create a MacroDroid backup","detail":"Export existing macros and global variables before importing the Essentials foundation.","method":"manual","required":true},
-        {"id":"backup_verify","title":"Verify backup can be located","detail":"Confirm the backup file exists in a known location and is not stored only inside a temporary folder.","method":"manual","required":true}
+        {
+          "id": "backup_export",
+          "title": "Create a MacroDroid backup",
+          "detail": "Export existing macros and global variables before importing the Essentials foundation.",
+          "method": "manual",
+          "required": true
+        },
+        {
+          "id": "backup_verify",
+          "title": "Verify backup can be located",
+          "detail": "Confirm the backup file exists in a known location and is not stored only inside a temporary folder.",
+          "method": "manual",
+          "required": true
+        }
       ]
     }
   ]
