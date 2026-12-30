@@ -52,7 +52,10 @@ jobs:
           python -m json.tool config/macro-dependencies.json
 
       - name: Check macro export validator syntax
-        run: python -m py_compile scripts/validate_macro_exports.py
+        run: python -m py_compile scripts/validate_macro_exports.py scripts/validate_macro_manifest.py
+
+      - name: Validate macro dependency manifest consistency
+        run: python scripts/validate_macro_manifest.py
 
       - name: Validate all configuration JSON files
         run: |

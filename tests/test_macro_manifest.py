@@ -1,0 +1,66 @@
+import copy
+import json
+import sys
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "scripts"))
+
+from validate_macro_manifest import validate_manifests
+
+
+class MacroManifestConsistencyTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.dependencies = json.loads(
+            (ROOT / "config/macro-dependencies.json").read_text(encoding="utf-8")
+        )
+        cls.globals_manifest = json.loads(
+            (ROOT / "config/global-variables.json").read_text(encoding="utf-8")
+        )
+
+    def test_current_manifests_are_consistent(self):
+        self.assertEqual(
+            validate_manifests(self.dependencies, self.globals_manifest), []
+        )
+
+    def test_missing_global_coverage_is_rejected(self):
+        data = copy.deepcopy(self.dependencies)
+        data["globalCoverage"].pop()
+        errors = validate_manifests(data, self.globals_manifest)
+        self.assertTrue(any("globalCoverage missing globals" in e for e in errors))
+
+    def test_stale_reader_is_rejected(self):
+        data = copy.deepcopy(self.dependencies)
+        data["globalCoverage"][0]["readBy"].append("05-notification-manager")
+        errors = validate_manifests(data, self.globals_manifest)
+        self.assertTrue(any("readBy mismatch" in e for e in errors))
+
+    def test_undeclared_global_reference_is_rejected(self):
+        data = copy.deepcopy(self.dependencies)
+        data["macros"][0]["reads"].append("g_missing")
+        errors = validate_manifests(data, self.globals_manifest)
+        self.assertTrue(any("undeclared global g_missing" in e for e in errors))
+
+    def test_duplicate_macro_id_is_rejected(self):
+        data = copy.deepcopy(self.dependencies)
+        data["macros"][1]["id"] = data["macros"][0]["id"]
+        errors = validate_manifests(data, self.globals_manifest)
+        self.assertTrue(any("macro IDs must be unique" in e for e in errors))
+
+    def test_missing_import_order_entry_is_rejected(self):
+        data = copy.deepcopy(self.dependencies)
+        data["importOrder"].pop()
+        errors = validate_manifests(data, self.globals_manifest)
+        self.assertTrue(any("importOrder coverage mismatch" in e for e in errors))
+
+    def test_category_is_required(self):
+        data = copy.deepcopy(self.dependencies)
+        data["macros"][0]["category"] = ""
+        errors = validate_manifests(data, self.globals_manifest)
+        self.assertTrue(any("missing MacroDroid category" in e for e in errors))
+
+
+if __name__ == "__main__":
+    unittest.main()
