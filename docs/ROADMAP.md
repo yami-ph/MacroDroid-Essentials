@@ -2,20 +2,24 @@
 
 ## M0 — Repository foundation
 - [x] Offline landing page
-- [x] Browser-based setup wizard skeleton
-- [x] Access-method selection
+- [x] Browser-based setup wizard
+- [x] Standard, Shizuku and Root access-method selection
 - [x] Local setup-profile export
 - [x] Capability metadata
 - [x] Read-only ADB preflight scaffold
 - [x] Automated unit tests
-- [x] GitHub Actions CI workflow added
-- [ ] First successful hosted CI run
+- [x] GitHub Actions CI workflow
+- [x] First successful hosted CI run
 
-## M1 — Device inventory and compatibility
+## M1 — Device and MacroDroid baseline
+- [x] MacroDroid 6.4.3 Pro application-configuration manifest
+- [x] Shared 11-global-variable manifest
+- [x] Global-variable conflict and migration safety rules
+- [x] Wizard review for app configuration and shared globals
+- [ ] Verify each setting label and behavior against installed MacroDroid 6.4.3 Pro
 - [ ] Define Android/API-level capability matrix
-- [ ] MacroDroid 6.4.3 Pro feature/schema inventory
-- [ ] Read-only inventory of macros and globals
-- [ ] Xiaomi HyperOS/MIUI setup notes
+- [ ] Read-only inventory of existing macros and globals
+- [ ] Xiaomi HyperOS/MIUI device-specific setup notes
 - [ ] Shizuku startup and reboot recovery validation
 
 ## M2 — Safe bootstrap
@@ -26,13 +30,13 @@
 - [ ] Dry-run, confirmation, execution and post-check contracts
 
 ## M3 — Macro suite integration
-- [ ] Shared-variable manifest and migration rules
 - [ ] Import-order/dependency manifest
-- [ ] Validated macro exports
+- [ ] Validated macro exports for shared globals and foundation controllers
 - [ ] Preserve existing user customizations
+- [ ] Notification, battery and connectivity automation collections
 
 ## M4 — Integrations and migration
-- [ ] Email provider guides
+- [ ] Email provider guides and test workflow
 - [ ] Cloud/plugin/webhook setup guides
 - [ ] Backup and restore workflow
 - [ ] Device-to-device migration report
