@@ -7,7 +7,7 @@ const plans={
   ["integrations","Configure optional email, cloud and plugin integrations","Credentials stay on device"]
  ],
  shizuku:[
-  ["macro","Confirm MacroDroid is installed and licensed as intended","Manual check"],
+  ["macro","Confirm MacroDroid version 6 or newer is installed","Free or Pro; check license only for selected features"],
   ["backup","Export a backup of existing macros and variables","Required before changes"],
   ["shizuku","Install Shizuku from its official distribution source","Verify package authenticity"],
   ["pair","Pair Shizuku using Android Wireless debugging","User action required; never export pairing data"],
@@ -17,7 +17,7 @@ const plans={
   ["integrations","Configure optional email, cloud and plugin integrations","Credentials stay on device"]
  ],
  root:[
-  ["macro","Confirm MacroDroid is installed and licensed as intended","Manual check"],
+  ["macro","Confirm MacroDroid version 6 or newer is installed","Free or Pro; check license only for selected features"],
   ["backup","Export a backup of existing macros and variables","Required before changes"],
   ["rootmgr","Verify root manager and device integrity","Never grant unknown binaries root"],
   ["authorize","Grant root only to trusted, required components","Review each authorization"],
