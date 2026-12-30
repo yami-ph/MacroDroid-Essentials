@@ -18,6 +18,7 @@ Open [START-HERE.html](START-HERE.html), or open [wizard/index.html](wizard/inde
 - [MacroDroid application configuration](config/app-configuration.json) — version/license, app behavior, notification channels, Android access review and backup.
 - [Shared global variables](config/global-variables.json) — the 11-variable Essentials contract with safe migration rules.
 - [Manifest setup guide](docs/APP-AND-GLOBAL-SETUP.md) — explains manual review, import order and conflict handling.
+- [Integrations manifest](config/integrations.json) and [integration setup guide](docs/INTEGRATIONS.md) — email, cloud storage, plugins and webhooks with credential-safety rules.
 
 The wizard displays these setup steps and records checklist completion. It does not apply settings or create variables on the device.
 
