@@ -31,12 +31,12 @@ The controllers are installed before their dependent automations so the user can
 - Review existing variables by exact name and type.
 - Create only missing variables after review.
 - Never assume importing a macro or same-name variable preserves or merges existing values.
-- Use a disposable test variable to establish import behavior before attempting any real migration.
+- A target-device test on 2026-12-30 confirmed that `g_test_import_preserve` (Integer, value `731942`) remained present with the same value after importing the nine-macro ZIP using **Add**. This verifies only that variable and import path; test other types and import modes before distributing a globals package.
 - Do not overwrite or change the type/value of an existing user variable as part of setup.
 
 ## Release blockers
 
-- Verify MacroDroid's behavior when importing macros that reference same-name global variables. Never assume import preserves existing values.
+- Expand global-variable preservation checks to additional variable types and supported import paths. The completed Add test is recorded in [the target-device verification record](DEVICE-VERIFICATION.md); never assume untested import modes preserve values.
 - Security Monitor requires both g_master_enabled and g_security_enabled. Its critical security alerts intentionally remain independent of g_notifications_enabled.
 - Determine which future modules will use currently reserved globals such as g_battery_saver_active, g_last_alert_time, g_last_backup_time and g_automation_status.
 - Preserve existing macro customizations and do not silently replace same-name macros.
