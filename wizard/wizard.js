@@ -1,6 +1,6 @@
 const plans={
  standard:[
-  ["macro","Confirm MacroDroid is installed and licensed as intended","Manual check"],
+  ["macro","Confirm MacroDroid version 6 or newer is installed","Free or Pro; check license only for selected features"],
   ["backup","Export a backup of existing macros and variables","Required before changes"],
   ["permissions","Review required Android permissions and special access","Grant only what selected macros need"],
   ["battery","Review battery optimization, autostart and background limits","Manufacturer-specific"],
@@ -27,8 +27,8 @@ const plans={
  ]
 };
 const appTasks=[
- ["version","Verify MacroDroid version","Target baseline: 6.4.3"],
- ["edition","Verify Pro entitlement","Do not export account credentials"],
+ ["version","Verify MacroDroid version","Recommended baseline: version 6 or newer"],
+ ["edition","Review license-dependent features","Pro is not required for the Essentials baseline"],
  ["startup","Review launch and background behavior","Include manufacturer autostart restrictions"],
  ["battery","Review Android battery optimization","Base exemption on enabled automations"],
  ["notifications","Review MacroDroid notification channels","Keep required service/automation channels enabled"],
@@ -95,7 +95,7 @@ exportBtn.addEventListener("click",()=>{
   formatVersion:2,
   product:"MacroDroid Essentials",
   createdAt:new Date().toISOString(),
-  accessMethod:state.mode,
+  accessMethod:state.mode,\n  compatibility:{recommendedMacroDroid:"6+"},
   completedPreparationTasks:[...state.done].filter(x=>x.startsWith(state.mode+":")).map(x=>x.split(":")[1]),
   completedAppConfigurationTasks:[...state.appDone],
   manifests:{appConfiguration:"macrodroid-app-baseline@1",sharedGlobals:"macrodroid-shared-global-variables@1"},
