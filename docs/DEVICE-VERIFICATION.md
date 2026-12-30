@@ -39,3 +39,21 @@ This is a single-device verification, not broad compatibility certification. Res
 - Keep Shizuku's startup and reboot-recovery instructions explicit in the setup wizard and Xiaomi/HyperOS guide.
 - Continue testing the specific Shizuku-dependent operations individually before marking them supported.
 - Do not mark root capability as available on this device.
+
+## Global-variable import preservation — 2026-12-30
+
+**Device context:** Same Xiaomi/Redmi Android 16 target device. A MacroDroid backup was completed before testing.
+
+| Check | Observed result |
+|---|---|
+| Disposable global | `g_test_import_preserve` |
+| Type | Integer |
+| Value before import | `731942` |
+| Import source | ZIP containing 9 macros |
+| Import option | **Add** |
+| Global after import | Still present |
+| Value after import | `731942` |
+
+**Result:** Passed for this existing Integer variable and this Add-import flow. The test confirms that this import did not remove or change the tested global's value.
+
+**Limitations:** This does not establish behavior for **Clear Existing and Import All**, other variable types, new-variable creation, name/type conflicts, other MacroDroid versions or every import scenario. The test is not a reason to skip a backup or conflict review. Keep automatic overwrite disabled and preserve the existing manual global-review step.
