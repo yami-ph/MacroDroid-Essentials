@@ -36,8 +36,10 @@
 - [ ] Notification, battery and connectivity automation collections
 
 ## M4 — Integrations and migration
-- [ ] Email provider guides and test workflow
-- [ ] Cloud/plugin/webhook setup guides
+- [x] General integrations manifest and guided email/cloud/plugin/webhook setup
+- [x] Credential, TLS, authorization and export-sanitization safeguards
+- [ ] Provider-specific email guides and on-device test workflow
+- [ ] Provider-specific cloud and plugin compatibility notes
 - [ ] Backup and restore workflow
 - [ ] Device-to-device migration report
 
