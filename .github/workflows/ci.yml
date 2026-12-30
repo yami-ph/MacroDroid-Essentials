@@ -46,6 +46,7 @@ jobs:
           python -m json.tool config/app-configuration.json
           python -m json.tool config/global-variables.json
           python -m json.tool config/integrations.json
+          python -m json.tool config/android-capabilities.json
 
       - name: Check shell script syntax
         run: |
