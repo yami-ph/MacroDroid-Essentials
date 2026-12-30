@@ -4,9 +4,12 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 
+def load_json(relative_path):
+    return json.loads((ROOT / relative_path).read_text(encoding="utf-8"))
+
 class ConfigTests(unittest.TestCase):
     def test_capability_modes_are_complete(self):
-        data = json.loads((ROOT / "config/capabilities.json").read_text())
+        data = load_json("config/capabilities.json")
         modes = data["accessMethods"]
         self.assertEqual(set(modes), {"standard", "shizuku", "root"})
         self.assertTrue(modes["shizuku"]["recommended"])
@@ -14,13 +17,60 @@ class ConfigTests(unittest.TestCase):
         self.assertTrue(modes["root"]["rootRequired"])
 
     def test_secrets_are_never_enabled(self):
-        data = json.loads((ROOT / "config/capabilities.json").read_text())
+        data = load_json("config/capabilities.json")
         self.assertFalse(data["safety"]["storeCredentials"])
         self.assertTrue(data["safety"]["backupBeforeChanges"])
 
     def test_wizard_assets_exist(self):
         for rel in ("wizard/index.html", "wizard/wizard.js", "wizard/styles.css"):
             self.assertTrue((ROOT / rel).is_file(), rel)
+
+    def test_app_configuration_manifest_is_manual_and_safe(self):
+        data = load_json("config/app-configuration.json")
+        self.assertEqual(data["target"]["version"], "6.4.3")
+        self.assertTrue(data["principles"]["manualReviewRequired"])
+        self.assertFalse(data["principles"]["automaticPermissionGranting"])
+        self.assertFalse(data["principles"]["automaticAccountConfiguration"])
+        item_ids = [item["id"] for section in data["sections"] for item in section["items"]]
+        self.assertEqual(len(item_ids), len(set(item_ids)))
+        self.assertIn("backup_export", item_ids)
+        self.assertIn("backup_verify", item_ids)
+
+    def test_shared_globals_match_expected_contract(self):
+        data = load_json("config/global-variables.json")
+        variables = data["variables"]
+        self.assertEqual(len(variables), 11)
+        self.assertEqual(len({v["name"] for v in variables}), 11)
+        self.assertTrue(data["importPolicy"]["neverOverwriteExistingValues"])
+        self.assertTrue(data["importPolicy"]["neverChangeExistingTypes"])
+        self.assertTrue(data["importPolicy"]["requireConflictReview"])
+        by_name = {v["name"]: v for v in variables}
+        self.assertEqual((by_name["g_master_enabled"]["type"], by_name["g_master_enabled"]["default"]), ("Boolean", True))
+        self.assertEqual((by_name["g_network_type"]["type"], by_name["g_network_type"]["default"]), ("String", "Unknown"))
+        self.assertEqual((by_name["g_last_alert_time"]["type"], by_name["g_last_alert_time"]["default"]), ("Integer", 0))
+        self.assertEqual((by_name["g_automation_status"]["type"], by_name["g_automation_status"]["default"]), ("String", "Normal"))
+
+    def test_wizard_exposes_manifest_review_and_safe_export(self):
+        html = (ROOT / "wizard/index.html").read_text(encoding="utf-8")
+        js = (ROOT / "wizard/wizard.js").read_text(encoding="utf-8")
+        for marker in ("appTasks", "globalRows", "ackGlobals"):
+            self.assertIn(marker, html)
+        for name, _, _ in [
+            ("g_master_enabled", "Boolean", "true"),
+            ("g_security_enabled", "Boolean", "true"),
+            ("g_notifications_enabled", "Boolean", "true"),
+            ("g_battery_saver_active", "Boolean", "false"),
+            ("g_charging", "Boolean", "false"),
+            ("g_wifi_connected", "Boolean", "false"),
+            ("g_network_type", "String", "Unknown"),
+            ("g_last_alert_time", "Integer", "0"),
+            ("g_last_backup_time", "Integer", "0"),
+            ("g_last_security_event", "String", ""),
+            ("g_automation_status", "String", "Normal"),
+        ]:
+            self.assertIn(name, js)
+        self.assertIn("globalConflictsReviewed:true", js)
+        self.assertIn("completedAppConfigurationTasks", js)
 
 if __name__ == "__main__":
     unittest.main()
