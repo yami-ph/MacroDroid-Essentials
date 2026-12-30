@@ -72,7 +72,7 @@ Check each Magic Text item in the installed MacroDroid version's picker if it is
 
 ## Public IP lookup used by the template
 
-The public IP field expects a variable named `public_ip` to have been populated before the email action:
+The public IP field expects a **local String variable** named `public_ip` in the Security Monitor macro. Create it with an initial value such as `Unavailable`, then populate it before the email action:
 
 - HTTP method: GET
 - URL: `https://api.ipify.org`
