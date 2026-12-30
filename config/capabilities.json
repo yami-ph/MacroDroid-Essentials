@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "product": "MacroDroid Essentials",
+  "targetMacroDroid": "6.4.3 Pro",
+  "accessMethods": {
+    "standard": {
+      "recommended": false,
+      "rootRequired": false,
+      "shizukuRequired": false,
+      "description": "Normal Android and MacroDroid permission flow."
+    },
+    "shizuku": {
+      "recommended": true,
+      "rootRequired": false,
+      "shizukuRequired": true,
+      "description": "ADB-backed access to supported Android APIs; not root and not a universal permission bypass."
+    },
+    "root": {
+      "recommended": false,
+      "rootRequired": true,
+      "shizukuRequired": false,
+      "description": "Advanced access for operations explicitly verified to require root."
+    }
+  },
+  "safety": {
+    "backupBeforeChanges": true,
+    "storeCredentials": false,
+    "silentPermissionGranting": false,
+    "destructiveOperationsDefault": "disabled"
+  }
+}
