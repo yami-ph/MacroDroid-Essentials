@@ -39,7 +39,7 @@ class SiteTests(unittest.TestCase):
         self.assertIn('name="description"', self.html)
         self.assertTrue({"header", "nav", "main", "footer"}.issubset(self.parser.landmarks))
         self.assertIn("Skip to content", self.html)
-        self.assertIn('id="main"', self.parser.ids)
+        self.assertIn("main", self.parser.ids)
 
     def test_homepage_links_resolve_inside_repository(self):
         for href in self.parser.links:
