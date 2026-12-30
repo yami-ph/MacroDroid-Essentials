@@ -19,6 +19,8 @@ Open [START-HERE.html](START-HERE.html), or open [wizard/index.html](wizard/inde
 - [Shared global variables](config/global-variables.json) — the 11-variable Essentials contract with safe migration rules.
 - [Manifest setup guide](docs/APP-AND-GLOBAL-SETUP.md) — explains manual review, import order and conflict handling.
 - [Integrations manifest](config/integrations.json) and [integration setup guide](docs/INTEGRATIONS.md) — email, cloud storage, plugins and webhooks with credential-safety rules.
+- [Android capability matrix](config/android-capabilities.json) and [compatibility guide](docs/ANDROID-COMPATIBILITY.md) — API-level permission and background behavior.
+- [Shizuku guide](docs/SHIZUKU.md) and [Xiaomi HyperOS/MIUI notes](docs/XIAOMI-HYPEROS.md) — setup, reboot and manufacturer-specific checks.
 
 The wizard displays these setup steps and records checklist completion. It does not apply settings or create variables on the device.
 
