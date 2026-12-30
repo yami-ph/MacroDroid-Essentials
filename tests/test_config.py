@@ -49,6 +49,20 @@ class ConfigTests(unittest.TestCase):
             content = (ROOT / relative).read_text(encoding="utf-8")
             self.assertNotIn("6." + "4.3", content)
 
+    def test_integrations_manifest_is_safe_and_complete(self):
+        data = load_json("config/integrations.json")
+        integration_ids = {item["id"] for item in data["integrations"]}
+        self.assertEqual(integration_ids, {"email", "cloud_storage", "plugins", "webhooks"})
+        self.assertEqual(data["compatibility"]["recommendedMinimumMajor"], 6)
+        self.assertFalse(data["compatibility"]["proRequired"])
+        self.assertFalse(data["principles"]["storeCredentialsInManifest"])
+        self.assertFalse(data["principles"]["storeCredentialsInSetupProfile"])
+        self.assertFalse(data["principles"]["exportPopulatedSecrets"])
+        self.assertTrue(data["principles"]["requireTlsForRemoteConnections"])
+        email = next(item for item in data["integrations"] if item["id"] == "email")
+        self.assertIn("OAuth", email["authentication"]["preferred"])
+        self.assertTrue(email["providerGuides"])
+
     def test_shared_globals_match_expected_contract(self):
         data = load_json("config/global-variables.json")
         variables = data["variables"]
@@ -66,7 +80,7 @@ class ConfigTests(unittest.TestCase):
     def test_wizard_exposes_manifest_review_and_safe_export(self):
         html = (ROOT / "wizard/index.html").read_text(encoding="utf-8")
         js = (ROOT / "wizard/wizard.js").read_text(encoding="utf-8")
-        for marker in ("appTasks", "globalRows", "ackGlobals"):
+        for marker in ("appTasks", "globalRows", "ackGlobals", "integrationTasks"):
             self.assertIn(marker, html)
         for name, _, _ in [
             ("g_master_enabled", "Boolean", "true"),
@@ -84,6 +98,7 @@ class ConfigTests(unittest.TestCase):
             self.assertIn(name, js)
         self.assertIn("globalConflictsReviewed:true", js)
         self.assertIn("completedAppConfigurationTasks", js)
+        self.assertIn("completedIntegrationTasks", js)
         self.assertIn('recommendedMacroDroid:"6+"', js)
         self.assertIn("version 6 or newer", js)
 
