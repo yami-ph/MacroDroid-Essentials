@@ -70,7 +70,7 @@ class ConfigTests(unittest.TestCase):
         by_android = {entry["android"]: " ".join(entry["focus"]) for entry in data["entries"]}
         self.assertIn("POST_NOTIFICATIONS", by_android["13"])
         self.assertIn("SCHEDULE_EXACT_ALARM", by_android["14"])
-        self.assertIn("foreground-service", by_android["15"])
+        self.assertIn("foreground services", by_android["15"])
         self.assertTrue(data["rules"])
 
     def test_shizuku_and_xiaomi_guides_are_present(self):
