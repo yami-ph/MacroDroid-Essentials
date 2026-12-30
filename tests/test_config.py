@@ -63,6 +63,23 @@ class ConfigTests(unittest.TestCase):
         self.assertIn("OAuth", email["authentication"]["preferred"])
         self.assertTrue(email["providerGuides"])
 
+    def test_android_capability_matrix_covers_api_29_to_36(self):
+        data = load_json("config/android-capabilities.json")
+        api_levels = [api for entry in data["entries"] for api in entry["apiLevels"]]
+        self.assertEqual(api_levels, list(range(29, 37)))
+        self.assertIn("POST_NOTIFICATIONS", " ".join(data["entries"][4]["focus"]))
+        self.assertIn("SCHEDULE_EXACT_ALARM", " ".join(data["entries"][5]["focus"]))
+        self.assertIn("foreground-service", " ".join(data["entries"][6]["focus"]))
+        self.assertTrue(data["rules"])
+
+    def test_shizuku_and_xiaomi_guides_are_present(self):
+        shizuku = (ROOT / "docs/SHIZUKU.md").read_text(encoding="utf-8")
+        xiaomi = (ROOT / "docs/XIAOMI-HYPEROS.md").read_text(encoding="utf-8")
+        self.assertIn("Android 11 and newer", shizuku)
+        self.assertIn("after each device reboot", shizuku)
+        self.assertIn("Autostart", xiaomi)
+        self.assertIn("screen has been off", xiaomi)
+
     def test_shared_globals_match_expected_contract(self):
         data = load_json("config/global-variables.json")
         variables = data["variables"]
