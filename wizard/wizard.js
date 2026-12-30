@@ -67,7 +67,15 @@ const integrationTasks=[
  ["webhook_review","Review webhook endpoint and data exposure","Use HTTPS and narrowly scoped authentication"],
  ["secret_export_review","Remove populated secrets before export","Never export tokens, API keys or signed webhook URLs"]
 ];
-const state={mode:"shizuku",done:new Set(),appDone:new Set(),integrationDone:new Set()};
+const inventoryTasks=[
+ ["device_info","Record device manufacturer, model and Android API level","Do not record serial numbers or Android IDs"],
+ ["macro_inventory","Record macro names, categories and enabled state","Do not copy triggers, action bodies or private content"],
+ ["global_inventory","Record global variable names and types","Never record current global values"],
+ ["permission_inventory","Review Android permission and special-access states","Record granted, denied, not applicable or unknown"],
+ ["integration_inventory","Record configured integration types and plugin names","Do not record account identifiers or credentials"],
+ ["backup_inventory","Create and verify a MacroDroid backup","Keep the backup private and in a known location"]
+];
+const state={mode:"shizuku",done:new Set(),appDone:new Set(),integrationDone:new Set(),inventoryDone:new Set()};
 const tasks=document.querySelector("#tasks"),progress=document.querySelector("#progress"),exportBtn=document.querySelector("#export"),feedback=document.querySelector("#feedback");
 function addTask(container,id,label,hint,checked,onChange){
  const row=document.createElement("label");row.className="task";
@@ -85,6 +93,8 @@ function render(){
  globals.forEach(([name,type,value])=>{const tr=document.createElement("tr");[name,type,value].forEach((v,i)=>{const td=document.createElement("td");td.textContent=v;if(i===0)td.className="mono";tr.append(td)});rows.append(tr)});
  const integrationContainer=document.querySelector("#integrationTasks");integrationContainer.innerHTML="";
  integrationTasks.forEach(([id,label,hint])=>addTask(integrationContainer,id,label,hint,state.integrationDone.has(id),checked=>{checked?state.integrationDone.add(id):state.integrationDone.delete(id);update()}));
+ const inventoryContainer=document.querySelector("#inventoryTasks");inventoryContainer.innerHTML="";
+ inventoryTasks.forEach(([id,label,hint])=>addTask(inventoryContainer,id,label,hint,state.inventoryDone.has(id),checked=>{checked?state.inventoryDone.add(id):state.inventoryDone.delete(id);update()}));
  update();
 }
 function update(){
@@ -98,7 +108,7 @@ document.querySelectorAll('input[name="mode"]').forEach(el=>el.addEventListener(
 document.querySelectorAll(".choice").forEach(el=>el.addEventListener("click",()=>{document.querySelectorAll(".choice").forEach(x=>x.classList.remove("selected"));el.classList.add("selected")}));
 ["#ackBackup","#ackSecrets","#ackGlobals"].forEach(id=>document.querySelector(id).addEventListener("change",update));
 document.querySelector("#reset").addEventListener("click",()=>{
- state.done.clear();state.appDone.clear();state.integrationDone.clear();
+ state.done.clear();state.appDone.clear();state.integrationDone.clear();state.inventoryDone.clear();
  ["#ackBackup","#ackSecrets","#ackGlobals"].forEach(id=>document.querySelector(id).checked=false);
  render();
 });
@@ -112,7 +122,8 @@ exportBtn.addEventListener("click",()=>{
   completedPreparationTasks:[...state.done].filter(x=>x.startsWith(state.mode+":")).map(x=>x.split(":")[1]),
   completedAppConfigurationTasks:[...state.appDone],
   completedIntegrationTasks:[...state.integrationDone],
-  manifests:{appConfiguration:"macrodroid-app-baseline@1",sharedGlobals:"macrodroid-shared-global-variables@1",integrations:"macrodroid-integrations-baseline@1"},
+  completedInventoryTasks:[...state.inventoryDone],
+  manifests:{appConfiguration:"macrodroid-app-baseline@1",sharedGlobals:"macrodroid-shared-global-variables@1",integrations:"macrodroid-integrations-baseline@1",inventorySchema:"device-inventory-schema@1"},
   safety:{existingConfigurationBackupConfirmed:true,noSecretsInProfileConfirmed:true,globalConflictsReviewed:true}
  };
  const blob=new Blob([JSON.stringify(profile,null,2)],{type:"application/json"});
