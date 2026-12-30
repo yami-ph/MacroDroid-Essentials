@@ -72,10 +72,6 @@
         "External power connected/disconnected",
         "Battery level changed"
       ],
-      "localVariables": [
-        "l_battery_level",
-        "l_battery_temperature"
-      ],
       "notes": [
         "Existing device macro was tested; confirm exact reads/writes against its export before packaging."
       ]
@@ -97,10 +93,6 @@
         "Network transport changed",
         "Device boot"
       ],
-      "localVariables": [
-        "l_network_previous",
-        "l_network_current"
-      ],
       "notes": [
         "Existing device macro was confirmed working; confirm exact reads/writes against its export before packaging."
       ]
@@ -121,9 +113,6 @@
       "triggers": [
         "Failed device unlock attempt"
       ],
-      "localVariables": [
-        "l_timestamp"
-      ],
       "notifications": true,
       "reviewItems": [
         "Confirm and add g_notifications_enabled gating if this notification is intended to be controlled by Macro 05."
@@ -141,8 +130,7 @@
       ],
       "triggers": [
         "Quick Settings Tile 1"
-      ],
-      "localVariables": []
+      ]
     },
     {
       "id": "05-notification-manager",
@@ -156,8 +144,7 @@
       ],
       "triggers": [
         "Quick Settings Tile 2"
-      ],
-      "localVariables": []
+      ]
     }
   ],
   "globalCoverage": [
