@@ -7,11 +7,21 @@ A portable, offline-first setup toolkit for preparing and deploying MacroDroid c
 - Non-rooted Android with **Shizuku (recommended advanced path)**
 - Rooted Android
 
-> **Project status:** Foundation + initial configuration manifests. The wizard provides guided checklists and a local setup-profile export. It does not grant permissions, pair Shizuku, execute privileged operations, create globals, or import macros automatically.
+> **Project status:** Working foundation release candidate. The browser wizard provides guided checklists, manifest reviews and a local setup-profile export. It does not grant permissions, pair Shizuku, execute privileged operations, create globals, or import macros automatically. The five-macro collection remains subject to the release checks in the macro import guide.
 
 ## Start here
 
-Open [START-HERE.html](START-HERE.html), or open [wizard/index.html](wizard/index.html).
+Open [the project homepage](index.html) or [START-HERE.html](START-HERE.html), then launch the [interactive setup wizard](wizard/index.html).
+
+## What works now
+
+- Guided Standard, Shizuku and Root preparation paths.
+- Local checklists for MacroDroid settings, shared globals, integrations and migration inventory.
+- Privacy-conscious JSON setup-profile export.
+- Five foundation macro dependency map and documented manual import order.
+- Offline validation tests and GitHub Actions CI.
+
+The wizard records setup progress; it does not apply settings or create variables on the device.
 
 ## Initial setup manifests
 
@@ -23,8 +33,6 @@ Open [START-HERE.html](START-HERE.html), or open [wizard/index.html](wizard/inde
 - [Device inventory schema](config/device-inventory.schema.json) and [inventory guide](docs/INVENTORY.md) — privacy-minimized, read-only migration planning.
 - [Macro dependency manifest](config/macro-dependencies.json) and [import-order guide](docs/MACRO-IMPORT-ORDER.md) — foundation macro ordering and release checks.
 - [Shizuku guide](docs/SHIZUKU.md) and [Xiaomi HyperOS/MIUI notes](docs/XIAOMI-HYPEROS.md) — setup, reboot and manufacturer-specific checks.
-
-The wizard displays these setup steps and records checklist completion. It does not apply settings or create variables on the device.
 
 ## Safety principles
 
@@ -38,6 +46,7 @@ The wizard displays these setup steps and records checklist completion. It does 
 
 ## Repository layout
 
+- `index.html`, `site.css` — project homepage.
 - `wizard/` — browser-based setup experience.
 - `config/` — capability, application setup and global-variable manifests.
 - `scripts/` — read-only diagnostics and local checkpoint.

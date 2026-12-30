@@ -1,7 +1,7 @@
 # Roadmap
 
-## M0 — Repository foundation
-- [x] Offline landing page
+## M0 — Repository and web foundation
+- [x] Offline project homepage and responsive styling
 - [x] Browser-based setup wizard
 - [x] Standard, Shizuku and Root access-method selection
 - [x] Local setup-profile export
@@ -32,10 +32,11 @@
 - [ ] Dry-run, confirmation, execution and post-check contracts
 
 ## M3 — Macro suite integration
-- [x] Draft import-order/dependency manifest based on the five tested foundation macros
-- [ ] Validated macro exports for shared globals and foundation controllers
+- [x] Draft import-order/dependency manifest based on the five foundation macros
+- [ ] Validate every complete macro export against the current MacroDroid schema
+- [ ] Verify corrected Security Monitor import and device behavior
+- [ ] Package a distributable macro collection with safe global-variable migration
 - [ ] Preserve existing user customizations
-- [ ] Notification, battery and connectivity automation collections
 
 ## M4 — Integrations and migration
 - [x] General integrations manifest and guided email/cloud/plugin/webhook setup
@@ -45,7 +46,12 @@
 - [ ] Backup and restore workflow
 - [ ] Device-to-device migration report
 
+## Current working scope
+
+The homepage and browser wizard are usable as an offline guide. The wizard builds checklists and exports a local profile; it does not configure Android or MacroDroid automatically. The macro dependency map is documentation and validation metadata, not a verified import archive.
+
 ## Acceptance criteria
+
 - No secrets in repository, exported profile or macro package.
 - No privileged command runs without explicit confirmation.
 - Every operation has prerequisites, rollback guidance and a verification step.
