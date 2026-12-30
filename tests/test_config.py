@@ -81,6 +81,17 @@ class ConfigTests(unittest.TestCase):
         self.assertIn("Autostart", xiaomi)
         self.assertIn("screen has been off", xiaomi)
 
+    def test_inventory_schema_is_privacy_minimized(self):
+        schema = load_json("config/device-inventory.schema.json")
+        self.assertEqual(schema["properties"]["inventoryType"]["const"], "macrodroid-device-inventory")
+        global_properties = schema["properties"]["globals"]["items"]["properties"]
+        self.assertEqual(set(global_properties), {"name", "type"})
+        device_properties = schema["properties"]["device"]["properties"]
+        self.assertNotIn("serialNumber", device_properties)
+        self.assertNotIn("androidId", device_properties)
+        self.assertNotIn("accountEmail", schema["properties"]["macroDroid"]["properties"])
+        self.assertTrue((ROOT / "docs/INVENTORY.md").is_file())
+
     def test_shared_globals_match_expected_contract(self):
         data = load_json("config/global-variables.json")
         variables = data["variables"]
@@ -98,7 +109,7 @@ class ConfigTests(unittest.TestCase):
     def test_wizard_exposes_manifest_review_and_safe_export(self):
         html = (ROOT / "wizard/index.html").read_text(encoding="utf-8")
         js = (ROOT / "wizard/wizard.js").read_text(encoding="utf-8")
-        for marker in ("appTasks", "globalRows", "ackGlobals", "integrationTasks"):
+        for marker in ("appTasks", "globalRows", "ackGlobals", "integrationTasks", "inventoryTasks"):
             self.assertIn(marker, html)
         for name, _, _ in [
             ("g_master_enabled", "Boolean", "true"),
@@ -117,6 +128,8 @@ class ConfigTests(unittest.TestCase):
         self.assertIn("globalConflictsReviewed:true", js)
         self.assertIn("completedAppConfigurationTasks", js)
         self.assertIn("completedIntegrationTasks", js)
+        self.assertIn("completedInventoryTasks", js)
+        self.assertIn('inventorySchema:"device-inventory-schema@1"', js)
         self.assertIn('integrations:"macrodroid-integrations-baseline@1"', js)
         self.assertNotIn("licensed as intended", js)
         self.assertIn('recommendedMacroDroid:"6+"', js)
