@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111827">
+  <title>Setup Wizard · MacroDroid Essentials</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="shell wizard">
+    <nav><a href="../START-HERE.html">← Start page</a><span>SETUP WIZARD · FOUNDATION</span></nav>
+    <header class="intro">
+      <div class="eyebrow">DEVICE PREPARATION</div>
+      <h1>Let's prepare<br><span>your device.</span></h1>
+      <p>This wizard builds a checklist for your chosen installation path. It does not silently change Android settings.</p>
+    </header>
+    <section class="panel">
+      <div class="panel-heading"><div><div class="eyebrow">STEP 1 OF 4</div><h2>Choose access method</h2></div><span class="counter" id="progress">0%</span></div>
+      <div class="choices" role="group" aria-label="Access method">
+        <label class="choice"><input type="radio" name="mode" value="standard"><span><b>Standard Android</b><small>No root or Shizuku</small></span></label>
+        <label class="choice selected"><input type="radio" name="mode" value="shizuku" checked><span><b>Shizuku</b><small>Recommended for non-rooted devices</small></span><i>Recommended</i></label>
+        <label class="choice"><input type="radio" name="mode" value="root"><span><b>Root</b><small>Advanced system access</small></span></label>
+      </div>
+      <div class="notice"><b>Important</b><p>Shizuku is not root. It exposes supported APIs through an authorized service. Some operations still require manual confirmation or root.</p></div>
+      <div class="panel-heading section-heading"><div><div class="eyebrow">STEP 2 OF 4</div><h2>Preparation checklist</h2></div></div>
+      <div id="tasks" class="tasks" aria-live="polite"></div>
+      <div class="panel-heading section-heading"><div><div class="eyebrow">STEP 3 OF 4</div><h2>Review safety checks</h2></div></div>
+      <label class="ack"><input type="checkbox" id="ackBackup"> I will back up my existing MacroDroid configuration before importing or changing anything.</label>
+      <label class="ack"><input type="checkbox" id="ackSecrets"> I will not put passwords, tokens or Shizuku pairing codes in exported macros or this profile.</label>
+      <div class="panel-heading section-heading"><div><div class="eyebrow">STEP 4 OF 4</div><h2>Save setup profile</h2></div></div>
+      <p class="muted">The profile stores choices and checklist progress only. It contains no credentials or device identifiers.</p>
+      <div class="actions"><button class="secondary" id="reset">Reset checklist</button><button class="primary" id="export" disabled>Export setup profile ↓</button></div>
+      <p id="feedback" class="feedback" role="status">Complete both safety checks to export your profile.</p>
+    </section>
+    <footer>Local-only wizard · Profile export is generated in your browser.</footer>
+  </main>
+  <script src="wizard.js"></script>
+</body>
+</html>
