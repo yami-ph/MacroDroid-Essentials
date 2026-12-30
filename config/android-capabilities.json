@@ -1,0 +1,126 @@
+{
+  "schemaVersion": 1,
+  "manifestId": "android-api-capability-matrix",
+  "title": "Android capability and permission review matrix",
+  "purpose": "Identify Android platform changes that may affect MacroDroid setup. This is a review aid, not a claim that every permission is required.",
+  "entries": [
+    {
+      "android": "10",
+      "apiLevels": [
+        29
+      ],
+      "focus": [
+        "Background location is a separate permission decision for apps that need location while not in use.",
+        "Scoped storage transition affects file access and storage workflows."
+      ],
+      "setupChecks": [
+        "Grant background location only when a selected automation genuinely needs it.",
+        "Test file actions against the current Android storage model.",
+        "On non-rooted devices, Shizuku computer-assisted ADB startup may be used."
+      ]
+    },
+    {
+      "android": "11",
+      "apiLevels": [
+        30
+      ],
+      "focus": [
+        "Scoped storage is enforced for apps targeting API 30, with limited exceptions.",
+        "One-time permission and permission auto-reset behavior affect long-lived access."
+      ],
+      "setupChecks": [
+        "Re-check file/media access instead of assuming broad storage access.",
+        "Review whether infrequently used integrations need permissions again.",
+        "Shizuku wireless-debugging startup is supported from Android 11."
+      ]
+    },
+    {
+      "android": "12 / 12L",
+      "apiLevels": [
+        31,
+        32
+      ],
+      "focus": [
+        "Bluetooth scanning, connecting and advertising use the Nearby devices permission group for applicable apps.",
+        "Apps targeting API 31+ face foreground-service background-start restrictions, subject to exceptions.",
+        "Exact alarms require the applicable Alarms & reminders access for apps targeting API 31+."
+      ],
+      "setupChecks": [
+        "Grant Nearby devices only for selected Bluetooth workflows.",
+        "Review exact-alarm access only for automations that need precise scheduling.",
+        "Test macros that start long-running services from background triggers."
+      ]
+    },
+    {
+      "android": "13",
+      "apiLevels": [
+        33
+      ],
+      "focus": [
+        "POST_NOTIFICATIONS is a runtime permission for non-exempt notifications.",
+        "NEARBY_WIFI_DEVICES applies to supported Wi-Fi device operations when the app targets API 33+."
+      ],
+      "setupChecks": [
+        "Allow MacroDroid notifications if you rely on its service or automation notifications.",
+        "Review notification channels separately from the runtime notification permission.",
+        "Grant nearby Wi-Fi access only for features that use those APIs."
+      ]
+    },
+    {
+      "android": "14",
+      "apiLevels": [
+        34
+      ],
+      "focus": [
+        "SCHEDULE_EXACT_ALARM is no longer pre-granted to most newly installed apps targeting API 33+; availability depends on app and use case.",
+        "Apps targeting API 34+ must declare appropriate foreground-service types and related permissions."
+      ],
+      "setupChecks": [
+        "Re-check Alarms & reminders after installation or migration.",
+        "If a background action fails, inspect the relevant foreground-service requirement rather than granting unrelated permissions."
+      ]
+    },
+    {
+      "android": "15",
+      "apiLevels": [
+        35
+      ],
+      "focus": [
+        "Apps targeting API 35+ face time limits for dataSync and mediaProcessing foreground services.",
+        "Some foreground services can no longer be launched from BOOT_COMPLETED receivers when targeting API 35+."
+      ],
+      "setupChecks": [
+        "Test long-running transfer or processing macros for timeout behavior.",
+        "Verify boot-triggered workflows after reboot; do not assume they can start every foreground service."
+      ]
+    },
+    {
+      "android": "16",
+      "apiLevels": [
+        36
+      ],
+      "focus": [
+        "Jobs started from a foreground service are subject to their respective runtime quotas, including jobs scheduled through common work libraries."
+      ],
+      "setupChecks": [
+        "Test lengthy background workflows under normal device use and after reboot.",
+        "Prefer user-initiated transfer mechanisms where the app provides them; do not assume foreground status removes all quotas."
+      ]
+    }
+  ],
+  "rules": [
+    "Android API-level behavior and MacroDroid app-version compatibility are separate dimensions.",
+    "Some restrictions depend on the target SDK of MacroDroid or a companion app, not only the Android version installed on the device.",
+    "A permission should be recommended only when a selected MacroDroid feature requires it.",
+    "Manufacturer battery and background-management layers may add restrictions beyond the Android platform.",
+    "Re-verify this matrix against current Android documentation and the installed MacroDroid behavior before changing permissions."
+  ],
+  "sources": [
+    "https://developer.android.com/about/versions/12/behavior-changes-12",
+    "https://developer.android.com/develop/ui/compose/notifications/notification-permission",
+    "https://developer.android.com/about/versions/14/behavior-changes-all",
+    "https://developer.android.com/develop/background-work/services/fgs/service-types",
+    "https://developer.android.com/develop/background-work/services/fgs/changes",
+    "https://developer.android.com/develop/background-work/services/fgs/timeout"
+  ]
+}
