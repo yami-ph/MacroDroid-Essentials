@@ -112,7 +112,7 @@ exportBtn.addEventListener("click",()=>{
   completedPreparationTasks:[...state.done].filter(x=>x.startsWith(state.mode+":")).map(x=>x.split(":")[1]),
   completedAppConfigurationTasks:[...state.appDone],
   completedIntegrationTasks:[...state.integrationDone],
-  manifests:{appConfiguration:"macrodroid-app-baseline@1",sharedGlobals:"macrodroid-shared-global-variables@1"},
+  manifests:{appConfiguration:"macrodroid-app-baseline@1",sharedGlobals:"macrodroid-shared-global-variables@1",integrations:"macrodroid-integrations-baseline@1"},
   safety:{existingConfigurationBackupConfirmed:true,noSecretsInProfileConfirmed:true,globalConflictsReviewed:true}
  };
  const blob=new Blob([JSON.stringify(profile,null,2)],{type:"application/json"});
