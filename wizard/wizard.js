@@ -45,17 +45,17 @@ const appTasks=[
  ["backup_verify","Verify backup can be located","Keep it in a known, durable location"]
 ];
 const globals=[
- ["g_master_enabled","Boolean","true"],
- ["g_security_enabled","Boolean","true"],
- ["g_notifications_enabled","Boolean","true"],
- ["g_battery_saver_active","Boolean","false"],
- ["g_charging","Boolean","false"],
- ["g_wifi_connected","Boolean","false"],
- ["g_network_type","String","Unknown"],
- ["g_last_alert_time","Integer","0"],
- ["g_last_backup_time","Integer","0"],
- ["g_last_security_event","String",'"" (empty)'],
- ["g_automation_status","String","Normal"]
+ ["g_master_enabled","Boolean","true","active"],
+ ["g_security_enabled","Boolean","true","active"],
+ ["g_notifications_enabled","Boolean","true","active"],
+ ["g_battery_saver_active","Boolean","false","reserved"],
+ ["g_charging","Boolean","false","active"],
+ ["g_wifi_connected","Boolean","false","active"],
+ ["g_network_type","String","Unknown","active"],
+ ["g_last_alert_time","Integer","0","reserved"],
+ ["g_last_backup_time","Integer","0","reserved"],
+ ["g_last_security_event","String",'"" (empty)',"active"],
+ ["g_automation_status","String","Normal","reserved"]
 ];
 const integrationTasks=[
  ["email_provider","Choose an email provider and supported sign-in method","Prefer provider-supported OAuth or official sign-in"],
@@ -90,7 +90,7 @@ function render(){
  const appContainer=document.querySelector("#appTasks");appContainer.innerHTML="";
  appTasks.forEach(([id,label,hint])=>addTask(appContainer,id,label,hint,state.appDone.has(id),checked=>{checked?state.appDone.add(id):state.appDone.delete(id);update()}));
  const rows=document.querySelector("#globalRows");rows.innerHTML="";
- globals.forEach(([name,type,value])=>{const tr=document.createElement("tr");[name,type,value].forEach((v,i)=>{const td=document.createElement("td");td.textContent=v;if(i===0)td.className="mono";tr.append(td)});rows.append(tr)});
+ globals.forEach(([name,type,value,flag])=>{const tr=document.createElement("tr");[name,type,flag==="reserved"?"Reserved":"Active",flag==="reserved"?"Not required yet":value].forEach((v,i)=>{const td=document.createElement("td");td.textContent=v;if(i===0)td.className="mono";tr.append(td)});rows.append(tr)});
  const integrationContainer=document.querySelector("#integrationTasks");integrationContainer.innerHTML="";
  integrationTasks.forEach(([id,label,hint])=>addTask(integrationContainer,id,label,hint,state.integrationDone.has(id),checked=>{checked?state.integrationDone.add(id):state.integrationDone.delete(id);update()}));
  const inventoryContainer=document.querySelector("#inventoryTasks");inventoryContainer.innerHTML="";
