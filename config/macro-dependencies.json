@@ -1,264 +1,54 @@
 {
-    "schemaVersion": 1,
-    "manifestId": "macrodroid-macro-dependencies",
-    "title": "MacroDroid Essentials macro dependency and import order",
-    "status": "draft-needs-export-verification",
-    "compatibility": {
-        "recommendedMinimumMajor": 6,
-        "proRequired": false,
-        "featureLicenseChecks": "Feature-specific only."
-    },
-    "safety": {
-        "backupBeforeImport": true,
-        "globalConflictReviewRequired": true,
-        "preserveExistingMacros": true,
-        "preserveExistingGlobalValues": true,
-        "automaticOverwrite": false,
-        "deviceImportVerified": false,
-        "macroExportsSchemaValidated": false
-    },
-    "importOrder": [
-        {
-            "order": 1,
-            "id": "shared-global-foundation",
-            "kind": "manual-global-review",
-            "description": "Review and create only missing shared globals. Resolve same-name type conflicts manually; preserve all existing values."
-        },
-        {
-            "order": 2,
-            "id": "04-master-automation-controller",
-            "macro": "04 Master Automation Controller",
-            "description": "Install the master Quick Settings controller before enabling dependent automations."
-        },
-        {
-            "order": 3,
-            "id": "05-notification-manager",
-            "macro": "05 Notification Manager",
-            "description": "Install the notification Quick Settings controller before enabling notification-producing macros."
-        },
-        {
-            "order": 4,
-            "id": "01-battery-monitor",
-            "macro": "01 Battery Monitor",
-            "description": "Install after the shared globals and master controller."
-        },
-        {
-            "order": 5,
-            "id": "02-network-monitor",
-            "macro": "02 Network Monitor",
-            "description": "Install after the shared globals and master controller."
-        },
-        {
-            "order": 6,
-            "id": "03-security-monitor",
-            "macro": "03 Security Monitor",
-            "description": "Install after the shared globals and both controllers; review notification gating before release."
-        }
-    ],
-    "macros": [
-        {
-            "id": "01-battery-monitor",
-            "name": "01 Battery Monitor",
-            "category": "Battery",
-            "verifiedOnDevice": true,
-            "exportValidated": true,
-            "reads": [
-                "g_master_enabled"
-            ],
-            "writes": [
-                "g_charging"
-            ],
-            "triggers": [
-                "External power connected/disconnected",
-                "Battery level changed"
-            ],
-            "notes": [
-                "Existing device macro was tested; confirm exact reads/writes against its export before packaging."
-            ]
-        },
-        {
-            "id": "02-network-monitor",
-            "name": "02 Network Monitor",
-            "category": "Connectivity",
-            "verifiedOnDevice": true,
-            "exportValidated": true,
-            "reads": [
-                "g_master_enabled",
-                "g_network_type"
-            ],
-            "writes": [
-                "g_network_type",
-                "g_wifi_connected"
-            ],
-            "triggers": [
-                "Network transport changed",
-                "Device boot"
-            ],
-            "notes": [
-                "Existing device macro was confirmed working; confirm exact reads/writes against its export before packaging."
-            ]
-        },
-        {
-            "id": "03-security-monitor",
-            "name": "03 Security Monitor",
-            "category": "Security",
-            "verifiedOnDevice": true,
-            "exportValidated": true,
-            "reads": [
-                "g_master_enabled",
-                "g_security_enabled"
-            ],
-            "writes": [
-                "g_last_security_event"
-            ],
-            "triggers": [
-                "Failed device unlock attempt"
-            ],
-            "notifications": true,
-            "reviewItems": [
-                "Security alerts intentionally remain independent of g_notifications_enabled.",
-                "The corrected macro must be imported and device-tested before release."
-            ]
-        },
-        {
-            "id": "04-master-automation-controller",
-            "name": "04 Master Automation Controller",
-            "category": "System",
-            "verifiedOnDevice": true,
-            "exportValidated": true,
-            "reads": [],
-            "writes": [
-                "g_master_enabled"
-            ],
-            "triggers": [
-                "Quick Settings Tile 1"
-            ]
-        },
-        {
-            "id": "05-notification-manager",
-            "name": "05 Notification Manager",
-            "category": "System",
-            "verifiedOnDevice": true,
-            "exportValidated": true,
-            "reads": [],
-            "writes": [
-                "g_notifications_enabled"
-            ],
-            "triggers": [
-                "Quick Settings Tile 2"
-            ]
-        }
-    ],
-    "globalCoverage": [
-        {
-            "name": "g_master_enabled",
-            "currentStatus": "active",
-            "readBy": [
-                "01-battery-monitor",
-                "02-network-monitor",
-                "03-security-monitor"
-            ],
-            "writtenBy": [
-                "04-master-automation-controller"
-            ]
-        },
-        {
-            "name": "g_security_enabled",
-            "currentStatus": "active",
-            "readBy": [
-                "03-security-monitor"
-            ],
-            "writtenBy": [],
-            "notes": [
-                "No dedicated security toggle controller in the current five-macro set."
-            ]
-        },
-        {
-            "name": "g_notifications_enabled",
-            "currentStatus": "active",
-            "readBy": [],
-            "writtenBy": [
-                "05-notification-manager"
-            ],
-            "notes": [
-                "Controls optional notifications; critical Security Monitor alerts are independent."
-            ]
-        },
-        {
-            "name": "g_battery_saver_active",
-            "currentStatus": "reserved",
-            "readBy": [],
-            "writtenBy": [],
-            "notes": [
-                "No writer confirmed in the current five-macro set."
-            ]
-        },
-        {
-            "name": "g_charging",
-            "currentStatus": "active",
-            "readBy": [],
-            "writtenBy": [
-                "01-battery-monitor"
-            ]
-        },
-        {
-            "name": "g_wifi_connected",
-            "currentStatus": "active",
-            "readBy": [],
-            "writtenBy": [
-                "02-network-monitor"
-            ]
-        },
-        {
-            "name": "g_network_type",
-            "currentStatus": "active",
-            "readBy": [
-                "02-network-monitor"
-            ],
-            "writtenBy": [
-                "02-network-monitor"
-            ]
-        },
-        {
-            "name": "g_last_alert_time",
-            "currentStatus": "reserved",
-            "readBy": [],
-            "writtenBy": [],
-            "notes": [
-                "No writer or reader confirmed in the current five-macro set."
-            ]
-        },
-        {
-            "name": "g_last_backup_time",
-            "currentStatus": "reserved",
-            "readBy": [],
-            "writtenBy": [],
-            "notes": [
-                "No writer or reader confirmed in the current five-macro set."
-            ]
-        },
-        {
-            "name": "g_last_security_event",
-            "currentStatus": "active",
-            "readBy": [],
-            "writtenBy": [
-                "03-security-monitor"
-            ]
-        },
-        {
-            "name": "g_automation_status",
-            "currentStatus": "reserved",
-            "readBy": [],
-            "writtenBy": [],
-            "notes": [
-                "No writer or reader confirmed in the current five-macro set."
-            ]
-        }
-    ],
-    "releaseBlockers": [
-        "Verify actual global-variable import behavior with a backup and a controlled test before distributing any importable globals package.",
-        "Schema-validate every macro export before publishing it.",
-        "Decide whether reserved globals remain in the shared contract or are assigned to future modules.",
-        "Import and device-test the corrected Security Monitor before release."
-    ]
+  "schemaVersion": 1,
+  "manifestId": "macrodroid-macro-dependencies",
+  "title": "MacroDroid Essentials macro dependency and import order",
+  "status": "draft-needs-export-verification",
+  "compatibility": {
+    "recommendedMinimumMajor": 6,
+    "proRequired": false,
+    "featureLicenseChecks": "Feature-specific only."
+  },
+  "safety": {
+    "backupBeforeImport": true,
+    "globalConflictReviewRequired": true,
+    "preserveExistingMacros": true,
+    "preserveExistingGlobalValues": true,
+    "automaticOverwrite": false,
+    "deviceImportVerified": false,
+    "macroExportsSchemaValidated": false
+  },
+  "importOrder": [
+    {"order": 1, "id": "shared-global-foundation", "kind": "manual-global-review", "description": "Review and create only missing shared globals. Resolve same-name type conflicts manually; preserve all existing values."},
+    {"order": 2, "id": "04-master-automation-controller", "macro": "04 Master Automation Controller", "description": "Install the master Quick Settings controller before enabling dependent automations."},
+    {"order": 3, "id": "05-notification-manager", "macro": "05 Notification Manager", "description": "Install the notification Quick Settings controller before enabling notification-producing macros."},
+    {"order": 4, "id": "01-battery-monitor", "macro": "01 Battery Monitor", "description": "Install after the shared globals and master controller."},
+    {"order": 5, "id": "02-network-monitor", "macro": "02 Network Monitor", "description": "Install after the shared globals and master controller."},
+    {"order": 6, "id": "03-security-monitor", "macro": "03 Security Monitor", "description": "Import only after safe configuration review; device verification is still pending."}
+  ],
+  "macros": [
+    {"id": "01-battery-monitor", "name": "01 Battery Monitor", "category": "Battery", "verifiedOnDevice": true, "exportValidated": true, "reads": ["g_master_enabled"], "writes": ["g_charging"], "triggers": ["External power connected/disconnected", "Battery level changed"], "notes": ["Device behavior and dependency mapping have been tested; official export-schema validation remains pending."]},
+    {"id": "02-network-monitor", "name": "02 Network Monitor", "category": "Connectivity", "verifiedOnDevice": true, "exportValidated": true, "reads": ["g_master_enabled", "g_network_type"], "writes": ["g_network_type", "g_wifi_connected"], "triggers": ["Network transport changed", "Device boot"], "notes": ["Device behavior and dependency mapping have been tested; official export-schema validation remains pending."]},
+    {"id": "03-security-monitor", "name": "03 Security Monitor", "category": "Security", "verifiedOnDevice": false, "exportValidated": true, "reads": ["g_master_enabled", "g_security_enabled"], "writes": ["g_last_security_event"], "triggers": ["Failed device unlock attempt"], "notifications": true, "reviewItems": ["Corrected macro import/configuration check is pending; do not generate failed unlock attempts for testing.", "Security alerts intentionally remain independent of g_notifications_enabled."]},
+    {"id": "04-master-automation-controller", "name": "04 Master Automation Controller", "category": "System", "verifiedOnDevice": true, "exportValidated": true, "reads": [], "writes": ["g_master_enabled"], "triggers": ["Quick Settings Tile 1"]},
+    {"id": "05-notification-manager", "name": "05 Notification Manager", "category": "System", "verifiedOnDevice": true, "exportValidated": true, "reads": [], "writes": ["g_notifications_enabled"], "triggers": ["Quick Settings Tile 2"]}
+  ],
+  "globalCoverage": [
+    {"name": "g_master_enabled", "currentStatus": "active", "readBy": ["01-battery-monitor", "02-network-monitor", "03-security-monitor"], "writtenBy": ["04-master-automation-controller"]},
+    {"name": "g_security_enabled", "currentStatus": "active", "readBy": ["03-security-monitor"], "writtenBy": [], "notes": ["No dedicated security toggle controller in the current five-macro set."]},
+    {"name": "g_notifications_enabled", "currentStatus": "active", "readBy": [], "writtenBy": ["05-notification-manager"], "notes": ["Controls optional notifications; critical Security Monitor alerts are independent."]},
+    {"name": "g_battery_saver_active", "currentStatus": "reserved", "readBy": [], "writtenBy": [], "notes": ["No writer confirmed in the current five-macro set."]},
+    {"name": "g_charging", "currentStatus": "active", "readBy": [], "writtenBy": ["01-battery-monitor"]},
+    {"name": "g_wifi_connected", "currentStatus": "active", "readBy": [], "writtenBy": ["02-network-monitor"]},
+    {"name": "g_network_type", "currentStatus": "active", "readBy": ["02-network-monitor"], "writtenBy": ["02-network-monitor"]},
+    {"name": "g_last_alert_time", "currentStatus": "reserved", "readBy": [], "writtenBy": [], "notes": ["No writer or reader confirmed in the current five-macro set."]},
+    {"name": "g_last_backup_time", "currentStatus": "reserved", "readBy": [], "writtenBy": [], "notes": ["No writer or reader confirmed in the current five-macro set."]},
+    {"name": "g_last_security_event", "currentStatus": "active", "readBy": [], "writtenBy": ["03-security-monitor"]},
+    {"name": "g_automation_status", "currentStatus": "reserved", "readBy": [], "writtenBy": [], "notes": ["No writer or reader confirmed in the current five-macro set."]}
+  ],
+  "releaseBlockers": [
+    "Verify actual global-variable import behavior with a backup and a controlled disposable-variable test before distributing any importable globals package.",
+    "Validate every complete macro export against the current official MacroDroid schema; dependency validation is not schema validation.",
+    "Decide whether reserved globals remain in the shared contract or are assigned to future modules.",
+    "Import and safely inspect the corrected Security Monitor on-device; do not induce failed unlock attempts."
+  ]
 }
