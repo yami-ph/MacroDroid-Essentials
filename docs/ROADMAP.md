@@ -17,10 +17,11 @@
 - [x] Global-variable conflict and migration safety rules
 - [x] Wizard review for app configuration and shared globals
 - [ ] Verify setting labels and behavior across representative MacroDroid 6+ releases and license tiers
-- [ ] Define Android/API-level capability matrix
+- [x] Define Android/API-level capability matrix
 - [ ] Read-only inventory of existing macros and globals
-- [ ] Xiaomi HyperOS/MIUI device-specific setup notes
-- [ ] Shizuku startup and reboot recovery validation
+- [x] Xiaomi HyperOS/MIUI device-specific setup notes
+- [x] Document Shizuku startup and reboot recovery requirements
+- [ ] Validate Shizuku startup and reboot recovery on a target device
 
 ## M2 — Safe bootstrap
 - [ ] ADB preflight and explicit command preview
