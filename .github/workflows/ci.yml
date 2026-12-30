@@ -5,6 +5,7 @@ on:
     branches:
       - main
       - "feature/**"
+      - "feat/**"
   pull_request:
     branches:
       - main
@@ -50,10 +51,23 @@ jobs:
           python -m json.tool config/device-inventory.schema.json
           python -m json.tool config/macro-dependencies.json
 
+      - name: Check macro export validator syntax
+        run: python -m py_compile scripts/validate_macro_exports.py
+
+      - name: Validate all configuration JSON files
+        run: |
+          find config -type f -name '*.json' -print0 | while IFS= read -r -d '' file; do
+            echo "[INFO] Validating $file"
+            python -m json.tool "$file" >/dev/null || exit 1
+          done
+
       - name: Check shell script syntax
         run: |
           sh -n scripts/preflight-adb.sh
           sh -n scripts/checkpoint.sh
+
+      - name: Compile-check Python sources
+        run: python -m compileall -q scripts tests
 
       - name: Check wizard JavaScript syntax
         run: node --check wizard/wizard.js

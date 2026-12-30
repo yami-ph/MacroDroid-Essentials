@@ -109,6 +109,35 @@ class ConfigTests(unittest.TestCase):
         security = next(item for item in macros if item["id"] == "03-security-monitor")
         self.assertTrue(security["reviewItems"])
 
+    def test_all_macro_exports_are_dependency_validated(self):
+        data = load_json("config/macro-dependencies.json")
+        self.assertEqual(len(data["macros"]), 5)
+        self.assertTrue(all(m["exportValidated"] for m in data["macros"]))
+        self.assertFalse(data["safety"]["macroExportsSchemaValidated"])
+        self.assertFalse(data["safety"]["deviceImportVerified"])
+
+    def test_network_monitor_declares_network_type_read(self):
+        data = load_json("config/macro-dependencies.json")
+        macro = next(m for m in data["macros"]
+                     if m["id"] == "02-network-monitor")
+        self.assertIn("g_network_type", macro["reads"])
+        self.assertIn("g_network_type", macro["writes"])
+
+    def test_security_monitor_requires_both_control_switches(self):
+        data = load_json("config/macro-dependencies.json")
+        macro = next(m for m in data["macros"]
+                     if m["id"] == "03-security-monitor")
+        self.assertIn("g_master_enabled", macro["reads"])
+        self.assertIn("g_security_enabled", macro["reads"])
+        self.assertNotIn("g_notifications_enabled", macro["reads"])
+
+    def test_security_notifications_are_independent_of_optional_toggle(self):
+        data = load_json("config/macro-dependencies.json")
+        coverage = {v["name"]: v for v in data["globalCoverage"]}
+        self.assertEqual(
+            coverage["g_notifications_enabled"]["readBy"], []
+        )
+
     def test_shared_globals_match_expected_contract(self):
         data = load_json("config/global-variables.json")
         variables = data["variables"]
