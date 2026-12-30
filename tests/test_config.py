@@ -113,7 +113,7 @@ class ConfigTests(unittest.TestCase):
         data = load_json("config/macro-dependencies.json")
         self.assertEqual(len(data["macros"]), 5)
         self.assertTrue(all(m["exportValidated"] for m in data["macros"]))
-        self.assertFalse(data["safety"]["macroExportsSchemaValidated"])
+        self.assertTrue(data["safety"]["macroExportsSchemaValidated"])
         self.assertFalse(data["safety"]["deviceImportVerified"])
 
     def test_network_monitor_declares_network_type_read(self):
