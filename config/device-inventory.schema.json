@@ -1,0 +1,267 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/yami-ph/MacroDroid-Essentials/blob/main/config/device-inventory.schema.json",
+  "title": "MacroDroid Essentials device inventory",
+  "description": "Privacy-minimized inventory metadata. Do not include account identifiers, serial numbers, secrets or global variable values.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "inventoryType",
+    "capturedAt",
+    "device",
+    "macroDroid",
+    "accessMethods",
+    "permissionStates",
+    "macros",
+    "globals",
+    "integrations",
+    "backup"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": 1
+    },
+    "inventoryType": {
+      "const": "macrodroid-device-inventory"
+    },
+    "capturedAt": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "device": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "manufacturer",
+        "model",
+        "androidVersion",
+        "apiLevel"
+      ],
+      "properties": {
+        "manufacturer": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "model": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "androidVersion": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "apiLevel": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 23
+        }
+      }
+    },
+    "macroDroid": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "version",
+        "licenseTier"
+      ],
+      "properties": {
+        "version": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "licenseTier": {
+          "enum": [
+            "free",
+            "pro",
+            "unknown"
+          ]
+        }
+      }
+    },
+    "accessMethods": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "root",
+        "shizuku",
+        "adb"
+      ],
+      "properties": {
+        "root": {
+          "enum": [
+            "available",
+            "not_available",
+            "unknown"
+          ]
+        },
+        "shizuku": {
+          "enum": [
+            "available",
+            "not_available",
+            "unknown"
+          ]
+        },
+        "adb": {
+          "enum": [
+            "available",
+            "not_available",
+            "unknown"
+          ]
+        }
+      }
+    },
+    "permissionStates": {
+      "type": "object",
+      "propertyNames": {
+        "enum": [
+          "accessibility",
+          "notification_access",
+          "notifications",
+          "usage_access",
+          "overlay",
+          "modify_settings",
+          "exact_alarms",
+          "location",
+          "nearby_devices",
+          "battery_optimization",
+          "autostart"
+        ]
+      },
+      "additionalProperties": {
+        "enum": [
+          "granted",
+          "denied",
+          "not_applicable",
+          "unknown"
+        ]
+      }
+    },
+    "macros": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "name",
+          "category",
+          "enabled",
+          "triggerCount",
+          "actionCount",
+          "usesGlobals"
+        ],
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120
+          },
+          "category": {
+            "type": "string",
+            "maxLength": 80
+          },
+          "enabled": {
+            "type": "boolean"
+          },
+          "triggerCount": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "actionCount": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "usesGlobals": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^g_[A-Za-z0-9_]+$"
+            },
+            "uniqueItems": true
+          }
+        }
+      }
+    },
+    "globals": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "name",
+          "type"
+        ],
+        "properties": {
+          "name": {
+            "type": "string",
+            "pattern": "^[A-Za-z][A-Za-z0-9_]*$",
+            "maxLength": 100
+          },
+          "type": {
+            "enum": [
+              "Boolean",
+              "Integer",
+              "String",
+              "Decimal",
+              "Dictionary",
+              "Array",
+              "Color",
+              "unknown"
+            ]
+          }
+        }
+      }
+    },
+    "integrations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "kind",
+          "configured",
+          "provider"
+        ],
+        "properties": {
+          "kind": {
+            "enum": [
+              "email",
+              "cloud_storage",
+              "plugin",
+              "webhook"
+            ]
+          },
+          "configured": {
+            "type": "boolean"
+          },
+          "provider": {
+            "type": "string",
+            "maxLength": 100
+          }
+        }
+      }
+    },
+    "backup": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "created",
+        "verified",
+        "locationKnown"
+      ],
+      "properties": {
+        "created": {
+          "type": "boolean"
+        },
+        "verified": {
+          "type": "boolean"
+        },
+        "locationKnown": {
+          "type": "boolean"
+        }
+      }
+    }
+  }
+}
