@@ -55,7 +55,7 @@ class MacroManifestConsistencyTests(unittest.TestCase):
         errors = validate_manifests(data, self.globals_manifest)
         self.assertTrue(any("importOrder coverage mismatch" in e for e in errors))
 
-    def test_unverified_security_macro_is_not_marked_device_verified(self):
+    def test_schema_validation_passed_but_security_device_check_is_pending(self):
         security = next(
             item for item in self.dependencies["macros"]
             if item["id"] == "03-security-monitor"
@@ -63,7 +63,7 @@ class MacroManifestConsistencyTests(unittest.TestCase):
         self.assertFalse(security["verifiedOnDevice"])
         self.assertTrue(security["exportValidated"])
         self.assertFalse(self.dependencies["safety"]["deviceImportVerified"])
-        self.assertFalse(self.dependencies["safety"]["macroExportsSchemaValidated"])
+        self.assertTrue(self.dependencies["safety"]["macroExportsSchemaValidated"])
 
     def test_category_is_required(self):
         data = copy.deepcopy(self.dependencies)

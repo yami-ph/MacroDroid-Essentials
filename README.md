@@ -79,7 +79,7 @@ See [docs/CI.md](docs/CI.md) for automated checks and [docs/TERMUX-CHECKPOINT.md
 
 ## Compatibility
 
-Recommended baseline: MacroDroid version 6 and newer. Pro is not a project-wide requirement; license-dependent features will be identified individually. Macro exports will be independently schema-validated, and Android permission behavior must be verified on each target OS and manufacturer.
+Recommended baseline: MacroDroid version 6 and newer. Pro is not a project-wide requirement; license-dependent features will be identified individually. All five current macro exports have passed MacroDroid macro validation; device import behavior and Android permission compatibility still require target-device verification.
 
 ## Project status
 

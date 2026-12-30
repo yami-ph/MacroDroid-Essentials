@@ -2,7 +2,7 @@
 
 The current foundation contains five macros with a dependency map checked against the exported macro JSON. Four macros have confirmed device behavior. The corrected Security Monitor still needs a safe import/configuration check.
 
-The manifest remains **draft-needs-export-verification**. The custom export validator checks names, categories, global-variable dependencies and trigger counts. It is not the official MacroDroid export-schema validator. Do not treat this repository as a finished import package.
+All five complete `.macro` exports have passed the current MacroDroid macro validator, including export structure, feature class types, control-flow balance and variable references. Device import verification is still separate; do not treat this repository as a finished import package.
 
 ## Recommended installation order
 
@@ -37,7 +37,6 @@ The controllers are installed before their dependent automations so the user can
 ## Release blockers
 
 - Verify MacroDroid's behavior when importing macros that reference same-name global variables. Never assume import preserves existing values.
-- Validate each complete macro export against the current official MacroDroid schema.
 - Security Monitor requires both g_master_enabled and g_security_enabled. Its critical security alerts intentionally remain independent of g_notifications_enabled.
 - Determine which future modules will use currently reserved globals such as g_battery_saver_active, g_last_alert_time, g_last_backup_time and g_automation_status.
 - Preserve existing macro customizations and do not silently replace same-name macros.
