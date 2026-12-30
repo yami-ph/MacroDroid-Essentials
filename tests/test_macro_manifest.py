@@ -65,6 +65,26 @@ class MacroManifestConsistencyTests(unittest.TestCase):
         self.assertFalse(self.dependencies["safety"]["deviceImportVerified"])
         self.assertTrue(self.dependencies["safety"]["macroExportsSchemaValidated"])
 
+    def test_global_import_verification_is_scoped_and_recorded(self):
+        verification = self.dependencies["globalVariableImportVerification"]
+        self.assertEqual(verification["result"], "passed")
+        self.assertEqual(verification["importMethod"], "Add")
+        self.assertEqual(
+            verification["disposableVariable"],
+            {
+                "name": "g_test_import_preserve",
+                "type": "Integer",
+                "valueBefore": 731942,
+                "valueAfter": 731942,
+                "presentAfterImport": True,
+            },
+        )
+        self.assertIn("does not verify Clear Existing", verification["scope"])
+        self.assertTrue(any(
+            "additional variable types" in blocker
+            for blocker in self.dependencies["releaseBlockers"]
+        ))
+
     def test_category_is_required(self):
         data = copy.deepcopy(self.dependencies)
         data["macros"][0]["category"] = ""
