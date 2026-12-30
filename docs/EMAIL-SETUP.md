@@ -21,13 +21,21 @@ The project maintainer confirmed successful email delivery using port 587 with S
 
 ### Gmail App Password
 
-1. Enable 2-Step Verification on the Google Account.
-2. Create an App Password in the Google Account security settings, if the account is eligible.
-3. Enter the App Password in MacroDroid's SMTP password field.
-4. Do not use the normal Google Account password as the SMTP password.
-5. Never include the App Password in a macro export, screenshot, setup profile, repository, issue or support message.
+Use Google's official pages:
 
-Google may restrict App Password availability for some account configurations. Follow Google's current account instructions if the option is unavailable.
+- [Create and use App Passwords — Google Account Help](https://support.google.com/accounts/answer/185833)
+- [Open the App Passwords page](https://myaccount.google.com/apppasswords)
+
+Steps:
+
+1. Enable [2-Step Verification](https://myaccount.google.com/signinoptions/two-step-verification) on the Google Account, if it is not already enabled.
+2. Open the [App Passwords page](https://myaccount.google.com/apppasswords) and sign in again if prompted.
+3. Enter a recognizable name such as **MacroDroid Security**, then generate the App Password.
+4. Copy the generated 16-character password and enter it in MacroDroid's SMTP password field. If Google displays spaces for readability, enter it as instructed by the app.
+5. Do not use the normal Google Account password as the SMTP password.
+6. Never include the App Password in a macro export, screenshot, setup profile, repository, issue or support message.
+
+**If the App Password option is missing:** Google may not offer it for accounts that use security-key-only 2-Step Verification, accounts managed by a work or school organization, or accounts enrolled in Advanced Protection. Review Google's [official troubleshooting guide](https://support.google.com/accounts/answer/185833) and the account's security policy; do not weaken account security just to expose this option.
 
 ## Sender and recipient alias
 
