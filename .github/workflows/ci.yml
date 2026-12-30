@@ -48,6 +48,7 @@ jobs:
           python -m json.tool config/integrations.json
           python -m json.tool config/android-capabilities.json
           python -m json.tool config/device-inventory.schema.json
+          python -m json.tool config/macro-dependencies.json
 
       - name: Check shell script syntax
         run: |
