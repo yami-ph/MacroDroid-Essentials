@@ -27,7 +27,8 @@ class ConfigTests(unittest.TestCase):
 
     def test_app_configuration_manifest_is_manual_and_safe(self):
         data = load_json("config/app-configuration.json")
-        self.assertEqual(data["target"]["compatibility"]["recommendedMinimumMajor"], 6)\n        self.assertFalse(data["target"]["compatibility"]["proRequired"])
+        self.assertEqual(data["target"]["compatibility"]["recommendedMinimumMajor"], 6)
+        self.assertFalse(data["target"]["compatibility"]["proRequired"])
         self.assertTrue(data["principles"]["manualReviewRequired"])
         self.assertFalse(data["principles"]["automaticPermissionGranting"])
         self.assertFalse(data["principles"]["automaticAccountConfiguration"])
@@ -36,7 +37,19 @@ class ConfigTests(unittest.TestCase):
         self.assertIn("backup_export", item_ids)
         self.assertIn("backup_verify", item_ids)
 
-    def test_macro_droid_compatibility_is_version_6_plus_without_pro_requirement(self):\n        capabilities = load_json("config/capabilities.json")\n        app = load_json("config/app-configuration.json")\n        globals_manifest = load_json("config/global-variables.json")\n        self.assertEqual(capabilities["macroDroidCompatibility"]["recommendedMinimumMajor"], 6)\n        self.assertFalse(capabilities["macroDroidCompatibility"]["proRequired"])\n        self.assertFalse(app["target"]["compatibility"]["proRequired"])\n        self.assertFalse(globals_manifest["target"]["compatibility"]["proRequired"])\n        for relative in ("README.md", "docs/APP-AND-GLOBAL-SETUP.md", "wizard/wizard.js"):\n            content = (ROOT / relative).read_text(encoding="utf-8")\n            self.assertNotIn("6.4.3", content)\n\n    def test_shared_globals_match_expected_contract(self):
+    def test_macro_droid_compatibility_is_version_6_plus_without_pro_requirement(self):
+        capabilities = load_json("config/capabilities.json")
+        app = load_json("config/app-configuration.json")
+        globals_manifest = load_json("config/global-variables.json")
+        self.assertEqual(capabilities["macroDroidCompatibility"]["recommendedMinimumMajor"], 6)
+        self.assertFalse(capabilities["macroDroidCompatibility"]["proRequired"])
+        self.assertFalse(app["target"]["compatibility"]["proRequired"])
+        self.assertFalse(globals_manifest["target"]["compatibility"]["proRequired"])
+        for relative in ("README.md", "docs/APP-AND-GLOBAL-SETUP.md", "wizard/wizard.js"):
+            content = (ROOT / relative).read_text(encoding="utf-8")
+            self.assertNotIn("6.4.3", content)
+
+    def test_shared_globals_match_expected_contract(self):
         data = load_json("config/global-variables.json")
         variables = data["variables"]
         self.assertEqual(len(variables), 11)
