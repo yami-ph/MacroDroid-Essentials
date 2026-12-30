@@ -99,6 +99,8 @@ class ConfigTests(unittest.TestCase):
         self.assertIn("globalConflictsReviewed:true", js)
         self.assertIn("completedAppConfigurationTasks", js)
         self.assertIn("completedIntegrationTasks", js)
+        self.assertIn('integrations:"macrodroid-integrations-baseline@1"', js)
+        self.assertNotIn("licensed as intended", js)
         self.assertIn('recommendedMacroDroid:"6+"', js)
         self.assertIn("version 6 or newer", js)
 
