@@ -12,11 +12,11 @@
 - [x] First successful hosted CI run
 
 ## M1 — Device and MacroDroid baseline
-- [x] MacroDroid 6.4.3 Pro application-configuration manifest
+- [x] MacroDroid version 6+ application-configuration manifest
 - [x] Shared 11-global-variable manifest
 - [x] Global-variable conflict and migration safety rules
 - [x] Wizard review for app configuration and shared globals
-- [ ] Verify each setting label and behavior against installed MacroDroid 6.4.3 Pro
+- [ ] Verify setting labels and behavior across representative MacroDroid 6+ releases and license tiers
 - [ ] Define Android/API-level capability matrix
 - [ ] Read-only inventory of existing macros and globals
 - [ ] Xiaomi HyperOS/MIUI device-specific setup notes
