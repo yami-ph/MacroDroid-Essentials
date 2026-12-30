@@ -94,9 +94,9 @@ class ConfigTests(unittest.TestCase):
 
     def test_macro_dependency_manifest_has_safe_order_and_categories(self):
         data = load_json("config/macro-dependencies.json")
-        self.assertEqual(data["status"], "draft-needs-export-verification")
+        self.assertEqual(data["status"], "draft-needs-device-verification")
         self.assertFalse(data["safety"]["deviceImportVerified"])
-        self.assertFalse(data["safety"]["macroExportsSchemaValidated"])
+        self.assertTrue(data["safety"]["macroExportsSchemaValidated"])
         macros = data["macros"]
         self.assertEqual(len(macros), 5)
         self.assertTrue(all(macro["category"] for macro in macros))
