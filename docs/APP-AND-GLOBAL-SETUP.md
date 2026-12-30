@@ -14,26 +14,27 @@ Items are intentionally manual because settings and permission labels vary acros
 
 ## Shared global variables
 
-`config/global-variables.json` defines the shared 11-variable foundation used by the initial Essentials macros.
+`config/global-variables.json` defines the shared 11-variable contract. Seven variables are active in the current five-macro set; four are reserved for future modules and should not be created until a selected feature requires them.
 
-| Name | Type | Initial value |
+| Name | Type | Status | Initial value |
 |---|---|---|
-| `g_master_enabled` | Boolean | `true` |
-| `g_security_enabled` | Boolean | `true` |
-| `g_notifications_enabled` | Boolean | `true` |
-| `g_battery_saver_active` | Boolean | `false` |
-| `g_charging` | Boolean | `false` |
-| `g_wifi_connected` | Boolean | `false` |
-| `g_network_type` | String | `Unknown` |
-| `g_last_alert_time` | Integer | `0` |
-| `g_last_backup_time` | Integer | `0` |
-| `g_last_security_event` | String | empty |
-| `g_automation_status` | String | `Normal` |
+| `g_master_enabled` | Boolean | Active | `true` |
+| `g_security_enabled` | Boolean | Active | `true` |
+| `g_notifications_enabled` | Boolean | Active | `true` |
+| `g_battery_saver_active` | Boolean | Reserved | `false` (do not create yet) |
+| `g_charging` | Boolean | Active | `false` |
+| `g_wifi_connected` | Boolean | Active | `false` |
+| `g_network_type` | String | Active | `Unknown` |
+| `g_last_alert_time` | Integer | Reserved | `0` (do not create yet) |
+| `g_last_backup_time` | Integer | Reserved | `0` (do not create yet) |
+| `g_last_security_event` | String | Active | empty |
+| `g_automation_status` | String | Reserved | `Normal` (do not create yet) |
 
 ### Import and migration safety
 
 - Back up MacroDroid before importing any macro or variable.
-- Create a global only when it is missing and the user approves.
+- Create an active global only when it is missing and the user approves.
+- Keep reserved globals in the contract for compatibility, but do not create them during initial setup unless a selected feature requires one.
 - Never overwrite a same-name variable's current value.
 - Never silently change an existing variable's type.
 - Show conflicts for manual resolution; do not reset variables during migration.
