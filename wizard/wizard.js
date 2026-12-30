@@ -57,7 +57,17 @@ const globals=[
  ["g_last_security_event","String",'"" (empty)'],
  ["g_automation_status","String","Normal"]
 ];
-const state={mode:"shizuku",done:new Set(),appDone:new Set()};
+const integrationTasks=[
+ ["email_provider","Choose an email provider and supported sign-in method","Prefer provider-supported OAuth or official sign-in"],
+ ["email_test","Configure and send a test email","Use an address you control; verify delivery and failure handling"],
+ ["cloud_provider","Choose and authorize a cloud storage provider","Grant only the required folder and operations"],
+ ["cloud_test","Test cloud upload and download","Verify the file contents and overwrite behavior"],
+ ["plugin_review","Review required plugins and companion apps","Check publisher, source, permissions and license requirements"],
+ ["plugin_test","Test each selected plugin action","Use a harmless trigger or action"],
+ ["webhook_review","Review webhook endpoint and data exposure","Use HTTPS and narrowly scoped authentication"],
+ ["secret_export_review","Remove populated secrets before export","Never export tokens, API keys or signed webhook URLs"]
+];
+const state={mode:"shizuku",done:new Set(),appDone:new Set(),integrationDone:new Set()};
 const tasks=document.querySelector("#tasks"),progress=document.querySelector("#progress"),exportBtn=document.querySelector("#export"),feedback=document.querySelector("#feedback");
 function addTask(container,id,label,hint,checked,onChange){
  const row=document.createElement("label");row.className="task";
@@ -73,6 +83,8 @@ function render(){
  appTasks.forEach(([id,label,hint])=>addTask(appContainer,id,label,hint,state.appDone.has(id),checked=>{checked?state.appDone.add(id):state.appDone.delete(id);update()}));
  const rows=document.querySelector("#globalRows");rows.innerHTML="";
  globals.forEach(([name,type,value])=>{const tr=document.createElement("tr");[name,type,value].forEach((v,i)=>{const td=document.createElement("td");td.textContent=v;if(i===0)td.className="mono";tr.append(td)});rows.append(tr)});
+ const integrationContainer=document.querySelector("#integrationTasks");integrationContainer.innerHTML="";
+ integrationTasks.forEach(([id,label,hint])=>addTask(integrationContainer,id,label,hint,state.integrationDone.has(id),checked=>{checked?state.integrationDone.add(id):state.integrationDone.delete(id);update()}));
  update();
 }
 function update(){
@@ -86,7 +98,7 @@ document.querySelectorAll('input[name="mode"]').forEach(el=>el.addEventListener(
 document.querySelectorAll(".choice").forEach(el=>el.addEventListener("click",()=>{document.querySelectorAll(".choice").forEach(x=>x.classList.remove("selected"));el.classList.add("selected")}));
 ["#ackBackup","#ackSecrets","#ackGlobals"].forEach(id=>document.querySelector(id).addEventListener("change",update));
 document.querySelector("#reset").addEventListener("click",()=>{
- state.done.clear();state.appDone.clear();
+ state.done.clear();state.appDone.clear();state.integrationDone.clear();
  ["#ackBackup","#ackSecrets","#ackGlobals"].forEach(id=>document.querySelector(id).checked=false);
  render();
 });
@@ -99,6 +111,7 @@ exportBtn.addEventListener("click",()=>{
   compatibility:{recommendedMacroDroid:"6+"},
   completedPreparationTasks:[...state.done].filter(x=>x.startsWith(state.mode+":")).map(x=>x.split(":")[1]),
   completedAppConfigurationTasks:[...state.appDone],
+  completedIntegrationTasks:[...state.integrationDone],
   manifests:{appConfiguration:"macrodroid-app-baseline@1",sharedGlobals:"macrodroid-shared-global-variables@1"},
   safety:{existingConfigurationBackupConfirmed:true,noSecretsInProfileConfirmed:true,globalConflictsReviewed:true}
  };
