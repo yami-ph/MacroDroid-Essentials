@@ -18,7 +18,8 @@
 - [x] Wizard review for app configuration and shared globals
 - [ ] Verify setting labels and behavior across representative MacroDroid 6+ releases and license tiers
 - [x] Define Android/API-level capability matrix
-- [ ] Read-only inventory of existing macros and globals
+- [x] Define privacy-safe read-only inventory schema and capture procedure
+- [ ] Capture and verify a target-device inventory
 - [x] Xiaomi HyperOS/MIUI device-specific setup notes
 - [x] Document Shizuku startup and reboot recovery requirements
 - [ ] Validate Shizuku startup and reboot recovery on a target device
