@@ -1,0 +1,41 @@
+# Target-device verification record
+
+## Shizuku and MacroDroid — 2026-12-30
+
+**Device context:** Xiaomi/Redmi device, Android 16. Verification was performed by the device owner. This record intentionally excludes pairing codes, identifiers and other secrets.
+
+### Results
+
+| Check | Observed result |
+|---|---|
+| Shizuku initial service state | Running |
+| Startup method | Wireless debugging |
+| Wireless debugging | Enabled |
+| Shizuku pairing | Present in Android's paired-device list |
+| MacroDroid in Shizuku application management | Listed and enabled |
+| MacroDroid Shizuku Shell Script test | uid=2000(shell); context=u:r:shell:s0 |
+| Ordinary non-rooted execution comparison | MacroDroid app UID; context=u:r:untrusted_app:s0:... |
+| Root-mode comparison | Failed to create a root shell; expected on this non-rooted device |
+| Shizuku immediately after reboot | Stopped |
+| Recovery procedure | Toggle Wireless debugging off, then on; return to Shizuku |
+| Shizuku after recovery | Running |
+| MacroDroid Shizuku test after recovery | Again returned uid=2000(shell) and context=u:r:shell:s0 |
+
+### Interpretation
+
+- Wireless-debugging Shizuku startup and manual post-reboot recovery were successful on this target device.
+- MacroDroid successfully executed its test Shell Script through Shizuku both before and after reboot recovery.
+- The ordinary non-rooted comparison ran under the app's untrusted-app identity, distinguishing it from Shizuku shell execution.
+- Root execution was unavailable. This is expected for this non-rooted setup and is not a Shizuku failure.
+- The id test verifies execution identity only. It does not establish that every privileged command, Android API or MacroDroid action is supported.
+- After reboot, Shizuku did not start automatically. Recovery required toggling Wireless debugging off and on, then starting Shizuku.
+
+### Scope and limitations
+
+This is a single-device verification, not broad compatibility certification. Results may differ across Android versions, OEM software, MacroDroid versions and Shell Script action implementations. The temporary test macro should be disabled or removed after use. No failed unlock attempts, destructive shell commands, root changes or pairing-code disclosures were part of this test.
+
+### Follow-up
+
+- Keep Shizuku's startup and reboot-recovery instructions explicit in the setup wizard and Xiaomi/HyperOS guide.
+- Continue testing the specific Shizuku-dependent operations individually before marking them supported.
+- Do not mark root capability as available on this device.
