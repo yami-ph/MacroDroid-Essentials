@@ -1,0 +1,101 @@
+# Gmail SMTP and security-alert email setup
+
+This guide shows how to configure an outgoing Gmail SMTP connection for a MacroDroid email action and reuse the [Failed Login Security Alert HTML template](templates/failed-login-security-alert.html).
+
+The values below include a configuration successfully tested by the project maintainer on one Android device. They are a working example, not a guarantee for every account, MacroDroid release or network.
+
+## Gmail SMTP settings
+
+For the tested Gmail SMTP configuration:
+
+| Field | Value |
+|---|---|
+| SMTP server | `smtp.gmail.com` |
+| Port | `587` |
+| Connection security | STARTTLS enabled |
+| Authentication | Enabled |
+| Username | Full Gmail address, for example `username@gmail.com` |
+| Password | Google App Password |
+
+The project maintainer confirmed successful email delivery using port 587 with STARTTLS enabled. Port 465 is the alternative implicit-SSL/TLS connection and should not be combined with STARTTLS mode.
+
+### Gmail App Password
+
+1. Enable 2-Step Verification on the Google Account.
+2. Create an App Password in the Google Account security settings, if the account is eligible.
+3. Enter the App Password in MacroDroid's SMTP password field.
+4. Do not use the normal Google Account password as the SMTP password.
+5. Never include the App Password in a macro export, screenshot, setup profile, repository, issue or support message.
+
+Google may restrict App Password availability for some account configurations. Follow Google's current account instructions if the option is unavailable.
+
+## Sender and recipient alias
+
+Gmail supports plus-addressing for mail delivery to the same mailbox. For example:
+
+| Purpose | Example |
+|---|---|
+| SMTP sender | `username@gmail.com` |
+| SMTP username | `username@gmail.com` |
+| Recipient | `username+macrodroid@gmail.com` |
+
+Replace `username` with the account's actual local part. The plus-address is a recipient alias, not a separate mailbox or SMTP login. Messages addressed to it normally arrive in the same Gmail inbox.
+
+A Gmail filter can match the alias (for example, `to:username+macrodroid@gmail.com`) and apply a dedicated label such as **MacroDroid Security**. Verify delivery to the alias before relying on it for alerts.
+
+## Configure the MacroDroid email action
+
+1. Back up MacroDroid before changing the macro.
+2. Open the Security Monitor macro and edit its email/photo-upload action.
+3. Select the Email delivery option and enable HTML formatting.
+4. Enter the sender, recipient alias and SMTP settings above.
+5. Paste the HTML from [the reusable template](templates/failed-login-security-alert.html) into the email body.
+6. Set a clear subject, for example **Security alert: failed device unlock**.
+7. Confirm the action attaches the photo captured by the preceding camera action. The HTML template does not itself attach a file.
+8. Save the macro and send a harmless test message to an inbox you control. Verify the sender, recipient, HTML rendering, map link and photo attachment.
+
+The template includes these MacroDroid Magic Text values:
+
+| Field | Magic Text / value |
+|---|---|
+| Device | `{device_name}` |
+| Timestamp | `{datetime}` |
+| Battery | `{battery}` |
+| Battery temperature | `{battery_temp}` |
+| Charging state | `{power}` |
+| Wi-Fi SSID | `{ssid}` |
+| Public IP | `{v=public_ip}` |
+| GPS coordinates | `{last_loc_latlong}` |
+| Map destination | `{last_loc_link}` |
+
+Check each Magic Text item in the installed MacroDroid version's picker if it is unavailable or behaves differently on a target device.
+
+## Public IP lookup used by the template
+
+The public IP field expects a variable named `public_ip` to have been populated before the email action:
+
+- HTTP method: GET
+- URL: `https://api.ipify.org`
+- Response: plain-text public IP address
+- Response variable: `public_ip`
+- Email Magic Text: `{v=public_ip}`
+
+The lookup requires internet access. A public IP identifies the internet-facing connection; it does not identify a person or provide precise physical location. Mobile carriers may share public addresses through carrier-grade NAT.
+
+## Privacy and distribution
+
+This alert may transmit a device photo, timestamp, location coordinates, Wi-Fi name, IP address and device state. Send it only to a mailbox you control and protect that mailbox with strong account security.
+
+Before sharing a macro export:
+
+- Remove or replace personal sender and recipient addresses.
+- Remove SMTP passwords, App Passwords, tokens and other credentials.
+- Review the HTML body and all action settings for personal information.
+- Keep the HTML template generic; configure account-specific values on the target device.
+- Do not publish captured photos, precise location data or real IP addresses in examples or test artifacts.
+
+## Verification scope
+
+- Gmail SMTP delivery using `smtp.gmail.com:587` with STARTTLS enabled was confirmed by the maintainer on one device.
+- This does not certify other providers, account policies, networks or MacroDroid versions.
+- Successful SMTP delivery does not by itself prove that the photo attachment, map link or all Magic Text substitutions work. Test those separately.
