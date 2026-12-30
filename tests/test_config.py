@@ -92,6 +92,23 @@ class ConfigTests(unittest.TestCase):
         self.assertNotIn("accountEmail", schema["properties"]["macroDroid"]["properties"])
         self.assertTrue((ROOT / "docs/INVENTORY.md").is_file())
 
+    def test_macro_dependency_manifest_has_safe_order_and_categories(self):
+        data = load_json("config/macro-dependencies.json")
+        self.assertEqual(data["status"], "draft-needs-export-verification")
+        self.assertFalse(data["safety"]["deviceImportVerified"])
+        self.assertFalse(data["safety"]["macroExportsSchemaValidated"])
+        macros = data["macros"]
+        self.assertEqual(len(macros), 5)
+        self.assertTrue(all(macro["category"] for macro in macros))
+        order = [item["id"] for item in data["importOrder"]]
+        self.assertLess(order.index("shared-global-foundation"), order.index("04-master-automation-controller"))
+        self.assertLess(order.index("04-master-automation-controller"), order.index("01-battery-monitor"))
+        self.assertLess(order.index("05-notification-manager"), order.index("03-security-monitor"))
+        globals_manifest = load_json("config/global-variables.json")
+        self.assertEqual({item["name"] for item in data["globalCoverage"]}, {item["name"] for item in globals_manifest["variables"]})
+        security = next(item for item in macros if item["id"] == "03-security-monitor")
+        self.assertTrue(security["reviewItems"])
+
     def test_shared_globals_match_expected_contract(self):
         data = load_json("config/global-variables.json")
         variables = data["variables"]
