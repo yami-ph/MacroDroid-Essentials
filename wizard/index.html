@@ -60,6 +60,14 @@
       <div class="notice"><b>Credential safety</b><p>Use provider-approved authentication and encrypted connections. Keep passwords, app passwords, OAuth tokens, API keys and populated webhook URLs out of exported macros and profiles.</p></div>
     </section>
 
+    <section class="panel manifest-panel">
+      <div class="eyebrow">MIGRATION REVIEW</div>
+      <h2>Existing device inventory</h2>
+      <p class="muted">Record configuration metadata locally before importing. Do not copy macro contents, global values, account identifiers or secrets into the setup profile.</p>
+      <div id="inventoryTasks" class="tasks" aria-live="polite"></div>
+      <div class="notice"><b>Privacy</b><p>The inventory records names and types only where needed for conflict detection. It does not read MacroDroid's private database or export current variable values.</p></div>
+    </section>
+
     <section class="panel">
       <div class="panel-heading"><div><div class="eyebrow">STEP 4 OF 4</div><h2>Save setup profile</h2></div></div>
       <p class="muted">The profile stores access method, checklist progress and manifest versions only. It contains no credentials or device identifiers.</p>
