@@ -1,0 +1,118 @@
+{
+  "schemaVersion": 1,
+  "manifestId": "macrodroid-integrations-baseline",
+  "title": "MacroDroid Essentials integrations setup",
+  "compatibility": {
+    "recommendedMinimumMajor": 6,
+    "recommendedText": "MacroDroid version 6 and newer",
+    "proRequired": false,
+    "editionPolicy": "Free or Pro; verify license requirements for each selected integration feature."
+  },
+  "principles": {
+    "manualAccountAuthorizationRequired": true,
+    "storeCredentialsInManifest": false,
+    "storeCredentialsInSetupProfile": false,
+    "exportPopulatedSecrets": false,
+    "requireTlsForRemoteConnections": true,
+    "requireUserReviewBeforeDataTransmission": true,
+    "integrationsDisabledByDefault": true
+  },
+  "integrations": [
+    {
+      "id": "email",
+      "title": "Email",
+      "enabledByDefault": false,
+      "purpose": "Send test messages, alerts, reports or backup notifications from selected macros.",
+      "authentication": {
+        "preferred": "Provider-supported OAuth or the provider's official sign-in flow when available.",
+        "appPassword": "Use an app-specific password only when the provider supports it and the selected connection method requires it.",
+        "prohibited": "Do not use or export a normal account password as a substitute for supported authentication."
+      },
+      "configurationFields": [
+        "Provider and account identity",
+        "Sending method and provider-approved server settings",
+        "Transport encryption and certificate validation",
+        "Optional incoming-mail settings only when a selected workflow needs them",
+        "A controlled test recipient"
+      ],
+      "tasks": [
+        "Choose the email provider and supported authentication method.",
+        "Authenticate directly through the provider or MacroDroid's supported account configuration.",
+        "Enter provider-approved server settings on the device when manual configuration is required.",
+        "Require encrypted transport and valid certificate checks for remote mail connections.",
+        "Send a test message to an address controlled by the user.",
+        "Verify sender, recipient, delivery, failure behavior and any retry policy.",
+        "Remove credentials and account-specific values before exporting macros or setup profiles."
+      ],
+      "providerGuides": [
+        "Gmail",
+        "Microsoft Outlook / Microsoft 365",
+        "Custom IMAP / SMTP"
+      ]
+    },
+    {
+      "id": "cloud_storage",
+      "title": "Cloud storage",
+      "enabledByDefault": false,
+      "purpose": "Store selected backups, reports or files in a user-authorized cloud destination.",
+      "tasks": [
+        "Choose a provider supported by the installed MacroDroid actions or a trusted integration.",
+        "Authenticate using the provider's official authorization flow where available.",
+        "Grant access only to the folders and operations required by the workflow.",
+        "Upload a harmless test file and verify its destination.",
+        "Download or restore the test file and verify its contents.",
+        "Confirm backup retention, overwrite behavior and recovery options.",
+        "Revoke provider access when the integration is no longer needed."
+      ],
+      "safeguards": [
+        "Never put cloud tokens, refresh tokens or private links in setup profiles.",
+        "Do not assume every provider or connector is available on every MacroDroid edition.",
+        "Require explicit review before enabling automatic upload or deletion."
+      ]
+    },
+    {
+      "id": "plugins",
+      "title": "Plugins and companion applications",
+      "enabledByDefault": false,
+      "purpose": "Extend MacroDroid with optional actions, triggers or companion-app capabilities.",
+      "tasks": [
+        "Identify the exact feature that requires the plugin.",
+        "Install only from an official or otherwise trusted distribution source.",
+        "Verify publisher identity, requested permissions and compatibility.",
+        "Check whether the plugin or action requires a separate license.",
+        "Grant only the permissions needed for the selected integration.",
+        "Run a harmless trigger/action test and document the expected result.",
+        "Disable or uninstall unused plugins and revoke unnecessary access."
+      ],
+      "safeguards": [
+        "Do not install an unknown helper solely because a macro requests it.",
+        "Treat plugin permissions and external data access as separate review items."
+      ]
+    },
+    {
+      "id": "webhooks",
+      "title": "Webhooks and HTTP integrations",
+      "enabledByDefault": false,
+      "purpose": "Connect macros to user-controlled services through incoming or outgoing HTTPS requests.",
+      "tasks": [
+        "Identify the endpoint owner, purpose, data sent and expected response.",
+        "Use HTTPS and validate the destination before sending data.",
+        "Configure authentication on the device and use narrowly scoped credentials.",
+        "Use test payloads without personal or sensitive information.",
+        "Verify response handling, timeout, retry and rate-limit behavior.",
+        "Review whether incoming endpoints can trigger sensitive device actions.",
+        "Replace tokens and redact populated URLs or headers before exporting."
+      ],
+      "safeguards": [
+        "Treat webhook URLs, bearer tokens, API keys and signed query strings as secrets.",
+        "Do not include credentials, device identifiers or unnecessary personal data in payloads.",
+        "Never expose an unauthenticated endpoint for sensitive actions."
+      ]
+    }
+  ],
+  "notes": [
+    "This manifest is a guided setup reference, not an account connector or credential installer.",
+    "Provider-specific server addresses, ports and authentication requirements must be taken from current official provider documentation.",
+    "Credentials must be entered and tested on the device; the wizard never asks for or exports them."
+  ]
+}
