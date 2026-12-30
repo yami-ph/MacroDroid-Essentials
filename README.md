@@ -29,6 +29,7 @@ The wizard records setup progress; it does not apply settings or create variable
 - [Shared global variables](config/global-variables.json) — the 11-variable Essentials contract with safe migration rules.
 - [Manifest setup guide](docs/APP-AND-GLOBAL-SETUP.md) — explains manual review, import order and conflict handling.
 - [Integrations manifest](config/integrations.json) and [integration setup guide](docs/INTEGRATIONS.md) — email, cloud storage, plugins and webhooks with credential-safety rules.
+- [Gmail SMTP and security-alert email guide](docs/EMAIL-SETUP.md) — reusable failed-login HTML template, Gmail App Password setup, plus-addressing, public-IP lookup and tested STARTTLS configuration.
 - [Android capability matrix](config/android-capabilities.json) and [compatibility guide](docs/ANDROID-COMPATIBILITY.md) — API-level permission and background behavior.
 - [Device inventory schema](config/device-inventory.schema.json) and [inventory guide](docs/INVENTORY.md) — privacy-minimized, read-only migration planning.
 - [Macro dependency manifest](config/macro-dependencies.json) and [import-order guide](docs/MACRO-IMPORT-ORDER.md) — foundation macro ordering and release checks.
