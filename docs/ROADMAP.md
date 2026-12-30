@@ -33,8 +33,10 @@
 
 ## M3 — Macro suite integration
 - [x] Draft import-order/dependency manifest based on the five foundation macros
-- [ ] Validate every complete macro export against the current MacroDroid schema
-- [ ] Verify corrected Security Monitor import and device behavior
+- [x] Custom dependency validation for exported macro JSON (not official schema validation)
+- [ ] Validate every complete macro export against the current official MacroDroid schema
+- [ ] Verify corrected Security Monitor import/configuration safely on-device
+- [ ] Verify global-variable import preservation with a disposable test variable
 - [ ] Package a distributable macro collection with safe global-variable migration
 - [ ] Preserve existing user customizations
 
