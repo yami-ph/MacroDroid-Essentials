@@ -107,6 +107,6 @@ If a macro imports but does not run, check that it is enabled, its master/securi
 
 ## 7. Configure Backup Manager
 
-Grant MacroDroid **All Files Access**. Import **07 - Backup Manager** and add its **Backup Manager** Quick Settings tile (Tile 3) to the panel. The macro creates `Download/MacroDroid/Backups` if it is missing. Long-press the tile for a manual backup; automatic backups run every Sunday at 3:00 AM. Confirm that a timestamped, non-empty `.mdr` file appears before relying on the feature. The export includes **all macros on the device**, not just Essentials.
+Grant MacroDroid **All Files Access**. Import **07 - Backup Manager** and add its **Backup Manager** Quick Settings tile (Tile 3) to the panel. The macro creates `MacroDroid/Backups` if it is missing. Long-press the tile for a manual backup; automatic backups run every Sunday at 3:00 AM. Confirm that a timestamped, non-empty `.mdr` file appears before relying on the feature. The export includes **all macros on the device**, not just Essentials.
 
 The current export is unencrypted and may contain sensitive macro settings, including SMTP credentials. Keep the backup in private local storage, protect it with your device's security, and do not upload it to a public repository or share it. Test restore only with care: importing an export can add or change macros and settings.
