@@ -14,7 +14,7 @@ All seven complete `.macro` exports passed the current MacroDroid macro validato
 6. Import **02 - Network Monitor**.
 7. Configure and import **03 - Security Monitor**.
 8. Import **04 - Security Escalation** after Security Monitor.
-9. Import **07 - Backup Manager** after creating its destination folder and reviewing All Files Access.
+9. Import **07 - Backup Manager** after reviewing and granting All Files Access; it creates its destination folders automatically.
 10. Review every macro's enabled state, category, triggers, actions, constraints and global references before enabling the collection.
 
 The two controllers are installed first so the user can control the master and optional-notification switches before enabling the monitors. Security Escalation is installed after Security Monitor because it is the second stage of the security workflow.
@@ -55,4 +55,4 @@ The tested Gmail example is `smtp.gmail.com:587` with STARTTLS enabled. Both sec
 
 ## Backup Manager
 
-**07 - Backup Manager** exports every macro currently stored in MacroDroid, including macros outside Essentials. It runs every Sunday at 3:00 AM and can also be run manually by long-pressing its Quick Settings tile (Tile 3). The destination is `Download/MacroDroid/Backups`; create this folder before enabling the macro and grant MacroDroid All Files Access. Each export uses a timestamped `.mdr` filename so earlier backups are retained. The current export is unencrypted and may contain SMTP credentials or other sensitive macro settings. Keep it local and private; do not upload it to a public repository or share it. See [Backup and restore guide](BACKUP-RESTORE.md).
+**07 - Backup Manager** exports every macro currently stored in MacroDroid, including macros outside Essentials. It runs every Sunday at 3:00 AM and can also be run manually by long-pressing its Quick Settings tile (Tile 3). The destination is `Download/MacroDroid/Backups`; the macro creates the missing `MacroDroid` and `Backups` folders before export. Grant MacroDroid All Files Access. Each export uses a timestamped `.mdr` filename so earlier backups are retained. The current export is unencrypted and may contain SMTP credentials or other sensitive macro settings. Keep it local and private; do not upload it to a public repository or share it. See [Backup and restore guide](BACKUP-RESTORE.md).
