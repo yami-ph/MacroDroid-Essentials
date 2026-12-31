@@ -1,1 +1,1342 @@
-{"globalVariables":[{"dictionary":{"entries":[],"isArray":false,"variableType":4,"type":"Dictionary"},"isActionBlockWorkingVar":false,"isLocalVar":false,"isSecure":false,"m_booleanValue":false,"m_decimalValue":0.0,"m_intValue":0,"m_name":"g_last_security_event","m_stringValue":"Failed device unlock attempts detected at 2026-12-31 06:07:06","m_type":2,"supportsInput":true,"supportsOutput":true},{"dictionary":{"entries":[],"isArray":false,"variableType":4,"type":"Dictionary"},"isActionBlockWorkingVar":false,"isLocalVar":false,"isSecure":false,"m_booleanValue":true,"m_decimalValue":0.0,"m_intValue":0,"m_name":"g_master_enabled","m_stringValue":"","m_type":0,"supportsInput":true,"supportsOutput":true},{"dictionary":{"entries":[],"isArray":false,"variableType":4,"type":"Dictionary"},"isActionBlockWorkingVar":false,"isLocalVar":false,"isSecure":false,"m_booleanValue":true,"m_decimalValue":0.0,"m_intValue":0,"m_name":"g_notifications_enabled","m_stringValue":"","m_type":0,"supportsInput":true,"supportsOutput":true},{"dictionary":{"entries":[],"isArray":false,"variableType":4,"type":"Dictionary"},"isActionBlockWorkingVar":false,"isLocalVar":false,"isSecure":false,"m_booleanValue":true,"m_decimalValue":0.0,"m_intValue":0,"m_name":"g_security_enabled","m_stringValue":"","m_type":0,"supportsInput":true,"supportsOutput":true},{"description":"","dictionary":{"entries":[],"isArray":false,"variableType":4,"type":"Dictionary"},"isActionBlockWorkingVar":true,"isLocalVar":false,"isSecure":false,"m_booleanValue":false,"m_decimalValue":0.0,"m_intValue":0,"m_name":"public_ip","m_stringValue":"203.0.113.10","m_type":2,"supportsInput":false,"supportsOutput":true}],"macro":{"aiGenerated":2,"breakpoints":[],"descriptionCollapsed":false,"disabledTimestamp":0,"exportedActionBlocks":[],"exportedSharedScenes":[],"forceEvenIfNotEnabledTimestamp":0,"isActionBlock":false,"isExtra":false,"isFavourite":false,"isPinned":false,"lastEditedTimestamp":1798668625642,"localVariableSeparators":[],"localVariables":[{"dictionary":{"entries":[],"isArray":false,"variableType":4,"type":"Dictionary"},"isActionBlockWorkingVar":false,"isLocalVar":true,"isSecure":false,"m_booleanValue":false,"m_decimalValue":0.0,"m_intValue":0,"m_name":"ip_city","m_stringValue":"{}","m_type":2,"supportsInput":false,"supportsOutput":true},{"dictionary":{"entries":[],"isArray":false,"variableType":4,"type":"Dictionary"},"isActionBlockWorkingVar":false,"isLocalVar":true,"isSecure":false,"m_booleanValue":false,"m_decimalValue":0.0,"m_intValue":0,"m_name":"ip_country","m_stringValue":"{}","m_type":2,"supportsInput":false,"supportsOutput":true},{"dictionary":{"entries":[],"isArray":false,"variableType":4,"type":"Dictionary"},"isActionBlockWorkingVar":false,"isLocalVar":true,"isSecure":false,"m_booleanValue":false,"m_decimalValue":0.0,"m_intValue":0,"m_name":"ip_flag","m_stringValue":"{}","m_type":2,"supportsInput":false,"supportsOutput":true},{"description":"","dictionary":{"entries":[],"isArray":false,"variableType":4,"type":"Dictionary"},"isActionBlockWorkingVar":false,"isLocalVar":true,"isSecure":false,"m_booleanValue":false,"m_decimalValue":0.0,"m_intValue":0,"m_name":"ip_response","m_stringValue":"{\n  \"ip\": \"203.0.113.10\",\n  \"success\": true,\n  \"type\": \"IPv4\",\n  \"continent\": \"Asia\",\n  \"continent_code\": \"AS\",\n  \"country\": \"Philippines\",\n  \"country_code\": \"PH\",\n  \"region\": \"Calabarzon (Region IV-A)\",\n  \"region_code\": \"40\",\n  \"city\": \"Calamba\",\n  \"latitude\": 14.2116654,\n  \"longitude\": 121.1652799,\n  \"is_eu\": false,\n  \"postal\": \"4027\",\n  \"calling_code\": \"63\",\n  \"capital\": \"Manila\",\n  \"borders\": \"\",\n  \"flag\": {\n    \"img\": \"https://cdn.ipwhois.io/flags/ph.svg\",\n    \"emoji\": \"🇵🇭\",\n    \"emoji_unicode\": \"U+1F1F5 U+1F1ED\"\n  },\n  \"connection\": {\n    \"asn\": 17639.0,\n    \"org\": \"ComClark Network \\u0026 Technology Corp\",\n    \"isp\": \"ComClark Network \\u0026 Technology Corp\",\n    \"domain\": \"convergeict.com\",\n    \"type\": \"isp\",\n    \"rir\": \"apnic\"\n  },\n  \"timezone\": {\n    \"id\": \"Asia/Manila\",\n    \"abbr\": \"PST\",\n    \"is_dst\": false,\n    \"offset\": 28800.0,\n    \"utc\": \"+08:00\"\n  },\n  \"readme\": \"https://ipwhois.io/docs\"\n}","m_type":2,"supportsInput":false,"supportsOutput":true},{"dictionary":{"entries":[{"key":"ip","variable":{"textValue":"203.0.113.10","type":"StringValue"},"variableType":11,"type":"DictionaryEntry"},{"key":"success","variable":{"booleanValue":true,"type":"BooleanValue"},"variableType":11,"type":"DictionaryEntry"},{"key":"type","variable":{"textValue":"IPv4","type":"StringValue"},"variableType":11,"type":"DictionaryEntry"},{"key":"continent","variable":{"textValue":"Asia","type":"StringValue"},"variableType":11,"type":"DictionaryEntry"},{"key":"continent_code","variable":{"textValue":"AS","type":"StringValue"},"variableType":11,"type":"DictionaryEntry"},{"key":"country","variable":{"textValue":"Philippines","type":"StringValue"},"variableType":11,"type":"DictionaryEntry"},{"key":"country_code","variable":{"textValue":"PH","type":"StringValue"},"variableType":11,"type":"DictionaryEntry"},{"key":"region","variable":{"textValue":"Calabarzon (Region IV-A)","type":"StringValue"},"variableType":11,"type":"DictionaryEntry"},{"key":"region_code","variable":{"textValue":"40","type":"StringValue"},"variableType":11,"type":"DictionaryEntry"},{"key":"city","variable":{"textValue":"Calamba","type":"StringValue"},"variableType":11,"type":"DictionaryEntry"},{"key":"latitude","variable":{"decimalValue":14.2116654,"type":"DecimalValue"},"variableType":11,"type":"DictionaryEntry"},{"key":"longitude","variable":{"decimalValue":121.1652799,"type":"DecimalValue"},"variableType":11,"type":"DictionaryEntry"},{"key":"is_eu","variable":{"booleanValue":false,"type":"BooleanValue"},"variableType":11,"type":"DictionaryEntry"},{"key":"postal","variable":{"textValue":"4027","type":"StringValue"},"variableType":11,"type":"DictionaryEntry"},{"key":"calling_code","variable":{"textValue":"63","type":"StringValue"},"variableType":11,"type":"DictionaryEntry"},{"key":"capital","variable":{"textValue":"Manila","type":"StringValue"},"variableType":11,"type":"DictionaryEntry"},{"key":"borders","variable":{"textValue":"","type":"StringValue"},"variableType":11,"type":"DictionaryEntry"},{"key":"flag","variable":{"entries":[{"key":"img","variable":{"textValue":"https://cdn.ipwhois.io/flags/ph.svg","type":"StringValue"},"variableType":11,"type":"DictionaryEntry"},{"key":"emoji","variable":{"textValue":"🇵🇭","type":"StringValue"},"variableType":11,"type":"DictionaryEntry"},{"key":"emoji_unicode","variable":{"textValue":"U+1F1F5 U+1F1ED","type":"StringValue"},"variableType":11,"type":"DictionaryEntry"}],"isArray":false,"variableType":4,"type":"Dictionary"},"variableType":11,"type":"DictionaryEntry"},{"key":"connection","variable":{"entries":[{"key":"asn","variable":{"decimalValue":17639.0,"type":"DecimalValue"},"variableType":11,"type":"DictionaryEntry"},{"key":"org","variable":{"textValue":"ComClark Network \u0026 Technology Corp","type":"StringValue"},"variableType":11,"type":"DictionaryEntry"},{"key":"isp","variable":{"textValue":"ComClark Network \u0026 Technology Corp","type":"StringValue"},"variableType":11,"type":"DictionaryEntry"},{"key":"domain","variable":{"textValue":"convergeict.com","type":"StringValue"},"variableType":11,"type":"DictionaryEntry"},{"key":"type","variable":{"textValue":"isp","type":"StringValue"},"variableType":11,"type":"DictionaryEntry"},{"key":"rir","variable":{"textValue":"apnic","type":"StringValue"},"variableType":11,"type":"DictionaryEntry"}],"isArray":false,"variableType":4,"type":"Dictionary"},"variableType":11,"type":"DictionaryEntry"},{"key":"timezone","variable":{"entries":[{"key":"id","variable":{"textValue":"Asia/Manila","type":"StringValue"},"variableType":11,"type":"DictionaryEntry"},{"key":"abbr","variable":{"textValue":"PST","type":"StringValue"},"variableType":11,"type":"DictionaryEntry"},{"key":"is_dst","variable":{"booleanValue":false,"type":"BooleanValue"},"variableType":11,"type":"DictionaryEntry"},{"key":"offset","variable":{"decimalValue":28800.0,"type":"DecimalValue"},"variableType":11,"type":"DictionaryEntry"},{"key":"utc","variable":{"textValue":"+08:00","type":"StringValue"},"variableType":11,"type":"DictionaryEntry"}],"isArray":false,"variableType":4,"type":"Dictionary"},"variableType":11,"type":"DictionaryEntry"},{"key":"readme","variable":{"textValue":"https://ipwhois.io/docs","type":"StringValue"},"variableType":11,"type":"DictionaryEntry"}],"isArray":false,"parents":[],"variableType":4,"parentKeys":[],"type":"Dictionary"},"isActionBlockWorkingVar":false,"isLocalVar":true,"isSecure":false,"m_booleanValue":false,"m_decimalValue":0.0,"m_intValue":0,"m_name":"ip_data","m_stringValue":"","m_type":4,"supportsInput":false,"supportsOutput":true},{"description":"Shared filename stem for the photo and its email attachment.","dictionary":{"entries":[],"isArray":false,"variableType":4,"type":"Dictionary"},"isActionBlockWorkingVar":false,"isLocalVar":true,"isSecure":false,"m_booleanValue":false,"m_decimalValue":0.0,"m_intValue":0,"m_name":"intruder_filename","m_stringValue":"/storage/emulated/0/MacroDroid/intruders/possible_intruder_1798668426.jpg","m_type":2,"supportsInput":false,"supportsOutput":true}],"localVarsAlphabetical":true,"loggingLevel":0,"m_GUID":-5142399194865648508,"m_actionList":[{"blockNextAction":false,"timeoutSeconds":30,"constraintsCollapsed":false,"disableLogging":false,"m_SIGUID":-6558101883152858232,"m_classType":"ForceLocationUpdateAction","m_comment":"Refresh the device\u0027s GPS/network location so the security email can include the latest device coordinates and map link.","m_constraintList":[],"m_isDisabled":false,"m_isOrCondition":false},{"requestConfig":{"allFilesAccessPath":"","allowAnyCertificate":false,"basicAuthEnabled":false,"basicAuthPassword":"","basicAuthUsername":"","blockNextAction":true,"clientCertEnabled":false,"clientCertKeyStoreDisplayName":"","clientCertKeyStoreUri":"","clientCertPassword":"","contentBodyDynamicFileName":"","contentBodyFileDisplayName":"","contentBodyFileUri":"","contentBodyFolderDisplayName":"","contentBodyFolderUri":"","contentBodySource":0,"contentBodyText":"","contentType":"","followRedirects":true,"headerParams":[],"localFileUri":"","maxTotalDurationSeconds":3600,"prettifyJson":false,"proxyEnabled":false,"proxyHost":"","proxyPort":8080,"proxyType":0,"queryParams":[],"requestTimeOutSeconds":30,"requestType":0,"responseVariableName":"public_ip","saveResponseAllFilesAccessPath":"","saveResponseFileName":"","saveResponseFolderPathDisplayName":"","saveResponseFolderPathUri":"","saveResponseType":1,"saveResponseUseAllFilesAccess":false,"saveReturnCodeToVariable":false,"saveReturnHeadersToVariable":false,"urlToOpen":"https://api.ipify.org/","useAllFilesAccess":false,"useLocalFileUri":false,"useStaticContentBodyFile":true},"constraintsCollapsed":false,"disableLogging":false,"m_SIGUID":-8479712528794941192,"m_classType":"HttpRequestAction","m_comment":"Retrieve the device\u0027s public IP address over HTTPS and save it to public_ip. Wait for the request to finish before continuing.","m_constraintList":[],"m_isDisabled":false,"m_isOrCondition":false},{"requestConfig":{"allFilesAccessPath":"","allowAnyCertificate":false,"basicAuthEnabled":false,"basicAuthPassword":"","basicAuthUsername":"","blockNextAction":true,"clientCertEnabled":false,"clientCertKeyStoreDisplayName":"","clientCertKeyStoreUri":"","clientCertPassword":"","contentBodyDynamicFileName":"","contentBodyFileDisplayName":"","contentBodyFileUri":"","contentBodyFolderDisplayName":"","contentBodyFolderUri":"","contentBodySource":0,"contentBodyText":"","contentType":"","followRedirects":true,"headerParams":[],"localFileUri":"","maxTotalDurationSeconds":3600,"prettifyJson":true,"proxyEnabled":false,"proxyHost":"","proxyPort":8080,"proxyType":0,"queryParams":[],"requestTimeOutSeconds":30,"requestType":0,"responseVariableName":"ip_response","saveResponseAllFilesAccessPath":"","saveResponseFileName":"","saveResponseFolderPathDisplayName":"","saveResponseFolderPathUri":"","saveResponseType":1,"saveResponseUseAllFilesAccess":false,"saveReturnCodeToVariable":false,"saveReturnHeadersToVariable":false,"urlToOpen":"https://ipwho.is/{v\u003dpublic_ip}","useAllFilesAccess":false,"useLocalFileUri":false,"useStaticContentBodyFile":true},"constraintsCollapsed":false,"disableLogging":false,"m_SIGUID":-8592806524840826574,"m_classType":"HttpRequestAction","m_comment":"Look up the public IP address using IPWho.is over HTTPS. Save the JSON response to ip_response and wait for completion.","m_constraintList":[],"m_isDisabled":false,"m_isOrCondition":false},{"dictionaryVarName":"ip_data","parseColors":true,"stringVarName":"ip_response","constraintsCollapsed":false,"disableLogging":false,"m_SIGUID":-6927899513062859145,"m_classType":"JsonParseAction","m_comment":"Parse the IPWho.is JSON response into the ip_data dictionary for city, country and flag extraction.","m_constraintList":[],"m_isDisabled":false,"m_isOrCondition":false},{"dictionaryKeys":{"keys":["city"]},"dictionaryVarName":"ip_data","stringVarName":"ip_city","constraintsCollapsed":false,"disableLogging":false,"m_SIGUID":-8938606477099713222,"m_classType":"JsonOutputAction","m_comment":"Extract the city value from ip_data into the local variable ip_city.","m_constraintList":[],"m_isDisabled":false,"m_isOrCondition":false},{"dictionaryKeys":{"keys":["country"]},"dictionaryVarName":"ip_data","stringVarName":"ip_country","constraintsCollapsed":false,"disableLogging":false,"m_SIGUID":-6828899446903618193,"m_classType":"JsonOutputAction","m_comment":"Extract the country value from ip_data into the local variable ip_country.","m_constraintList":[],"m_isDisabled":false,"m_isOrCondition":false},{"dictionaryKeys":{"keys":["flag","emoji"]},"dictionaryVarName":"ip_data","stringVarName":"ip_flag","constraintsCollapsed":false,"disableLogging":false,"m_SIGUID":-6848254877928666694,"m_classType":"JsonOutputAction","m_comment":"Extract the flag.emoji value from ip_data into the local variable ip_flag.","m_constraintList":[],"m_isDisabled":false,"m_isOrCondition":false},{"booleanDictionaryKeys":{"keys":[]},"dictionaryKeys":[],"dictionaryOrArrayType":-1,"existingManualKeyType":0,"m_booleanInvert":false,"m_darkMode":-1,"m_doubleRandomMax":0.0,"m_doubleRandomMin":0.0,"m_falseLabel":"False","m_intExpression":false,"m_intRandom":false,"m_intRandomMax":0,"m_intRandomMin":0,"m_intValueDecrement":false,"m_intValueIncrement":false,"m_newBooleanValue":false,"m_newDoubleValue":0.0,"m_newIntValue":0,"m_newStringValue":"Failed device unlock attempts detected at {datetime}","m_trueLabel":"True","m_userPrompt":false,"m_userPromptEmptyAtStart":false,"m_userPromptPassword":false,"m_userPromptPasswordToggle":false,"m_userPromptShowCancel":true,"m_userPromptStopAfterCancel":true,"m_variable":{"dictionary":{"entries":[],"isArray":false,"variableType":4,"type":"Dictionary"},"isActionBlockWorkingVar":false,"isLocalVar":false,"isSecure":false,"m_booleanValue":false,"m_decimalValue":0.0,"m_intValue":0,"m_name":"g_last_security_event","m_stringValue":"","m_type":2,"supportsInput":true,"supportsOutput":true},"userPromptBgColor":2147483647,"userPromptDialogPosition":0,"userPromptDialogWidthPercent":95,"userPromptHtmlFormat":false,"userPromptTextColor":2147483647,"userPromptUseCustomColors":false,"constraintsCollapsed":false,"disableLogging":false,"m_SIGUID":-5051025633185858458,"m_classType":"SetVariableAction","m_comment":"Record the failed-unlock event timestamp in the persistent g_last_security_event variable.","m_constraintList":[],"m_isDisabled":false,"m_isOrCondition":false},{"booleanDictionaryKeys":{"keys":[]},"dictionaryKeys":[],"dictionaryOrArrayType":-1,"existingManualKeyType":0,"m_booleanInvert":false,"m_darkMode":0,"m_doubleRandomMax":0.0,"m_doubleRandomMin":0.0,"m_falseLabel":"False","m_intExpression":false,"m_intRandom":false,"m_intRandomMax":0,"m_intRandomMin":0,"m_intValueDecrement":false,"m_intValueIncrement":false,"m_newBooleanValue":false,"m_newDoubleValue":0.0,"m_newIntValue":0,"m_newStringValue":"possible_intruder_{system_time}","m_trueLabel":"True","m_userPrompt":false,"m_userPromptEmptyAtStart":false,"m_userPromptMessage":"","m_userPromptPassword":false,"m_userPromptPasswordToggle":false,"m_userPromptShowCancel":true,"m_userPromptStopAfterCancel":true,"m_userPromptTitle":"Save as","m_variable":{"description":"Shared filename stem for the photo and its email attachment.","dictionary":{"entries":[],"isArray":false,"variableType":4,"type":"Dictionary"},"isActionBlockWorkingVar":false,"isLocalVar":true,"isSecure":false,"m_booleanValue":false,"m_decimalValue":0.0,"m_intValue":0,"m_name":"intruder_filename","m_stringValue":"","m_type":2,"supportsInput":false,"supportsOutput":true},"userPromptBgColor":-12894134,"userPromptDialogPosition":0,"userPromptDialogWidthPercent":95,"userPromptHtmlFormat":false,"userPromptTextColor":-1118482,"userPromptUseCustomColors":false,"constraintsCollapsed":false,"disableLogging":false,"m_SIGUID":-5929543418375893853,"m_classType":"SetVariableAction","m_comment":"Generate the timestamped photo filename once so capture and attachment use exactly the same name.","m_constraintList":[],"m_isDisabled":false,"m_isOrCondition":false},{"booleanDictionaryKeys":{"keys":[]},"dictionaryKeys":[],"dictionaryOrArrayType":-1,"existingManualKeyType":0,"m_booleanInvert":false,"m_darkMode":0,"m_doubleRandomMax":0.0,"m_doubleRandomMin":0.0,"m_falseLabel":"False","m_intExpression":false,"m_intRandom":false,"m_intRandomMax":0,"m_intRandomMin":0,"m_intValueDecrement":false,"m_intValueIncrement":false,"m_newBooleanValue":false,"m_newDoubleValue":0.0,"m_newIntValue":0,"m_newStringValue":"/storage/emulated/0/MacroDroid/intruders/possible_intruder_{system_time}.jpg","m_trueLabel":"True","m_userPrompt":false,"m_userPromptEmptyAtStart":false,"m_userPromptMessage":"","m_userPromptPassword":false,"m_userPromptPasswordToggle":false,"m_userPromptShowCancel":true,"m_userPromptStopAfterCancel":true,"m_userPromptTitle":"Save as","m_variable":{"description":"Shared filename stem for the photo and its email attachment.","dictionary":{"entries":[],"isArray":false,"variableType":4,"type":"Dictionary"},"isActionBlockWorkingVar":false,"isLocalVar":true,"isSecure":false,"m_booleanValue":false,"m_decimalValue":0.0,"m_intValue":0,"m_name":"intruder_filename","m_stringValue":"","m_type":2,"supportsInput":false,"supportsOutput":true},"userPromptBgColor":-12894134,"userPromptDialogPosition":0,"userPromptDialogWidthPercent":95,"userPromptHtmlFormat":false,"userPromptTextColor":-1118482,"userPromptUseCustomColors":false,"constraintsCollapsed":false,"disableLogging":false,"m_SIGUID":-5538952058093793626,"m_classType":"SetVariableAction","m_comment":"Store the exact photo path using the filename generated immediately before capture.","m_constraintList":[],"m_isDisabled":false,"m_isOrCondition":false},{"autoBrightnessOn":false,"forceValue":1000,"forceValueEnabled":false,"m_brightness":0,"m_brightnessPercent":100,"m_forcePieMode":false,"migrated":true,"setAutoBrightness":false,"setBrightnessValue":true,"constraintsCollapsed":false,"disableLogging":false,"m_SIGUID":-7433668336968991752,"m_classType":"SetBrightnessAction","m_comment":"Set full brightness for photo","m_constraintList":[],"m_isDisabled":false,"m_isOrCondition":false},{"allFilesPath":"/storage/emulated/0/MacroDroid/intruders/","applyAutoFocus":false,"customFilename":"possible_intruder_{system_time}","m_flashOption":0,"m_showIcon":false,"m_useFrontCamera":true,"pathName":"primary:MacroDroid/intruders","pathUri":"content://com.android.externalstorage.documents/tree/primary%3AMacroDroid%2Fintruders","useAllFilesAccess":true,"constraintsCollapsed":false,"disableLogging":false,"m_SIGUID":-6961247705267045541,"m_classType":"TakePictureAction","m_comment":"Capture the front-camera photo using the exact filename stored for the email attachment.","m_constraintList":[],"m_isDisabled":false,"m_isOrCondition":false},{"cancelPrevious":false,"cancelPreviousThisMacroOnly":false,"disableHtml":true,"m_backgroundColor":-14606047,"m_displayIcon":true,"m_duration":0,"m_horizontalPosition":0,"m_imageName":"launcher_no_border","m_imagePackageName":"com.arlosoft.macrodroid","m_imageResourceName":"launcher_no_border","m_messageText":"Intruder photo saved at {lv\u003dintruder_filename}","m_position":0,"m_textColor":-1,"m_tintIcon":true,"maintainSpaces":false,"textAlignment":0,"textAlignmentRelative":true,"useTextOnly":false,"constraintsCollapsed":false,"disableLogging":false,"m_SIGUID":-5014664152723937006,"m_classType":"ToastAction","m_comment":"Confirm that the front-camera photo capture action has completed.","m_constraintList":[],"m_isDisabled":false,"m_isOrCondition":false},{"m_delayInMilliSeconds":0,"m_delayInSeconds":2,"m_useAlarm":true,"unitForVariables":0,"constraintsCollapsed":false,"disableLogging":false,"m_SIGUID":-8552115274473493219,"m_classType":"PauseAction","m_comment":"Allow the saved photo file to become available before attaching it to the email.","m_constraintList":[],"m_isDisabled":false,"m_isOrCondition":false},{"blockNextAction":true,"m_attachLog":false,"m_attachUserLog":false,"m_attachmentPaths":["{lv\u003dintruder_filename}"],"m_body":"\u003c!DOCTYPE html\u003e\n\u003chtml\u003e\n\u003cbody style\u003d\"margin:0;padding:0;background-color:transparent;font-family:Roboto,Arial,sans-serif;color:#202124;\"\u003e\n\n  \u003c!-- Full-width email wrapper; transparent outside the card --\u003e\n  \u003ctable role\u003d\"presentation\" width\u003d\"100%\" cellpadding\u003d\"0\" cellspacing\u003d\"0\" border\u003d\"0\" style\u003d\"width:100%;border-collapse:collapse;background-color:transparent;\"\u003e\n    \u003ctr\u003e\n      \u003ctd align\u003d\"center\" style\u003d\"padding:0;\"\u003e\n\n        \u003c!-- Main card --\u003e\n        \u003ctable role\u003d\"presentation\" width\u003d\"520\" cellpadding\u003d\"0\" cellspacing\u003d\"0\" border\u003d\"0\" bgcolor\u003d\"#ffffff\" style\u003d\"width:100%;max-width:520px;border-collapse:separate;border-spacing:0;background-color:#ffffff;border:1px solid #dadce0;border-radius:16px;overflow:hidden;\"\u003e\n\n          \u003c!-- Header --\u003e\n          \u003ctr\u003e\n            \u003ctd style\u003d\"padding:24px 22px 18px;\"\u003e\n              \u003cdiv style\u003d\"font-size:12px;font-weight:600;letter-spacing:1px;color:#5f6368;\"\u003eDEVICE SECURITY\u003c/div\u003e\n              \u003ch2 style\u003d\"font-size:23px;font-weight:500;color:#d93025;margin:14px 0 8px;\"\u003e\u0026#9888; Security alert\u003c/h2\u003e\n              \u003cp style\u003d\"font-size:14px;line-height:1.6;color:#5f6368;margin:0;\"\u003eA failed device unlock attempt was detected.\u003c/p\u003e\n            \u003c/td\u003e\n          \u003c/tr\u003e\n\n          \u003ctr\u003e\n            \u003ctd height\u003d\"1\" style\u003d\"height:1px;background-color:#e8eaed;font-size:0;line-height:0;\"\u003e\u0026nbsp;\u003c/td\u003e\n          \u003c/tr\u003e\n\n          \u003c!-- Device details --\u003e\n          \u003ctr\u003e\n            \u003ctd style\u003d\"padding:22px;\"\u003e\n              \u003cdiv style\u003d\"font-size:12px;font-weight:600;letter-spacing:.8px;color:#5f6368;margin-bottom:16px;\"\u003eDEVICE DETAILS\u003c/div\u003e\n\n              \u003ctable role\u003d\"presentation\" width\u003d\"100%\" cellpadding\u003d\"0\" cellspacing\u003d\"0\" border\u003d\"0\" style\u003d\"width:100%;border-collapse:collapse;font-size:14px;table-layout:fixed;\"\u003e\n                \u003ctr\u003e\n                  \u003ctd width\u003d\"125\" style\u003d\"width:125px;padding:9px 8px 9px 0;color:#5f6368;vertical-align:top;\"\u003eDevice\u003c/td\u003e\n                  \u003ctd style\u003d\"padding:9px 0;color:#202124;font-weight:500;vertical-align:top;word-break:break-word;overflow-wrap:anywhere;\"\u003e{device_name}\u003c/td\u003e\n                \u003c/tr\u003e\n                \u003ctr\u003e\n                  \u003ctd style\u003d\"padding:9px 8px 9px 0;color:#5f6368;vertical-align:top;\"\u003eTimestamp\u003c/td\u003e\n                  \u003ctd style\u003d\"padding:9px 0;color:#202124;vertical-align:top;word-break:break-word;overflow-wrap:anywhere;\"\u003e{datetime}\u003c/td\u003e\n                \u003c/tr\u003e\n                \u003ctr\u003e\n                  \u003ctd style\u003d\"padding:9px 8px 9px 0;color:#5f6368;vertical-align:top;\"\u003eBattery\u003c/td\u003e\n                  \u003ctd style\u003d\"padding:9px 0;color:#202124;vertical-align:top;\"\u003e{battery}%\u003c/td\u003e\n                \u003c/tr\u003e\n                \u003ctr\u003e\n                  \u003ctd style\u003d\"padding:9px 8px 9px 0;color:#5f6368;vertical-align:top;\"\u003eBattery Temp\u003c/td\u003e\n                  \u003ctd style\u003d\"padding:9px 0;color:#202124;vertical-align:top;\"\u003e{battery_temp} \u0026#176;C\u003c/td\u003e\n                \u003c/tr\u003e\n                \u003ctr\u003e\n                  \u003ctd style\u003d\"padding:9px 8px 9px 0;color:#5f6368;vertical-align:top;\"\u003eCharging\u003c/td\u003e\n                  \u003ctd style\u003d\"padding:9px 0;color:#202124;vertical-align:top;word-break:break-word;\"\u003e{power}\u003c/td\u003e\n                \u003c/tr\u003e\n                \u003ctr\u003e\n                  \u003ctd style\u003d\"padding:9px 8px 9px 0;color:#5f6368;vertical-align:top;\"\u003eWi-Fi\u003c/td\u003e\n                  \u003ctd style\u003d\"padding:9px 0;color:#202124;vertical-align:top;word-break:break-word;overflow-wrap:anywhere;\"\u003e{ssid}\u003c/td\u003e\n                \u003c/tr\u003e\n                \u003ctr\u003e\n                  \u003ctd style\u003d\"padding:9px 8px 9px 0;color:#5f6368;vertical-align:top;\"\u003ePublic IP\u003c/td\u003e\n                  \u003ctd style\u003d\"padding:9px 0;color:#202124;vertical-align:top;word-break:break-word;overflow-wrap:anywhere;\"\u003e{v\u003dpublic_ip}\u003c/td\u003e\n                \u003c/tr\u003e\n              \u003c/table\u003e\n\n              \u003c!-- Approximate public-IP network location --\u003e\n              \u003ctable role\u003d\"presentation\" width\u003d\"100%\" cellpadding\u003d\"0\" cellspacing\u003d\"0\" border\u003d\"0\" style\u003d\"width:100%;margin-top:18px;border-collapse:separate;border-spacing:0;background-color:#f8f9fa;border:1px solid #e8eaed;border-radius:10px;\"\u003e\n                \u003ctr\u003e\n                  \u003ctd style\u003d\"padding:14px 15px;\"\u003e\n                    \u003cdiv style\u003d\"font-size:11px;font-weight:600;letter-spacing:.7px;color:#5f6368;margin-bottom:9px;\"\u003eNETWORK LOCATION (IP-BASED)\u003c/div\u003e\n                    \u003ctable role\u003d\"presentation\" cellpadding\u003d\"0\" cellspacing\u003d\"0\" border\u003d\"0\" style\u003d\"border-collapse:collapse;\"\u003e\n                      \u003ctr\u003e\n                        \u003ctd width\u003d\"38\" valign\u003d\"middle\" style\u003d\"width:38px;padding:0 10px 0 0;font-size:25px;line-height:1.2;\"\u003e{lv\u003dip_data[flag][emoji]}\u003c/td\u003e\n                        \u003ctd valign\u003d\"middle\" style\u003d\"padding:0;font-size:14px;line-height:1.5;color:#202124;font-weight:600;word-break:break-word;overflow-wrap:anywhere;\"\u003e{lv\u003dip_data[city]}, {lv\u003dip_data[country]}\u003c/td\u003e\n                      \u003c/tr\u003e\n                    \u003c/table\u003e\n                    \u003cdiv style\u003d\"font-size:11px;line-height:1.5;color:#80868b;margin-top:8px;\"\u003eApproximate location derived from the public IP address; it may differ from the device\u0027s GPS location.\u003c/div\u003e\n                  \u003c/td\u003e\n                \u003c/tr\u003e\n              \u003c/table\u003e\n\n              \u003c!-- GPS location --\u003e\n              \u003cdiv style\u003d\"font-size:11px;font-weight:600;letter-spacing:.7px;color:#5f6368;margin-top:20px;margin-bottom:8px;\"\u003eDEVICE GPS LOCATION\u003c/div\u003e\n              \u003cdiv style\u003d\"font-size:14px;line-height:1.5;color:#202124;word-break:break-word;overflow-wrap:anywhere;\"\u003e{last_loc_latlong}\u003c/div\u003e\n\n              \u003c!-- Location button --\u003e\n              \u003ctable role\u003d\"presentation\" cellpadding\u003d\"0\" cellspacing\u003d\"0\" border\u003d\"0\" style\u003d\"margin-top:14px;border-collapse:separate;\"\u003e\n                \u003ctr\u003e\n                  \u003ctd align\u003d\"center\" bgcolor\u003d\"#1a73e8\" style\u003d\"background-color:#1a73e8;border-radius:24px;\"\u003e\n                    \u003ca href\u003d\"{last_loc_link}\" style\u003d\"display:inline-block;padding:12px 20px;color:#ffffff;text-decoration:none;font-size:14px;font-weight:500;border-radius:24px;\"\u003eView GPS Location \u0026#8594;\u003c/a\u003e\n                  \u003c/td\u003e\n                \u003c/tr\u003e\n              \u003c/table\u003e\n            \u003c/td\u003e\n          \u003c/tr\u003e\n\n          \u003ctr\u003e\n            \u003ctd height\u003d\"1\" style\u003d\"height:1px;background-color:#e8eaed;font-size:0;line-height:0;\"\u003e\u0026nbsp;\u003c/td\u003e\n          \u003c/tr\u003e\n\n          \u003c!-- Security event --\u003e\n          \u003ctr\u003e\n            \u003ctd style\u003d\"padding:22px;\"\u003e\n              \u003cdiv style\u003d\"font-size:12px;font-weight:600;letter-spacing:.8px;color:#d93025;margin-bottom:14px;\"\u003eSECURITY EVENT\u003c/div\u003e\n              \u003ctable role\u003d\"presentation\" width\u003d\"100%\" cellpadding\u003d\"0\" cellspacing\u003d\"0\" border\u003d\"0\" style\u003d\"width:100%;border-collapse:separate;border-spacing:0;background-color:#fce8e6;border-radius:10px;\"\u003e\n                \u003ctr\u003e\n                  \u003ctd style\u003d\"padding:15px;\"\u003e\n                    \u003cdiv style\u003d\"font-size:14px;font-weight:600;color:#c5221f;\"\u003ePossible Unauthorized Access\u003c/div\u003e\n                    \u003cdiv style\u003d\"font-size:13px;color:#5f6368;margin-top:8px;\"\u003eStatus: Requires Verification\u003c/div\u003e\n                  \u003c/td\u003e\n                \u003c/tr\u003e\n              \u003c/table\u003e\n              \u003cp style\u003d\"font-size:13px;line-height:1.6;color:#5f6368;margin:16px 0 0;\"\u003eCheck your device and verify whether this activity was authorized. If you don\u0027t recognize this activity, review your device security settings.\u003c/p\u003e\n            \u003c/td\u003e\n          \u003c/tr\u003e\n\n          \u003ctr\u003e\n            \u003ctd height\u003d\"1\" style\u003d\"height:1px;background-color:#e8eaed;font-size:0;line-height:0;\"\u003e\u0026nbsp;\u003c/td\u003e\n          \u003c/tr\u003e\n\n          \u003c!-- Footer --\u003e\n          \u003ctr\u003e\n            \u003ctd align\u003d\"center\" bgcolor\u003d\"#fafafa\" style\u003d\"padding:20px 22px;text-align:center;background-color:#fafafa;\"\u003e\n              \u003cdiv style\u003d\"font-size:12px;font-weight:600;color:#5f6368;letter-spacing:.5px;\"\u003eAUTOMATED DEVICE SECURITY SYSTEM\u003c/div\u003e\n              \u003cp style\u003d\"font-size:11px;color:#80868b;line-height:1.5;margin:8px 0 0;\"\u003eThis notification was automatically generated by MacroDroid.\u003c/p\u003e\n              \u003cp style\u003d\"font-size:11px;color:#5f6368;line-height:1.6;margin:12px 0 0;\"\u003e\u003cstrong\u003ePrivacy \u0026amp; Security Reminder\u003c/strong\u003e\u003cbr\u003eThis email contains sensitive device and location information. Keep it private and do not forward it to untrusted recipients.\u003c/p\u003e\n            \u003c/td\u003e\n          \u003c/tr\u003e\n\n        \u003c/table\u003e\n\n        \u003c!-- Outside-card footer; no forced gray page background --\u003e\n        \u003ctable role\u003d\"presentation\" width\u003d\"520\" cellpadding\u003d\"0\" cellspacing\u003d\"0\" border\u003d\"0\" style\u003d\"width:100%;max-width:520px;border-collapse:collapse;\"\u003e\n          \u003ctr\u003e\n            \u003ctd align\u003d\"center\" style\u003d\"padding:16px 8px 0;text-align:center;font-size:11px;color:#9aa0a6;\"\u003e\n              Automated notification \u0026#183; Device monitoring\n            \u003c/td\u003e\n          \u003c/tr\u003e\n        \u003c/table\u003e\n\n      \u003c/td\u003e\n    \u003c/tr\u003e\n  \u003c/table\u003e\n\n\u003c/body\u003e\n\u003c/html\u003e","m_emailAddress":"[REDACTED_EMAIL]","m_fromEmailAddress":"[REDACTED_EMAIL]","m_subject":"🤖 Alert: ⚠️ Possible Intruder","sendOption":1,"useHtml":true,"useHtmlForLogs":false,"userLogChannelsList":[],"constraintsCollapsed":false,"disableLogging":false,"m_SIGUID":-5026163516826620244,"m_classType":"SendEmailAction","m_comment":"Send the HTML security alert through the same SMTP configuration as Security Escalation, attaching the captured photo using intruder_pic.","m_constraintList":[],"m_isDisabled":false,"m_isOrCondition":false},{"cancelPrevious":false,"cancelPreviousThisMacroOnly":false,"disableHtml":true,"m_backgroundColor":-14606047,"m_displayIcon":true,"m_duration":0,"m_horizontalPosition":0,"m_imageName":"launcher_no_border","m_imagePackageName":"com.arlosoft.macrodroid","m_imageResourceName":"launcher_no_border","m_messageText":"Intruder alert email sent. ","m_position":0,"m_textColor":-1,"m_tintIcon":true,"maintainSpaces":false,"textAlignment":0,"textAlignmentRelative":true,"useTextOnly":false,"constraintsCollapsed":false,"disableLogging":false,"m_SIGUID":-6621349800994200202,"m_classType":"ToastAction","m_comment":"Confirm that the security alert email action has completed.","m_constraintList":[],"m_isDisabled":false,"m_isOrCondition":false},{"autoExpand":true,"blockNextAction":false,"configuredActionClassType":"LaunchActivityAction","configuredActionJson":"{\"m_applicationName\":\"Gmail\",\"m_excludeFromRecents\":false,\"m_packageToLaunch\":\"com.google.android.gm\",\"m_startNew\":false,\"m_userSerial\":-1,\"m_workProfile\":false,\"option\":0,\"constraintsCollapsed\":false,\"disableLogging\":false,\"m_SIGUID\":-8248346798360537705,\"m_classType\":\"LaunchActivityAction\",\"m_constraintList\":[],\"m_isDisabled\":false,\"m_isOrCondition\":false}","configuredActionName":"Launch Gmail","conversationStyle":false,"dimBackground":true,"disableHtml":false,"displayOverStatusBar":false,"iconText":"","iconType":0,"liveNotification":false,"m_backgroundColor":-16777216,"m_iconBgColor":-769226,"m_imageResourceId":0,"m_macroGUIDToRun":0,"m_notificationChannelType":0,"m_notificationSubject":"Security alert","m_notificationText":"Failed device unlock attempt was detected on {datetime}\n\n{v\u003dpublic_ip} {lv\u003dip_data[flag][emoji]}\n{lv\u003dip_data[city]} ,{lv\u003dip_data[country]}\n\nBut we took a photo.\nCheck your device folder / email. ","m_overwriteExisting":false,"m_priority":0,"m_ringtoneIndex":0,"m_ringtoneName":"Default","m_runMacroWhenPressed":true,"m_textColor":-1,"maintainSpaces":false,"notificationActionButtons":[{"actionClassType":"LaunchActivityAction","actionJson":"{\"m_applicationName\":\"Gmail\",\"m_excludeFromRecents\":false,\"m_packageToLaunch\":\"com.google.android.gm\",\"m_startNew\":true,\"m_userSerial\":-1,\"m_workProfile\":false,\"option\":0,\"constraintsCollapsed\":false,\"disableLogging\":false,\"m_SIGUID\":-5181148449641594692,\"m_classType\":\"LaunchActivityAction\",\"m_constraintList\":[],\"m_isDisabled\":false,\"m_isOrCondition\":false}","actionName":"Launch Gmail","clearOnPress":false,"label":"Check Email","macroGuid":0},{"clearOnPress":true,"label":"Close","macroGuid":0}],"notificationChannelName":"Notification action","notificationIdString":"0","notificatonId":0,"persistentNotification":false,"preventAndroid16Grouping":false,"preventBackButtonClosing":false,"preventRemovalByBin":false,"reshowIfDismissed":false,"showAsOverlayOption":1,"yPosition":0.5,"constraintsCollapsed":false,"disableLogging":false,"m_SIGUID":-6161579451864516961,"m_classType":"NotificationAction","m_comment":"Show the security notification only when the Notifications toggle is enabled.","m_constraintList":[{"checkCase":false,"dictionaryKeys":{"keys":[]},"dictionaryType":0,"enableRegex":false,"m_booleanValue":true,"m_doubleValue":0.0,"m_intCompareVariable":false,"m_intGreaterThan":false,"m_intLessThan":false,"m_intNotEqual":false,"m_intValue":0,"m_otherValueToCompare":{"dictionary":{"entries":[],"isArray":false,"variableType":4,"type":"Dictionary"},"isActionBlockWorkingVar":false,"isLocalVar":false,"isSecure":false,"m_booleanValue":false,"m_decimalValue":0.0,"m_intValue":0,"m_name":"g_automation_status","m_stringValue":"","m_type":2,"supportsInput":true,"supportsOutput":true},"m_stringComparisonType":0,"m_stringEqual":true,"m_stringValue":"","m_variable":{"dictionary":{"entries":[],"isArray":false,"variableType":4,"type":"Dictionary"},"isActionBlockWorkingVar":false,"isLocalVar":false,"isSecure":false,"m_booleanValue":false,"m_decimalValue":0.0,"m_intValue":0,"m_name":"g_notifications_enabled","m_stringValue":"","m_type":0,"supportsInput":true,"supportsOutput":true},"constraintsCollapsed":false,"disableLogging":false,"m_SIGUID":-8749618999433550727,"m_classType":"MacroDroidVariableConstraint","m_comment":"","m_constraintList":[],"m_isDisabled":false,"m_isOrCondition":false}],"m_isDisabled":false,"m_isOrCondition":false},{"cancelPrevious":false,"cancelPreviousThisMacroOnly":false,"disableHtml":true,"m_backgroundColor":-14606047,"m_displayIcon":true,"m_duration":0,"m_horizontalPosition":0,"m_imageName":"launcher_no_border","m_imagePackageName":"com.arlosoft.macrodroid","m_imageResourceName":"launcher_no_border","m_messageText":"Failed device unlock attempt was detected on {datetime}\n\n{v\u003dpublic_ip} {lv\u003dip_data[flag][emoji]}\n{lv\u003dip_data[city]} ,{lv\u003dip_data[country]}\n\nBut we took a photo.\nCheck your device folder / email. ","m_position":0,"m_textColor":-1,"m_tintIcon":true,"maintainSpaces":false,"textAlignment":0,"textAlignmentRelative":true,"useTextOnly":false,"constraintsCollapsed":false,"disableLogging":false,"m_SIGUID":-8306221382660556071,"m_classType":"ToastAction","m_comment":"Final on-device alert: display the event time, public IP, IP-derived flag/city/country and evidence reminder.","m_constraintList":[],"m_isDisabled":false,"m_isOrCondition":false}],"m_category":"Security","m_completed":true,"m_constraintList":[{"checkCase":false,"dictionaryType":-1,"enableRegex":false,"m_booleanValue":true,"m_doubleValue":0.0,"m_intCompareVariable":false,"m_intGreaterThan":false,"m_intLessThan":false,"m_intNotEqual":false,"m_intValue":0,"m_stringComparisonType":0,"m_stringEqual":true,"m_stringValue":"","m_variable":{"dictionary":{"entries":[],"isArray":false,"variableType":4,"type":"Dictionary"},"isActionBlockWorkingVar":false,"isLocalVar":false,"isSecure":false,"m_booleanValue":false,"m_decimalValue":0.0,"m_intValue":0,"m_name":"g_security_enabled","m_stringValue":"","m_type":0,"supportsInput":true,"supportsOutput":true},"constraintsCollapsed":false,"disableLogging":false,"m_SIGUID":-4993443680291876740,"m_classType":"MacroDroidVariableConstraint","m_comment":"","m_constraintList":[],"m_isDisabled":false,"m_isOrCondition":false},{"checkCase":false,"dictionaryType":-1,"enableRegex":false,"m_booleanValue":true,"m_doubleValue":0.0,"m_intCompareVariable":false,"m_intGreaterThan":false,"m_intLessThan":false,"m_intNotEqual":false,"m_intValue":0,"m_stringComparisonType":0,"m_stringEqual":true,"m_stringValue":"","m_variable":{"dictionary":{"entries":[],"isArray":false,"variableType":4,"type":"Dictionary"},"isActionBlockWorkingVar":false,"isLocalVar":false,"isSecure":false,"m_booleanValue":false,"m_decimalValue":0.0,"m_intValue":0,"m_name":"g_master_enabled","m_stringValue":"","m_type":0,"supportsInput":true,"supportsOutput":true},"constraintsCollapsed":false,"disableLogging":false,"m_SIGUID":-5015387918914466882,"m_classType":"MacroDroidVariableConstraint","m_comment":"","m_constraintList":[],"m_isDisabled":false,"m_isOrCondition":false}],"m_description":"Detects one failed device unlock attempt within the configured five-minute trigger window, only when both Master Automation and Security Monitoring are enabled. Refreshes the device\u0027s GPS/network location for coordinates and a map link, retrieves the public IP address via HTTPS, queries IPWho.is for IP-derived city/country/flag, parses the JSON response, records the event timestamp, and captures a front-camera photo in MacroDroid/intruders. Sends the existing HTML security alert email with device, battery, Wi-Fi, public IP, GPS location/map link and captured photo using the configured Gmail SMTP settings and recipient. Displays the existing popup messages, including the IP flag/city/country, and a security notification subject to the Notifications toggle. Internet access is required for IP lookup and email delivery; location and camera permissions must be available. Multi-attempt video escalation is not yet implemented.","m_enabled":true,"m_excludeLog":false,"m_headingColor":-855310,"m_isOrCondition":false,"m_name":"03 - Security Monitor","m_triggerList":[{"m_numFailures":1,"m_timeIndex":2,"constraintsCollapsed":false,"disableLogging":false,"m_SIGUID":-8108186592325236547,"m_classType":"FailedLoginTrigger","m_comment":"FIRST-STAGE SECURITY TRIGGER — runs on one failed device unlock attempt within the configured five-minute window. Master Automation and Security Monitoring constraints control whether the macro proceeds.","m_constraintList":[],"m_isDisabled":false,"m_isOrCondition":false}]},"macroExportVersion":1}
+{
+  "globalVariables": [
+    {
+      "dictionary": {
+        "entries": [],
+        "isArray": false,
+        "variableType": 4,
+        "type": "Dictionary"
+      },
+      "isActionBlockWorkingVar": false,
+      "isLocalVar": false,
+      "isSecure": false,
+      "m_booleanValue": false,
+      "m_decimalValue": 0,
+      "m_intValue": 0,
+      "m_name": "g_last_security_event",
+      "m_stringValue": "Failed device unlock attempts detected at 2026-12-31 06:07:06",
+      "m_type": 2,
+      "supportsInput": true,
+      "supportsOutput": true
+    },
+    {
+      "dictionary": {
+        "entries": [],
+        "isArray": false,
+        "variableType": 4,
+        "type": "Dictionary"
+      },
+      "isActionBlockWorkingVar": false,
+      "isLocalVar": false,
+      "isSecure": false,
+      "m_booleanValue": true,
+      "m_decimalValue": 0,
+      "m_intValue": 0,
+      "m_name": "g_master_enabled",
+      "m_stringValue": "",
+      "m_type": 0,
+      "supportsInput": true,
+      "supportsOutput": true
+    },
+    {
+      "dictionary": {
+        "entries": [],
+        "isArray": false,
+        "variableType": 4,
+        "type": "Dictionary"
+      },
+      "isActionBlockWorkingVar": false,
+      "isLocalVar": false,
+      "isSecure": false,
+      "m_booleanValue": true,
+      "m_decimalValue": 0,
+      "m_intValue": 0,
+      "m_name": "g_notifications_enabled",
+      "m_stringValue": "",
+      "m_type": 0,
+      "supportsInput": true,
+      "supportsOutput": true
+    },
+    {
+      "dictionary": {
+        "entries": [],
+        "isArray": false,
+        "variableType": 4,
+        "type": "Dictionary"
+      },
+      "isActionBlockWorkingVar": false,
+      "isLocalVar": false,
+      "isSecure": false,
+      "m_booleanValue": true,
+      "m_decimalValue": 0,
+      "m_intValue": 0,
+      "m_name": "g_security_enabled",
+      "m_stringValue": "",
+      "m_type": 0,
+      "supportsInput": true,
+      "supportsOutput": true
+    },
+    {
+      "description": "",
+      "dictionary": {
+        "entries": [],
+        "isArray": false,
+        "variableType": 4,
+        "type": "Dictionary"
+      },
+      "isActionBlockWorkingVar": true,
+      "isLocalVar": false,
+      "isSecure": false,
+      "m_booleanValue": false,
+      "m_decimalValue": 0,
+      "m_intValue": 0,
+      "m_name": "public_ip",
+      "m_stringValue": "203.0.113.10",
+      "m_type": 2,
+      "supportsInput": false,
+      "supportsOutput": true
+    }
+  ],
+  "macro": {
+    "aiGenerated": 2,
+    "breakpoints": [],
+    "descriptionCollapsed": false,
+    "disabledTimestamp": 0,
+    "exportedActionBlocks": [],
+    "exportedSharedScenes": [],
+    "forceEvenIfNotEnabledTimestamp": 0,
+    "isActionBlock": false,
+    "isExtra": false,
+    "isFavourite": false,
+    "isPinned": false,
+    "lastEditedTimestamp": 1798668625642,
+    "localVariableSeparators": [],
+    "localVariables": [
+      {
+        "dictionary": {
+          "entries": [],
+          "isArray": false,
+          "variableType": 4,
+          "type": "Dictionary"
+        },
+        "isActionBlockWorkingVar": false,
+        "isLocalVar": true,
+        "isSecure": false,
+        "m_booleanValue": false,
+        "m_decimalValue": 0,
+        "m_intValue": 0,
+        "m_name": "ip_city",
+        "m_stringValue": "{}",
+        "m_type": 2,
+        "supportsInput": false,
+        "supportsOutput": true
+      },
+      {
+        "dictionary": {
+          "entries": [],
+          "isArray": false,
+          "variableType": 4,
+          "type": "Dictionary"
+        },
+        "isActionBlockWorkingVar": false,
+        "isLocalVar": true,
+        "isSecure": false,
+        "m_booleanValue": false,
+        "m_decimalValue": 0,
+        "m_intValue": 0,
+        "m_name": "ip_country",
+        "m_stringValue": "{}",
+        "m_type": 2,
+        "supportsInput": false,
+        "supportsOutput": true
+      },
+      {
+        "dictionary": {
+          "entries": [],
+          "isArray": false,
+          "variableType": 4,
+          "type": "Dictionary"
+        },
+        "isActionBlockWorkingVar": false,
+        "isLocalVar": true,
+        "isSecure": false,
+        "m_booleanValue": false,
+        "m_decimalValue": 0,
+        "m_intValue": 0,
+        "m_name": "ip_flag",
+        "m_stringValue": "{}",
+        "m_type": 2,
+        "supportsInput": false,
+        "supportsOutput": true
+      },
+      {
+        "description": "",
+        "dictionary": {
+          "entries": [],
+          "isArray": false,
+          "variableType": 4,
+          "type": "Dictionary"
+        },
+        "isActionBlockWorkingVar": false,
+        "isLocalVar": true,
+        "isSecure": false,
+        "m_booleanValue": false,
+        "m_decimalValue": 0,
+        "m_intValue": 0,
+        "m_name": "ip_response",
+        "m_stringValue": "{\n  \"ip\": \"203.0.113.10\",\n  \"success\": true,\n  \"type\": \"IPv4\",\n  \"continent\": \"Asia\",\n  \"continent_code\": \"AS\",\n  \"country\": \"Philippines\",\n  \"country_code\": \"PH\",\n  \"region\": \"Calabarzon (Region IV-A)\",\n  \"region_code\": \"40\",\n  \"city\": \"Calamba\",\n  \"latitude\": 14.2116654,\n  \"longitude\": 121.1652799,\n  \"is_eu\": false,\n  \"postal\": \"4027\",\n  \"calling_code\": \"63\",\n  \"capital\": \"Manila\",\n  \"borders\": \"\",\n  \"flag\": {\n    \"img\": \"https://cdn.ipwhois.io/flags/ph.svg\",\n    \"emoji\": \"🇵🇭\",\n    \"emoji_unicode\": \"U+1F1F5 U+1F1ED\"\n  },\n  \"connection\": {\n    \"asn\": 17639.0,\n    \"org\": \"ComClark Network \\u0026 Technology Corp\",\n    \"isp\": \"ComClark Network \\u0026 Technology Corp\",\n    \"domain\": \"convergeict.com\",\n    \"type\": \"isp\",\n    \"rir\": \"apnic\"\n  },\n  \"timezone\": {\n    \"id\": \"Asia/Manila\",\n    \"abbr\": \"PST\",\n    \"is_dst\": false,\n    \"offset\": 28800.0,\n    \"utc\": \"+08:00\"\n  },\n  \"readme\": \"https://ipwhois.io/docs\"\n}",
+        "m_type": 2,
+        "supportsInput": false,
+        "supportsOutput": true
+      },
+      {
+        "dictionary": {
+          "entries": [
+            {
+              "key": "ip",
+              "variable": {
+                "textValue": "203.0.113.10",
+                "type": "StringValue"
+              },
+              "variableType": 11,
+              "type": "DictionaryEntry"
+            },
+            {
+              "key": "success",
+              "variable": {
+                "booleanValue": true,
+                "type": "BooleanValue"
+              },
+              "variableType": 11,
+              "type": "DictionaryEntry"
+            },
+            {
+              "key": "type",
+              "variable": {
+                "textValue": "IPv4",
+                "type": "StringValue"
+              },
+              "variableType": 11,
+              "type": "DictionaryEntry"
+            },
+            {
+              "key": "continent",
+              "variable": {
+                "textValue": "Asia",
+                "type": "StringValue"
+              },
+              "variableType": 11,
+              "type": "DictionaryEntry"
+            },
+            {
+              "key": "continent_code",
+              "variable": {
+                "textValue": "AS",
+                "type": "StringValue"
+              },
+              "variableType": 11,
+              "type": "DictionaryEntry"
+            },
+            {
+              "key": "country",
+              "variable": {
+                "textValue": "Philippines",
+                "type": "StringValue"
+              },
+              "variableType": 11,
+              "type": "DictionaryEntry"
+            },
+            {
+              "key": "country_code",
+              "variable": {
+                "textValue": "PH",
+                "type": "StringValue"
+              },
+              "variableType": 11,
+              "type": "DictionaryEntry"
+            },
+            {
+              "key": "region",
+              "variable": {
+                "textValue": "Calabarzon (Region IV-A)",
+                "type": "StringValue"
+              },
+              "variableType": 11,
+              "type": "DictionaryEntry"
+            },
+            {
+              "key": "region_code",
+              "variable": {
+                "textValue": "40",
+                "type": "StringValue"
+              },
+              "variableType": 11,
+              "type": "DictionaryEntry"
+            },
+            {
+              "key": "city",
+              "variable": {
+                "textValue": "Calamba",
+                "type": "StringValue"
+              },
+              "variableType": 11,
+              "type": "DictionaryEntry"
+            },
+            {
+              "key": "latitude",
+              "variable": {
+                "decimalValue": 14.2116654,
+                "type": "DecimalValue"
+              },
+              "variableType": 11,
+              "type": "DictionaryEntry"
+            },
+            {
+              "key": "longitude",
+              "variable": {
+                "decimalValue": 121.1652799,
+                "type": "DecimalValue"
+              },
+              "variableType": 11,
+              "type": "DictionaryEntry"
+            },
+            {
+              "key": "is_eu",
+              "variable": {
+                "booleanValue": false,
+                "type": "BooleanValue"
+              },
+              "variableType": 11,
+              "type": "DictionaryEntry"
+            },
+            {
+              "key": "postal",
+              "variable": {
+                "textValue": "4027",
+                "type": "StringValue"
+              },
+              "variableType": 11,
+              "type": "DictionaryEntry"
+            },
+            {
+              "key": "calling_code",
+              "variable": {
+                "textValue": "63",
+                "type": "StringValue"
+              },
+              "variableType": 11,
+              "type": "DictionaryEntry"
+            },
+            {
+              "key": "capital",
+              "variable": {
+                "textValue": "Manila",
+                "type": "StringValue"
+              },
+              "variableType": 11,
+              "type": "DictionaryEntry"
+            },
+            {
+              "key": "borders",
+              "variable": {
+                "textValue": "",
+                "type": "StringValue"
+              },
+              "variableType": 11,
+              "type": "DictionaryEntry"
+            },
+            {
+              "key": "flag",
+              "variable": {
+                "entries": [
+                  {
+                    "key": "img",
+                    "variable": {
+                      "textValue": "https://cdn.ipwhois.io/flags/ph.svg",
+                      "type": "StringValue"
+                    },
+                    "variableType": 11,
+                    "type": "DictionaryEntry"
+                  },
+                  {
+                    "key": "emoji",
+                    "variable": {
+                      "textValue": "🇵🇭",
+                      "type": "StringValue"
+                    },
+                    "variableType": 11,
+                    "type": "DictionaryEntry"
+                  },
+                  {
+                    "key": "emoji_unicode",
+                    "variable": {
+                      "textValue": "U+1F1F5 U+1F1ED",
+                      "type": "StringValue"
+                    },
+                    "variableType": 11,
+                    "type": "DictionaryEntry"
+                  }
+                ],
+                "isArray": false,
+                "variableType": 4,
+                "type": "Dictionary"
+              },
+              "variableType": 11,
+              "type": "DictionaryEntry"
+            },
+            {
+              "key": "connection",
+              "variable": {
+                "entries": [
+                  {
+                    "key": "asn",
+                    "variable": {
+                      "decimalValue": 17639,
+                      "type": "DecimalValue"
+                    },
+                    "variableType": 11,
+                    "type": "DictionaryEntry"
+                  },
+                  {
+                    "key": "org",
+                    "variable": {
+                      "textValue": "ComClark Network & Technology Corp",
+                      "type": "StringValue"
+                    },
+                    "variableType": 11,
+                    "type": "DictionaryEntry"
+                  },
+                  {
+                    "key": "isp",
+                    "variable": {
+                      "textValue": "ComClark Network & Technology Corp",
+                      "type": "StringValue"
+                    },
+                    "variableType": 11,
+                    "type": "DictionaryEntry"
+                  },
+                  {
+                    "key": "domain",
+                    "variable": {
+                      "textValue": "convergeict.com",
+                      "type": "StringValue"
+                    },
+                    "variableType": 11,
+                    "type": "DictionaryEntry"
+                  },
+                  {
+                    "key": "type",
+                    "variable": {
+                      "textValue": "isp",
+                      "type": "StringValue"
+                    },
+                    "variableType": 11,
+                    "type": "DictionaryEntry"
+                  },
+                  {
+                    "key": "rir",
+                    "variable": {
+                      "textValue": "apnic",
+                      "type": "StringValue"
+                    },
+                    "variableType": 11,
+                    "type": "DictionaryEntry"
+                  }
+                ],
+                "isArray": false,
+                "variableType": 4,
+                "type": "Dictionary"
+              },
+              "variableType": 11,
+              "type": "DictionaryEntry"
+            },
+            {
+              "key": "timezone",
+              "variable": {
+                "entries": [
+                  {
+                    "key": "id",
+                    "variable": {
+                      "textValue": "Asia/Manila",
+                      "type": "StringValue"
+                    },
+                    "variableType": 11,
+                    "type": "DictionaryEntry"
+                  },
+                  {
+                    "key": "abbr",
+                    "variable": {
+                      "textValue": "PST",
+                      "type": "StringValue"
+                    },
+                    "variableType": 11,
+                    "type": "DictionaryEntry"
+                  },
+                  {
+                    "key": "is_dst",
+                    "variable": {
+                      "booleanValue": false,
+                      "type": "BooleanValue"
+                    },
+                    "variableType": 11,
+                    "type": "DictionaryEntry"
+                  },
+                  {
+                    "key": "offset",
+                    "variable": {
+                      "decimalValue": 28800,
+                      "type": "DecimalValue"
+                    },
+                    "variableType": 11,
+                    "type": "DictionaryEntry"
+                  },
+                  {
+                    "key": "utc",
+                    "variable": {
+                      "textValue": "+08:00",
+                      "type": "StringValue"
+                    },
+                    "variableType": 11,
+                    "type": "DictionaryEntry"
+                  }
+                ],
+                "isArray": false,
+                "variableType": 4,
+                "type": "Dictionary"
+              },
+              "variableType": 11,
+              "type": "DictionaryEntry"
+            },
+            {
+              "key": "readme",
+              "variable": {
+                "textValue": "https://ipwhois.io/docs",
+                "type": "StringValue"
+              },
+              "variableType": 11,
+              "type": "DictionaryEntry"
+            }
+          ],
+          "isArray": false,
+          "parents": [],
+          "variableType": 4,
+          "parentKeys": [],
+          "type": "Dictionary"
+        },
+        "isActionBlockWorkingVar": false,
+        "isLocalVar": true,
+        "isSecure": false,
+        "m_booleanValue": false,
+        "m_decimalValue": 0,
+        "m_intValue": 0,
+        "m_name": "ip_data",
+        "m_stringValue": "",
+        "m_type": 4,
+        "supportsInput": false,
+        "supportsOutput": true
+      },
+      {
+        "description": "Shared filename stem for the photo and its email attachment.",
+        "dictionary": {
+          "entries": [],
+          "isArray": false,
+          "variableType": 4,
+          "type": "Dictionary"
+        },
+        "isActionBlockWorkingVar": false,
+        "isLocalVar": true,
+        "isSecure": false,
+        "m_booleanValue": false,
+        "m_decimalValue": 0,
+        "m_intValue": 0,
+        "m_name": "intruder_filename",
+        "m_stringValue": "/storage/emulated/0/MacroDroid/intruders/possible_intruder_1798668426.jpg",
+        "m_type": 2,
+        "supportsInput": false,
+        "supportsOutput": true
+      }
+    ],
+    "localVarsAlphabetical": true,
+    "loggingLevel": 0,
+    "m_GUID": -5142399194865649000,
+    "m_actionList": [
+      {
+        "blockNextAction": false,
+        "timeoutSeconds": 30,
+        "constraintsCollapsed": false,
+        "disableLogging": false,
+        "m_SIGUID": -6558101883152858000,
+        "m_classType": "ForceLocationUpdateAction",
+        "m_comment": "Refresh the device's GPS/network location so the security email can include the latest device coordinates and map link.",
+        "m_constraintList": [],
+        "m_isDisabled": false,
+        "m_isOrCondition": false
+      },
+      {
+        "requestConfig": {
+          "allFilesAccessPath": "",
+          "allowAnyCertificate": false,
+          "basicAuthEnabled": false,
+          "basicAuthPassword": "",
+          "basicAuthUsername": "",
+          "blockNextAction": true,
+          "clientCertEnabled": false,
+          "clientCertKeyStoreDisplayName": "",
+          "clientCertKeyStoreUri": "",
+          "clientCertPassword": "",
+          "contentBodyDynamicFileName": "",
+          "contentBodyFileDisplayName": "",
+          "contentBodyFileUri": "",
+          "contentBodyFolderDisplayName": "",
+          "contentBodyFolderUri": "",
+          "contentBodySource": 0,
+          "contentBodyText": "",
+          "contentType": "",
+          "followRedirects": true,
+          "headerParams": [],
+          "localFileUri": "",
+          "maxTotalDurationSeconds": 3600,
+          "prettifyJson": false,
+          "proxyEnabled": false,
+          "proxyHost": "",
+          "proxyPort": 8080,
+          "proxyType": 0,
+          "queryParams": [],
+          "requestTimeOutSeconds": 30,
+          "requestType": 0,
+          "responseVariableName": "public_ip",
+          "saveResponseAllFilesAccessPath": "",
+          "saveResponseFileName": "",
+          "saveResponseFolderPathDisplayName": "",
+          "saveResponseFolderPathUri": "",
+          "saveResponseType": 1,
+          "saveResponseUseAllFilesAccess": false,
+          "saveReturnCodeToVariable": false,
+          "saveReturnHeadersToVariable": false,
+          "urlToOpen": "https://api.ipify.org/",
+          "useAllFilesAccess": false,
+          "useLocalFileUri": false,
+          "useStaticContentBodyFile": true
+        },
+        "constraintsCollapsed": false,
+        "disableLogging": false,
+        "m_SIGUID": -8479712528794941000,
+        "m_classType": "HttpRequestAction",
+        "m_comment": "Retrieve the device's public IP address over HTTPS and save it to public_ip. Wait for the request to finish before continuing.",
+        "m_constraintList": [],
+        "m_isDisabled": false,
+        "m_isOrCondition": false
+      },
+      {
+        "requestConfig": {
+          "allFilesAccessPath": "",
+          "allowAnyCertificate": false,
+          "basicAuthEnabled": false,
+          "basicAuthPassword": "",
+          "basicAuthUsername": "",
+          "blockNextAction": true,
+          "clientCertEnabled": false,
+          "clientCertKeyStoreDisplayName": "",
+          "clientCertKeyStoreUri": "",
+          "clientCertPassword": "",
+          "contentBodyDynamicFileName": "",
+          "contentBodyFileDisplayName": "",
+          "contentBodyFileUri": "",
+          "contentBodyFolderDisplayName": "",
+          "contentBodyFolderUri": "",
+          "contentBodySource": 0,
+          "contentBodyText": "",
+          "contentType": "",
+          "followRedirects": true,
+          "headerParams": [],
+          "localFileUri": "",
+          "maxTotalDurationSeconds": 3600,
+          "prettifyJson": true,
+          "proxyEnabled": false,
+          "proxyHost": "",
+          "proxyPort": 8080,
+          "proxyType": 0,
+          "queryParams": [],
+          "requestTimeOutSeconds": 30,
+          "requestType": 0,
+          "responseVariableName": "ip_response",
+          "saveResponseAllFilesAccessPath": "",
+          "saveResponseFileName": "",
+          "saveResponseFolderPathDisplayName": "",
+          "saveResponseFolderPathUri": "",
+          "saveResponseType": 1,
+          "saveResponseUseAllFilesAccess": false,
+          "saveReturnCodeToVariable": false,
+          "saveReturnHeadersToVariable": false,
+          "urlToOpen": "https://ipwho.is/{v=public_ip}",
+          "useAllFilesAccess": false,
+          "useLocalFileUri": false,
+          "useStaticContentBodyFile": true
+        },
+        "constraintsCollapsed": false,
+        "disableLogging": false,
+        "m_SIGUID": -8592806524840827000,
+        "m_classType": "HttpRequestAction",
+        "m_comment": "Look up the public IP address using IPWho.is over HTTPS. Save the JSON response to ip_response and wait for completion.",
+        "m_constraintList": [],
+        "m_isDisabled": false,
+        "m_isOrCondition": false
+      },
+      {
+        "dictionaryVarName": "ip_data",
+        "parseColors": true,
+        "stringVarName": "ip_response",
+        "constraintsCollapsed": false,
+        "disableLogging": false,
+        "m_SIGUID": -6927899513062859000,
+        "m_classType": "JsonParseAction",
+        "m_comment": "Parse the IPWho.is JSON response into the ip_data dictionary for city, country and flag extraction.",
+        "m_constraintList": [],
+        "m_isDisabled": false,
+        "m_isOrCondition": false
+      },
+      {
+        "dictionaryKeys": {
+          "keys": [
+            "city"
+          ]
+        },
+        "dictionaryVarName": "ip_data",
+        "stringVarName": "ip_city",
+        "constraintsCollapsed": false,
+        "disableLogging": false,
+        "m_SIGUID": -8938606477099714000,
+        "m_classType": "JsonOutputAction",
+        "m_comment": "Extract the city value from ip_data into the local variable ip_city.",
+        "m_constraintList": [],
+        "m_isDisabled": false,
+        "m_isOrCondition": false
+      },
+      {
+        "dictionaryKeys": {
+          "keys": [
+            "country"
+          ]
+        },
+        "dictionaryVarName": "ip_data",
+        "stringVarName": "ip_country",
+        "constraintsCollapsed": false,
+        "disableLogging": false,
+        "m_SIGUID": -6828899446903619000,
+        "m_classType": "JsonOutputAction",
+        "m_comment": "Extract the country value from ip_data into the local variable ip_country.",
+        "m_constraintList": [],
+        "m_isDisabled": false,
+        "m_isOrCondition": false
+      },
+      {
+        "dictionaryKeys": {
+          "keys": [
+            "flag",
+            "emoji"
+          ]
+        },
+        "dictionaryVarName": "ip_data",
+        "stringVarName": "ip_flag",
+        "constraintsCollapsed": false,
+        "disableLogging": false,
+        "m_SIGUID": -6848254877928667000,
+        "m_classType": "JsonOutputAction",
+        "m_comment": "Extract the flag.emoji value from ip_data into the local variable ip_flag.",
+        "m_constraintList": [],
+        "m_isDisabled": false,
+        "m_isOrCondition": false
+      },
+      {
+        "booleanDictionaryKeys": {
+          "keys": []
+        },
+        "dictionaryKeys": [],
+        "dictionaryOrArrayType": -1,
+        "existingManualKeyType": 0,
+        "m_booleanInvert": false,
+        "m_darkMode": -1,
+        "m_doubleRandomMax": 0,
+        "m_doubleRandomMin": 0,
+        "m_falseLabel": "False",
+        "m_intExpression": false,
+        "m_intRandom": false,
+        "m_intRandomMax": 0,
+        "m_intRandomMin": 0,
+        "m_intValueDecrement": false,
+        "m_intValueIncrement": false,
+        "m_newBooleanValue": false,
+        "m_newDoubleValue": 0,
+        "m_newIntValue": 0,
+        "m_newStringValue": "Failed device unlock attempts detected at {datetime}",
+        "m_trueLabel": "True",
+        "m_userPrompt": false,
+        "m_userPromptEmptyAtStart": false,
+        "m_userPromptPassword": false,
+        "m_userPromptPasswordToggle": false,
+        "m_userPromptShowCancel": true,
+        "m_userPromptStopAfterCancel": true,
+        "m_variable": {
+          "dictionary": {
+            "entries": [],
+            "isArray": false,
+            "variableType": 4,
+            "type": "Dictionary"
+          },
+          "isActionBlockWorkingVar": false,
+          "isLocalVar": false,
+          "isSecure": false,
+          "m_booleanValue": false,
+          "m_decimalValue": 0,
+          "m_intValue": 0,
+          "m_name": "g_last_security_event",
+          "m_stringValue": "",
+          "m_type": 2,
+          "supportsInput": true,
+          "supportsOutput": true
+        },
+        "userPromptBgColor": 2147483647,
+        "userPromptDialogPosition": 0,
+        "userPromptDialogWidthPercent": 95,
+        "userPromptHtmlFormat": false,
+        "userPromptTextColor": 2147483647,
+        "userPromptUseCustomColors": false,
+        "constraintsCollapsed": false,
+        "disableLogging": false,
+        "m_SIGUID": -5051025633185859000,
+        "m_classType": "SetVariableAction",
+        "m_comment": "Record the failed-unlock event timestamp in the persistent g_last_security_event variable.",
+        "m_constraintList": [],
+        "m_isDisabled": false,
+        "m_isOrCondition": false
+      },
+      {
+        "booleanDictionaryKeys": {
+          "keys": []
+        },
+        "dictionaryKeys": [],
+        "dictionaryOrArrayType": -1,
+        "existingManualKeyType": 0,
+        "m_booleanInvert": false,
+        "m_darkMode": 0,
+        "m_doubleRandomMax": 0,
+        "m_doubleRandomMin": 0,
+        "m_falseLabel": "False",
+        "m_intExpression": false,
+        "m_intRandom": false,
+        "m_intRandomMax": 0,
+        "m_intRandomMin": 0,
+        "m_intValueDecrement": false,
+        "m_intValueIncrement": false,
+        "m_newBooleanValue": false,
+        "m_newDoubleValue": 0,
+        "m_newIntValue": 0,
+        "m_newStringValue": "possible_intruder_{system_time}",
+        "m_trueLabel": "True",
+        "m_userPrompt": false,
+        "m_userPromptEmptyAtStart": false,
+        "m_userPromptMessage": "",
+        "m_userPromptPassword": false,
+        "m_userPromptPasswordToggle": false,
+        "m_userPromptShowCancel": true,
+        "m_userPromptStopAfterCancel": true,
+        "m_userPromptTitle": "Save as",
+        "m_variable": {
+          "description": "Shared filename stem for the photo and its email attachment.",
+          "dictionary": {
+            "entries": [],
+            "isArray": false,
+            "variableType": 4,
+            "type": "Dictionary"
+          },
+          "isActionBlockWorkingVar": false,
+          "isLocalVar": true,
+          "isSecure": false,
+          "m_booleanValue": false,
+          "m_decimalValue": 0,
+          "m_intValue": 0,
+          "m_name": "intruder_filename",
+          "m_stringValue": "",
+          "m_type": 2,
+          "supportsInput": false,
+          "supportsOutput": true
+        },
+        "userPromptBgColor": -12894134,
+        "userPromptDialogPosition": 0,
+        "userPromptDialogWidthPercent": 95,
+        "userPromptHtmlFormat": false,
+        "userPromptTextColor": -1118482,
+        "userPromptUseCustomColors": false,
+        "constraintsCollapsed": false,
+        "disableLogging": false,
+        "m_SIGUID": -5929543418375894000,
+        "m_classType": "SetVariableAction",
+        "m_comment": "Generate the timestamped photo filename once so capture and attachment use exactly the same name.",
+        "m_constraintList": [],
+        "m_isDisabled": false,
+        "m_isOrCondition": false
+      },
+      {
+        "booleanDictionaryKeys": {
+          "keys": []
+        },
+        "dictionaryKeys": [],
+        "dictionaryOrArrayType": -1,
+        "existingManualKeyType": 0,
+        "m_booleanInvert": false,
+        "m_darkMode": 0,
+        "m_doubleRandomMax": 0,
+        "m_doubleRandomMin": 0,
+        "m_falseLabel": "False",
+        "m_intExpression": false,
+        "m_intRandom": false,
+        "m_intRandomMax": 0,
+        "m_intRandomMin": 0,
+        "m_intValueDecrement": false,
+        "m_intValueIncrement": false,
+        "m_newBooleanValue": false,
+        "m_newDoubleValue": 0,
+        "m_newIntValue": 0,
+        "m_newStringValue": "/storage/emulated/0/MacroDroid/intruders/possible_intruder_{system_time}.jpg",
+        "m_trueLabel": "True",
+        "m_userPrompt": false,
+        "m_userPromptEmptyAtStart": false,
+        "m_userPromptMessage": "",
+        "m_userPromptPassword": false,
+        "m_userPromptPasswordToggle": false,
+        "m_userPromptShowCancel": true,
+        "m_userPromptStopAfterCancel": true,
+        "m_userPromptTitle": "Save as",
+        "m_variable": {
+          "description": "Shared filename stem for the photo and its email attachment.",
+          "dictionary": {
+            "entries": [],
+            "isArray": false,
+            "variableType": 4,
+            "type": "Dictionary"
+          },
+          "isActionBlockWorkingVar": false,
+          "isLocalVar": true,
+          "isSecure": false,
+          "m_booleanValue": false,
+          "m_decimalValue": 0,
+          "m_intValue": 0,
+          "m_name": "intruder_filename",
+          "m_stringValue": "",
+          "m_type": 2,
+          "supportsInput": false,
+          "supportsOutput": true
+        },
+        "userPromptBgColor": -12894134,
+        "userPromptDialogPosition": 0,
+        "userPromptDialogWidthPercent": 95,
+        "userPromptHtmlFormat": false,
+        "userPromptTextColor": -1118482,
+        "userPromptUseCustomColors": false,
+        "constraintsCollapsed": false,
+        "disableLogging": false,
+        "m_SIGUID": -5538952058093793000,
+        "m_classType": "SetVariableAction",
+        "m_comment": "Store the exact photo path using the filename generated immediately before capture.",
+        "m_constraintList": [],
+        "m_isDisabled": false,
+        "m_isOrCondition": false
+      },
+      {
+        "autoBrightnessOn": false,
+        "forceValue": 1000,
+        "forceValueEnabled": false,
+        "m_brightness": 0,
+        "m_brightnessPercent": 100,
+        "m_forcePieMode": false,
+        "migrated": true,
+        "setAutoBrightness": false,
+        "setBrightnessValue": true,
+        "constraintsCollapsed": false,
+        "disableLogging": false,
+        "m_SIGUID": -7433668336968992000,
+        "m_classType": "SetBrightnessAction",
+        "m_comment": "Set full brightness for photo",
+        "m_constraintList": [],
+        "m_isDisabled": false,
+        "m_isOrCondition": false
+      },
+      {
+        "allFilesPath": "/storage/emulated/0/MacroDroid/intruders/",
+        "applyAutoFocus": false,
+        "customFilename": "possible_intruder_{system_time}",
+        "m_flashOption": 0,
+        "m_showIcon": false,
+        "m_useFrontCamera": true,
+        "pathName": "primary:MacroDroid/intruders",
+        "pathUri": "content://com.android.externalstorage.documents/tree/primary%3AMacroDroid%2Fintruders",
+        "useAllFilesAccess": true,
+        "constraintsCollapsed": false,
+        "disableLogging": false,
+        "m_SIGUID": -6961247705267045000,
+        "m_classType": "TakePictureAction",
+        "m_comment": "Capture the front-camera photo using the exact filename stored for the email attachment.",
+        "m_constraintList": [],
+        "m_isDisabled": false,
+        "m_isOrCondition": false
+      },
+      {
+        "cancelPrevious": false,
+        "cancelPreviousThisMacroOnly": false,
+        "disableHtml": true,
+        "m_backgroundColor": -14606047,
+        "m_displayIcon": true,
+        "m_duration": 0,
+        "m_horizontalPosition": 0,
+        "m_imageName": "launcher_no_border",
+        "m_imagePackageName": "com.arlosoft.macrodroid",
+        "m_imageResourceName": "launcher_no_border",
+        "m_messageText": "Intruder photo saved at {lv=intruder_filename}",
+        "m_position": 0,
+        "m_textColor": -1,
+        "m_tintIcon": true,
+        "maintainSpaces": false,
+        "textAlignment": 0,
+        "textAlignmentRelative": true,
+        "useTextOnly": false,
+        "constraintsCollapsed": false,
+        "disableLogging": false,
+        "m_SIGUID": -5014664152723937000,
+        "m_classType": "ToastAction",
+        "m_comment": "Confirm that the front-camera photo capture action has completed.",
+        "m_constraintList": [],
+        "m_isDisabled": false,
+        "m_isOrCondition": false
+      },
+      {
+        "m_delayInMilliSeconds": 0,
+        "m_delayInSeconds": 2,
+        "m_useAlarm": true,
+        "unitForVariables": 0,
+        "constraintsCollapsed": false,
+        "disableLogging": false,
+        "m_SIGUID": -8552115274473494000,
+        "m_classType": "PauseAction",
+        "m_comment": "Allow the saved photo file to become available before attaching it to the email.",
+        "m_constraintList": [],
+        "m_isDisabled": false,
+        "m_isOrCondition": false
+      },
+      {
+        "blockNextAction": true,
+        "m_attachLog": false,
+        "m_attachUserLog": false,
+        "m_attachmentPaths": [
+          "{lv=intruder_filename}"
+        ],
+        "m_body": "<!DOCTYPE html>\n<html>\n<body style=\"margin:0;padding:0;background-color:transparent;font-family:Roboto,Arial,sans-serif;color:#202124;\">\n\n  <!-- Full-width email wrapper; transparent outside the card -->\n  <table role=\"presentation\" width=\"100%\" cellpadding=\"0\" cellspacing=\"0\" border=\"0\" style=\"width:100%;border-collapse:collapse;background-color:transparent;\">\n    <tr>\n      <td align=\"center\" style=\"padding:0;\">\n\n        <!-- Main card -->\n        <table role=\"presentation\" width=\"520\" cellpadding=\"0\" cellspacing=\"0\" border=\"0\" bgcolor=\"#ffffff\" style=\"width:100%;max-width:520px;border-collapse:separate;border-spacing:0;background-color:#ffffff;border:1px solid #dadce0;border-radius:16px;overflow:hidden;\">\n\n          <!-- Header -->\n          <tr>\n            <td style=\"padding:24px 22px 18px;\">\n              <div style=\"font-size:12px;font-weight:600;letter-spacing:1px;color:#5f6368;\">DEVICE SECURITY</div>\n              <h2 style=\"font-size:23px;font-weight:500;color:#d93025;margin:14px 0 8px;\">&#9888; Security alert</h2>\n              <p style=\"font-size:14px;line-height:1.6;color:#5f6368;margin:0;\">A failed device unlock attempt was detected.</p>\n            </td>\n          </tr>\n\n          <tr>\n            <td height=\"1\" style=\"height:1px;background-color:#e8eaed;font-size:0;line-height:0;\">&nbsp;</td>\n          </tr>\n\n          <!-- Device details -->\n          <tr>\n            <td style=\"padding:22px;\">\n              <div style=\"font-size:12px;font-weight:600;letter-spacing:.8px;color:#5f6368;margin-bottom:16px;\">DEVICE DETAILS</div>\n\n              <table role=\"presentation\" width=\"100%\" cellpadding=\"0\" cellspacing=\"0\" border=\"0\" style=\"width:100%;border-collapse:collapse;font-size:14px;table-layout:fixed;\">\n                <tr>\n                  <td width=\"125\" style=\"width:125px;padding:9px 8px 9px 0;color:#5f6368;vertical-align:top;\">Device</td>\n                  <td style=\"padding:9px 0;color:#202124;font-weight:500;vertical-align:top;word-break:break-word;overflow-wrap:anywhere;\">{device_name}</td>\n                </tr>\n                <tr>\n                  <td style=\"padding:9px 8px 9px 0;color:#5f6368;vertical-align:top;\">Timestamp</td>\n                  <td style=\"padding:9px 0;color:#202124;vertical-align:top;word-break:break-word;overflow-wrap:anywhere;\">{datetime}</td>\n                </tr>\n                <tr>\n                  <td style=\"padding:9px 8px 9px 0;color:#5f6368;vertical-align:top;\">Battery</td>\n                  <td style=\"padding:9px 0;color:#202124;vertical-align:top;\">{battery}%</td>\n                </tr>\n                <tr>\n                  <td style=\"padding:9px 8px 9px 0;color:#5f6368;vertical-align:top;\">Battery Temp</td>\n                  <td style=\"padding:9px 0;color:#202124;vertical-align:top;\">{battery_temp} &#176;C</td>\n                </tr>\n                <tr>\n                  <td style=\"padding:9px 8px 9px 0;color:#5f6368;vertical-align:top;\">Charging</td>\n                  <td style=\"padding:9px 0;color:#202124;vertical-align:top;word-break:break-word;\">{power}</td>\n                </tr>\n                <tr>\n                  <td style=\"padding:9px 8px 9px 0;color:#5f6368;vertical-align:top;\">Wi-Fi</td>\n                  <td style=\"padding:9px 0;color:#202124;vertical-align:top;word-break:break-word;overflow-wrap:anywhere;\">{ssid}</td>\n                </tr>\n                <tr>\n                  <td style=\"padding:9px 8px 9px 0;color:#5f6368;vertical-align:top;\">Public IP</td>\n                  <td style=\"padding:9px 0;color:#202124;vertical-align:top;word-break:break-word;overflow-wrap:anywhere;\">{v=public_ip}</td>\n                </tr>\n              </table>\n\n              <!-- Approximate public-IP network location -->\n              <table role=\"presentation\" width=\"100%\" cellpadding=\"0\" cellspacing=\"0\" border=\"0\" style=\"width:100%;margin-top:18px;border-collapse:separate;border-spacing:0;background-color:#f8f9fa;border:1px solid #e8eaed;border-radius:10px;\">\n                <tr>\n                  <td style=\"padding:14px 15px;\">\n                    <div style=\"font-size:11px;font-weight:600;letter-spacing:.7px;color:#5f6368;margin-bottom:9px;\">NETWORK LOCATION (IP-BASED)</div>\n                    <table role=\"presentation\" cellpadding=\"0\" cellspacing=\"0\" border=\"0\" style=\"border-collapse:collapse;\">\n                      <tr>\n                        <td width=\"38\" valign=\"middle\" style=\"width:38px;padding:0 10px 0 0;font-size:25px;line-height:1.2;\">{lv=ip_data[flag][emoji]}</td>\n                        <td valign=\"middle\" style=\"padding:0;font-size:14px;line-height:1.5;color:#202124;font-weight:600;word-break:break-word;overflow-wrap:anywhere;\">{lv=ip_data[city]}, {lv=ip_data[country]}</td>\n                      </tr>\n                    </table>\n                    <div style=\"font-size:11px;line-height:1.5;color:#80868b;margin-top:8px;\">Approximate location derived from the public IP address; it may differ from the device's GPS location.</div>\n                  </td>\n                </tr>\n              </table>\n\n              <!-- GPS location -->\n              <div style=\"font-size:11px;font-weight:600;letter-spacing:.7px;color:#5f6368;margin-top:20px;margin-bottom:8px;\">DEVICE GPS LOCATION</div>\n              <div style=\"font-size:14px;line-height:1.5;color:#202124;word-break:break-word;overflow-wrap:anywhere;\">{last_loc_latlong}</div>\n\n              <!-- Location button -->\n              <table role=\"presentation\" cellpadding=\"0\" cellspacing=\"0\" border=\"0\" style=\"margin-top:14px;border-collapse:separate;\">\n                <tr>\n                  <td align=\"center\" bgcolor=\"#1a73e8\" style=\"background-color:#1a73e8;border-radius:24px;\">\n                    <a href=\"{last_loc_link}\" style=\"display:inline-block;padding:12px 20px;color:#ffffff;text-decoration:none;font-size:14px;font-weight:500;border-radius:24px;\">View GPS Location &#8594;</a>\n                  </td>\n                </tr>\n              </table>\n            </td>\n          </tr>\n\n          <tr>\n            <td height=\"1\" style=\"height:1px;background-color:#e8eaed;font-size:0;line-height:0;\">&nbsp;</td>\n          </tr>\n\n          <!-- Security event -->\n          <tr>\n            <td style=\"padding:22px;\">\n              <div style=\"font-size:12px;font-weight:600;letter-spacing:.8px;color:#d93025;margin-bottom:14px;\">SECURITY EVENT</div>\n              <table role=\"presentation\" width=\"100%\" cellpadding=\"0\" cellspacing=\"0\" border=\"0\" style=\"width:100%;border-collapse:separate;border-spacing:0;background-color:#fce8e6;border-radius:10px;\">\n                <tr>\n                  <td style=\"padding:15px;\">\n                    <div style=\"font-size:14px;font-weight:600;color:#c5221f;\">Possible Unauthorized Access</div>\n                    <div style=\"font-size:13px;color:#5f6368;margin-top:8px;\">Status: Requires Verification</div>\n                  </td>\n                </tr>\n              </table>\n              <p style=\"font-size:13px;line-height:1.6;color:#5f6368;margin:16px 0 0;\">Check your device and verify whether this activity was authorized. If you don't recognize this activity, review your device security settings.</p>\n            </td>\n          </tr>\n\n          <tr>\n            <td height=\"1\" style=\"height:1px;background-color:#e8eaed;font-size:0;line-height:0;\">&nbsp;</td>\n          </tr>\n\n          <!-- Footer -->\n          <tr>\n            <td align=\"center\" bgcolor=\"#fafafa\" style=\"padding:20px 22px;text-align:center;background-color:#fafafa;\">\n              <div style=\"font-size:12px;font-weight:600;color:#5f6368;letter-spacing:.5px;\">AUTOMATED DEVICE SECURITY SYSTEM</div>\n              <p style=\"font-size:11px;color:#80868b;line-height:1.5;margin:8px 0 0;\">This notification was automatically generated by MacroDroid.</p>\n              <p style=\"font-size:11px;color:#5f6368;line-height:1.6;margin:12px 0 0;\"><strong>Privacy &amp; Security Reminder</strong><br>This email contains sensitive device and location information. Keep it private and do not forward it to untrusted recipients.</p>\n            </td>\n          </tr>\n\n        </table>\n\n        <!-- Outside-card footer; no forced gray page background -->\n        <table role=\"presentation\" width=\"520\" cellpadding=\"0\" cellspacing=\"0\" border=\"0\" style=\"width:100%;max-width:520px;border-collapse:collapse;\">\n          <tr>\n            <td align=\"center\" style=\"padding:16px 8px 0;text-align:center;font-size:11px;color:#9aa0a6;\">\n              Automated notification &#183; Device monitoring\n            </td>\n          </tr>\n        </table>\n\n      </td>\n    </tr>\n  </table>\n\n</body>\n</html>",
+        "m_emailAddress": "[REDACTED_EMAIL]",
+        "m_fromEmailAddress": "[REDACTED_EMAIL]",
+        "m_subject": "🤖 Alert: ⚠️ Possible Intruder",
+        "sendOption": 1,
+        "useHtml": true,
+        "useHtmlForLogs": false,
+        "userLogChannelsList": [],
+        "constraintsCollapsed": false,
+        "disableLogging": false,
+        "m_SIGUID": -5026163516826620000,
+        "m_classType": "SendEmailAction",
+        "m_comment": "Send the HTML security alert through the same SMTP configuration as Security Escalation, attaching the captured photo using intruder_pic.",
+        "m_constraintList": [],
+        "m_isDisabled": false,
+        "m_isOrCondition": false
+      },
+      {
+        "cancelPrevious": false,
+        "cancelPreviousThisMacroOnly": false,
+        "disableHtml": true,
+        "m_backgroundColor": -14606047,
+        "m_displayIcon": true,
+        "m_duration": 0,
+        "m_horizontalPosition": 0,
+        "m_imageName": "launcher_no_border",
+        "m_imagePackageName": "com.arlosoft.macrodroid",
+        "m_imageResourceName": "launcher_no_border",
+        "m_messageText": "Intruder alert email sent. ",
+        "m_position": 0,
+        "m_textColor": -1,
+        "m_tintIcon": true,
+        "maintainSpaces": false,
+        "textAlignment": 0,
+        "textAlignmentRelative": true,
+        "useTextOnly": false,
+        "constraintsCollapsed": false,
+        "disableLogging": false,
+        "m_SIGUID": -6621349800994201000,
+        "m_classType": "ToastAction",
+        "m_comment": "Confirm that the security alert email action has completed.",
+        "m_constraintList": [],
+        "m_isDisabled": false,
+        "m_isOrCondition": false
+      },
+      {
+        "autoExpand": true,
+        "blockNextAction": false,
+        "configuredActionClassType": "LaunchActivityAction",
+        "configuredActionJson": "{\"m_applicationName\":\"Gmail\",\"m_excludeFromRecents\":false,\"m_packageToLaunch\":\"com.google.android.gm\",\"m_startNew\":false,\"m_userSerial\":-1,\"m_workProfile\":false,\"option\":0,\"constraintsCollapsed\":false,\"disableLogging\":false,\"m_SIGUID\":-8248346798360537705,\"m_classType\":\"LaunchActivityAction\",\"m_constraintList\":[],\"m_isDisabled\":false,\"m_isOrCondition\":false}",
+        "configuredActionName": "Launch Gmail",
+        "conversationStyle": false,
+        "dimBackground": true,
+        "disableHtml": false,
+        "displayOverStatusBar": false,
+        "iconText": "",
+        "iconType": 0,
+        "liveNotification": false,
+        "m_backgroundColor": -16777216,
+        "m_iconBgColor": -769226,
+        "m_imageResourceId": 0,
+        "m_macroGUIDToRun": 0,
+        "m_notificationChannelType": 0,
+        "m_notificationSubject": "Security alert",
+        "m_notificationText": "Failed device unlock attempt was detected on {datetime}\n\n{v=public_ip} {lv=ip_data[flag][emoji]}\n{lv=ip_data[city]} ,{lv=ip_data[country]}\n\nBut we took a photo.\nCheck your device folder / email. ",
+        "m_overwriteExisting": false,
+        "m_priority": 0,
+        "m_ringtoneIndex": 0,
+        "m_ringtoneName": "Default",
+        "m_runMacroWhenPressed": true,
+        "m_textColor": -1,
+        "maintainSpaces": false,
+        "notificationActionButtons": [
+          {
+            "actionClassType": "LaunchActivityAction",
+            "actionJson": "{\"m_applicationName\":\"Gmail\",\"m_excludeFromRecents\":false,\"m_packageToLaunch\":\"com.google.android.gm\",\"m_startNew\":true,\"m_userSerial\":-1,\"m_workProfile\":false,\"option\":0,\"constraintsCollapsed\":false,\"disableLogging\":false,\"m_SIGUID\":-5181148449641594692,\"m_classType\":\"LaunchActivityAction\",\"m_constraintList\":[],\"m_isDisabled\":false,\"m_isOrCondition\":false}",
+            "actionName": "Launch Gmail",
+            "clearOnPress": false,
+            "label": "Check Email",
+            "macroGuid": 0
+          },
+          {
+            "clearOnPress": true,
+            "label": "Close",
+            "macroGuid": 0
+          }
+        ],
+        "notificationChannelName": "Notification action",
+        "notificationIdString": "0",
+        "notificatonId": 0,
+        "persistentNotification": false,
+        "preventAndroid16Grouping": false,
+        "preventBackButtonClosing": false,
+        "preventRemovalByBin": false,
+        "reshowIfDismissed": false,
+        "showAsOverlayOption": 1,
+        "yPosition": 0.5,
+        "constraintsCollapsed": false,
+        "disableLogging": false,
+        "m_SIGUID": -6161579451864517000,
+        "m_classType": "NotificationAction",
+        "m_comment": "Show the security notification only when the Notifications toggle is enabled.",
+        "m_constraintList": [
+          {
+            "checkCase": false,
+            "dictionaryKeys": {
+              "keys": []
+            },
+            "dictionaryType": 0,
+            "enableRegex": false,
+            "m_booleanValue": true,
+            "m_doubleValue": 0,
+            "m_intCompareVariable": false,
+            "m_intGreaterThan": false,
+            "m_intLessThan": false,
+            "m_intNotEqual": false,
+            "m_intValue": 0,
+            "m_otherValueToCompare": {
+              "dictionary": {
+                "entries": [],
+                "isArray": false,
+                "variableType": 4,
+                "type": "Dictionary"
+              },
+              "isActionBlockWorkingVar": false,
+              "isLocalVar": false,
+              "isSecure": false,
+              "m_booleanValue": false,
+              "m_decimalValue": 0,
+              "m_intValue": 0,
+              "m_name": "g_automation_status",
+              "m_stringValue": "",
+              "m_type": 2,
+              "supportsInput": true,
+              "supportsOutput": true
+            },
+            "m_stringComparisonType": 0,
+            "m_stringEqual": true,
+            "m_stringValue": "",
+            "m_variable": {
+              "dictionary": {
+                "entries": [],
+                "isArray": false,
+                "variableType": 4,
+                "type": "Dictionary"
+              },
+              "isActionBlockWorkingVar": false,
+              "isLocalVar": false,
+              "isSecure": false,
+              "m_booleanValue": false,
+              "m_decimalValue": 0,
+              "m_intValue": 0,
+              "m_name": "g_notifications_enabled",
+              "m_stringValue": "",
+              "m_type": 0,
+              "supportsInput": true,
+              "supportsOutput": true
+            },
+            "constraintsCollapsed": false,
+            "disableLogging": false,
+            "m_SIGUID": -8749618999433551000,
+            "m_classType": "MacroDroidVariableConstraint",
+            "m_comment": "",
+            "m_constraintList": [],
+            "m_isDisabled": false,
+            "m_isOrCondition": false
+          }
+        ],
+        "m_isDisabled": false,
+        "m_isOrCondition": false
+      },
+      {
+        "cancelPrevious": false,
+        "cancelPreviousThisMacroOnly": false,
+        "disableHtml": true,
+        "m_backgroundColor": -14606047,
+        "m_displayIcon": true,
+        "m_duration": 0,
+        "m_horizontalPosition": 0,
+        "m_imageName": "launcher_no_border",
+        "m_imagePackageName": "com.arlosoft.macrodroid",
+        "m_imageResourceName": "launcher_no_border",
+        "m_messageText": "Failed device unlock attempt was detected on {datetime}\n\n{v=public_ip} {lv=ip_data[flag][emoji]}\n{lv=ip_data[city]} ,{lv=ip_data[country]}\n\nBut we took a photo.\nCheck your device folder / email. ",
+        "m_position": 0,
+        "m_textColor": -1,
+        "m_tintIcon": true,
+        "maintainSpaces": false,
+        "textAlignment": 0,
+        "textAlignmentRelative": true,
+        "useTextOnly": false,
+        "constraintsCollapsed": false,
+        "disableLogging": false,
+        "m_SIGUID": -8306221382660556000,
+        "m_classType": "ToastAction",
+        "m_comment": "Final on-device alert: display the event time, public IP, IP-derived flag/city/country and evidence reminder.",
+        "m_constraintList": [],
+        "m_isDisabled": false,
+        "m_isOrCondition": false
+      }
+    ],
+    "m_category": "Security",
+    "m_completed": true,
+    "m_constraintList": [
+      {
+        "checkCase": false,
+        "dictionaryType": -1,
+        "enableRegex": false,
+        "m_booleanValue": true,
+        "m_doubleValue": 0,
+        "m_intCompareVariable": false,
+        "m_intGreaterThan": false,
+        "m_intLessThan": false,
+        "m_intNotEqual": false,
+        "m_intValue": 0,
+        "m_stringComparisonType": 0,
+        "m_stringEqual": true,
+        "m_stringValue": "",
+        "m_variable": {
+          "dictionary": {
+            "entries": [],
+            "isArray": false,
+            "variableType": 4,
+            "type": "Dictionary"
+          },
+          "isActionBlockWorkingVar": false,
+          "isLocalVar": false,
+          "isSecure": false,
+          "m_booleanValue": false,
+          "m_decimalValue": 0,
+          "m_intValue": 0,
+          "m_name": "g_security_enabled",
+          "m_stringValue": "",
+          "m_type": 0,
+          "supportsInput": true,
+          "supportsOutput": true
+        },
+        "constraintsCollapsed": false,
+        "disableLogging": false,
+        "m_SIGUID": -4993443680291877000,
+        "m_classType": "MacroDroidVariableConstraint",
+        "m_comment": "",
+        "m_constraintList": [],
+        "m_isDisabled": false,
+        "m_isOrCondition": false
+      },
+      {
+        "checkCase": false,
+        "dictionaryType": -1,
+        "enableRegex": false,
+        "m_booleanValue": true,
+        "m_doubleValue": 0,
+        "m_intCompareVariable": false,
+        "m_intGreaterThan": false,
+        "m_intLessThan": false,
+        "m_intNotEqual": false,
+        "m_intValue": 0,
+        "m_stringComparisonType": 0,
+        "m_stringEqual": true,
+        "m_stringValue": "",
+        "m_variable": {
+          "dictionary": {
+            "entries": [],
+            "isArray": false,
+            "variableType": 4,
+            "type": "Dictionary"
+          },
+          "isActionBlockWorkingVar": false,
+          "isLocalVar": false,
+          "isSecure": false,
+          "m_booleanValue": false,
+          "m_decimalValue": 0,
+          "m_intValue": 0,
+          "m_name": "g_master_enabled",
+          "m_stringValue": "",
+          "m_type": 0,
+          "supportsInput": true,
+          "supportsOutput": true
+        },
+        "constraintsCollapsed": false,
+        "disableLogging": false,
+        "m_SIGUID": -5015387918914467000,
+        "m_classType": "MacroDroidVariableConstraint",
+        "m_comment": "",
+        "m_constraintList": [],
+        "m_isDisabled": false,
+        "m_isOrCondition": false
+      }
+    ],
+    "m_description": "Detects one failed device unlock attempt within the configured five-minute trigger window, only when both Master Automation and Security Monitoring are enabled. Refreshes device GPS/network location, retrieves the public IP address over HTTPS, looks up IP-derived city/country/flag information, records the event timestamp, and captures a front-camera photo in MacroDroid/intruders. Sends the existing HTML security-alert email with device, battery, Wi-Fi, public IP, GPS/map details and the photo. Displays the existing on-device messages; its optional notification follows the Notifications toggle. The separate Security Escalation macro handles three failed attempts within five minutes by recording a video and sending a second email. Internet, location, camera and relevant file-access permissions are required.",
+    "m_enabled": true,
+    "m_excludeLog": false,
+    "m_headingColor": -855310,
+    "m_isOrCondition": false,
+    "m_name": "03 - Security Monitor",
+    "m_triggerList": [
+      {
+        "m_numFailures": 1,
+        "m_timeIndex": 2,
+        "constraintsCollapsed": false,
+        "disableLogging": false,
+        "m_SIGUID": -8108186592325237000,
+        "m_classType": "FailedLoginTrigger",
+        "m_comment": "FIRST-STAGE SECURITY TRIGGER — detects one failed device unlock attempt within the configured five-minute trigger window. Master Automation and Security Monitoring must both be enabled for the macro to proceed.",
+        "m_constraintList": [],
+        "m_isDisabled": false,
+        "m_isOrCondition": false
+      }
+    ]
+  },
+  "macroExportVersion": 1
+}
