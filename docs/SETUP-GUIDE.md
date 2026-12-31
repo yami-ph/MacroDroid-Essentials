@@ -1,0 +1,105 @@
+# Beginner setup guide
+
+This guide walks through the six MacroDroid Essentials macros on MacroDroid version 6 and newer. It is a manual setup process: the repository does not grant Android permissions, create globals or import macros automatically.
+
+Pro is not a project-wide requirement. Individual MacroDroid features may have separate license or Android-version requirements; follow any feature-specific prompt shown by your installed version.
+
+## Before you begin
+
+- Install MacroDroid v6 or newer and open it once.
+- Download or open the six `.macro` files from [macros/exports](../macros/exports/).
+- Back up your existing MacroDroid configuration.
+- Review [the shared global-variable manifest](../config/global-variables.json) and [the dependency map](../config/macro-dependencies.json).
+- Decide which security email address should receive alerts. Keep your SMTP App Password private.
+
+## 1. Review shared global variables
+
+The collection uses 14 shared globals: 10 active and 4 reserved. Before importing, compare the names and types in the manifest with the variables already present in MacroDroid.
+
+Active variables:
+
+| Variable | Type | Purpose |
+|---|---|---|
+| `g_master_enabled` | Boolean | Master automation switch |
+| `g_security_enabled` | Boolean | Enables or disables security macros |
+| `g_notifications_enabled` | Boolean | Optional on-device notifications |
+| `g_charging` | Boolean | Current charging state |
+| `g_wifi_connected` | Boolean | Actual Wi-Fi connection state |
+| `g_mobile_data_enabled` | Boolean | Mobile-data switch state |
+| `g_network_available` | Boolean | Internet connectivity-check result |
+| `g_network_type` | String | Active network transport |
+| `g_last_security_event` | String | Latest failed-unlock event record |
+| `public_ip` | String | Public IP returned by the security lookup |
+
+Four variables remain reserved: `g_battery_saver_active`, `g_last_alert_time`, `g_last_backup_time` and `g_automation_status`. Do not create reserved variables unless a selected feature needs them.
+
+Create only missing active variables. If a same-name variable already exists with a different type, stop and resolve the conflict manually. Never reset an existing value just to match a default.
+
+## 2. Import the macros in order
+
+Use MacroDroid's Import function to import each export. After each import, check the macro name, category and enabled state. Do not replace an existing customized macro without reviewing the conflict.
+
+1. **05 - Master Automation Controller**
+2. **06 - Notification Manager**
+3. **01 - Battery Monitor**
+4. **02 - Network Monitor**
+5. **03 - Security Monitor**
+6. **04 - Security Escalation**
+
+The numbers are the export filenames; the recommended installation order puts both controllers first. The two security macros form a first-stage photo alert and a separate three-attempt video escalation.
+
+## 3. Add the Quick Settings tiles
+
+Add the MacroDroid Quick Settings tiles to Android's Quick Settings panel using the panel's Edit option.
+
+- **Master Control** toggles `g_master_enabled`. Turn this off to pause dependent automations.
+- **Notifications** toggles `g_notifications_enabled`. This controls optional on-device notifications; it does not turn off security email delivery.
+
+After adding the tiles, test each one by switching it on and off and confirming that the corresponding global value and tile state stay synchronized.
+
+## 4. Review permissions
+
+Grant only the permissions required by the macros you enable. Labels and prompts vary by Android version and manufacturer.
+
+| Macro | Access to review |
+|---|---|
+| Battery Monitor | Battery-state access and notification permission if notifications are desired |
+| Network Monitor | Wi-Fi/network state and mobile-data state access as requested by MacroDroid |
+| Security Monitor | Failed-unlock trigger support, location, camera, notifications and file access needed for the photo |
+| Security Escalation | Failed-unlock trigger support, camera and MacroDroid All Files Access for saving/attaching the MP4 |
+
+Keep MacroDroid allowed to run in the background if your Android device offers a battery/background restriction setting. Xiaomi/HyperOS devices may require additional background and autostart review; see the [Xiaomi guide](XIAOMI-HYPEROS.md).
+
+## 5. Configure security email
+
+Both security macros use separate email actions. Configure the sender, recipient and SMTP authentication privately in MacroDroid before enabling them.
+
+The maintainer-tested Gmail example is:
+
+- Server: `smtp.gmail.com`
+- Port: `587`
+- Security: STARTTLS enabled
+- Authentication: enabled
+- Username: your full Gmail address
+- Password: a Google App Password, not your normal Google password
+
+Follow the [Gmail SMTP setup guide](EMAIL-SETUP.md) for the App Password instructions and safe test procedure. Never put the App Password in a macro export, repository, screenshot or support message.
+
+The Security Monitor email attaches a photo and includes device/location information. Security Escalation attaches a 30-second MP4. Send only to an inbox you control.
+
+## 6. Safe verification
+
+- Toggle Master Control on/off and confirm dependent automations are gated by it.
+- Toggle Notifications on/off and confirm optional security notifications follow the setting.
+- Check Battery Monitor while charging and unplugging; observe the charging-state global and milestone behavior without deliberately heating the device.
+- Toggle Wi-Fi and mobile data independently. Check `g_wifi_connected`, `g_mobile_data_enabled`, `g_network_type` and `g_network_available`. Internet reachability can update with a delay.
+- Test SMTP with a harmless test message and verify HTML rendering and attachments.
+- Do not intentionally fail device unlocks to test Security Monitor or Security Escalation. Use the existing safe configuration checks and only use an authorized, controlled test method if one is available.
+
+## Privacy and troubleshooting
+
+Security emails can contain a photo, device name, timestamp, GPS coordinates, Wi-Fi name and public IP address. Keep the recipient private and protect the mailbox with strong authentication.
+
+If an alert does not arrive, check internet access, the SMTP host/port/STARTTLS setting, App Password, recipient, MacroDroid background access and the relevant permissions. If a photo or video is missing, check camera permission, storage access and the saved path under `MacroDroid/intruders`.
+
+If a macro imports but does not run, check that it is enabled, its master/security constraints are true, required permissions are granted and the trigger is supported by the installed MacroDroid/Android version. Schema validation alone does not confirm runtime compatibility.
