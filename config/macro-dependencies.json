@@ -71,7 +71,7 @@
       "id": "07-backup-manager",
       "macro": "07 - Backup Manager",
       "file": "macros/exports/07_-_Backup_Manager.macro",
-      "description": "Install after creating Download/MacroDroid/Backups and reviewing All Files Access; exports all device macros, not only Essentials."
+      "description": "Install after creating MacroDroid/Backups and reviewing All Files Access; exports all device macros, not only Essentials."
     }
   ],
   "macros": [
@@ -210,7 +210,7 @@
         "Backup Manager Quick Settings tile long-press"
       ],
       "notes": [
-        "Exports all macros currently stored in MacroDroid, including macros outside Essentials, to a timestamped .mdr file under Download/MacroDroid/Backups.",
+        "Exports all macros currently stored in MacroDroid, including macros outside Essentials, to a timestamped .mdr file under MacroDroid/Backups.",
         "Requires MacroDroid All Files Access and the destination folder to exist. Export is unencrypted and may contain sensitive macro configuration or credentials; keep it private.",
         "Device import and runtime verification are pending."
       ]
