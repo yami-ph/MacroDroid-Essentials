@@ -55,13 +55,13 @@
         "m_minute": 0,
         "m_second": 0,
         "m_daysOfWeek": [
-          true,
           false,
           false,
           false,
           false,
           false,
-          false
+          false,
+          true
         ],
         "m_useAlarm": true,
         "m_SIGUID": 0,
