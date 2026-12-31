@@ -1,13 +1,13 @@
 # Beginner setup guide
 
-This guide walks through the six MacroDroid Essentials macros on MacroDroid version 6 and newer. It is a manual setup process: the repository does not grant Android permissions, create globals or import macros automatically.
+This guide walks through the seven MacroDroid Essentials macros on MacroDroid version 6 and newer. It is a manual setup process: the repository does not grant Android permissions, create globals or import macros automatically.
 
 Pro is not a project-wide requirement. Individual MacroDroid features may have separate license or Android-version requirements; follow any feature-specific prompt shown by your installed version.
 
 ## Before you begin
 
 - Install MacroDroid v6 or newer and open it once.
-- Download or open the six `.macro` files from [macros/exports](../macros/exports/).
+- Download or open the seven `.macro` files from [macros/exports](../macros/exports/).
 - Back up your existing MacroDroid configuration.
 - Review [the shared global-variable manifest](../config/global-variables.json) and [the dependency map](../config/macro-dependencies.json).
 - Decide which security email address should receive alerts. Keep your SMTP App Password private.
@@ -31,7 +31,7 @@ Active variables:
 | `g_last_security_event` | String | Latest failed-unlock event record |
 | `public_ip` | String | Public IP returned by the security lookup |
 
-Four variables remain reserved: `g_battery_saver_active`, `g_last_alert_time`, `g_last_backup_time` and `g_automation_status`. Do not create reserved variables unless a selected feature needs them.
+Four variables remain reserved: `g_battery_saver_active`, `g_last_alert_time`, `g_last_backup_time` and `g_automation_status`. The current Backup Manager does not use `g_last_backup_time`; do not create reserved variables unless a selected feature needs them.
 
 Create only missing active variables. If a same-name variable already exists with a different type, stop and resolve the conflict manually. Never reset an existing value just to match a default.
 
@@ -45,6 +45,7 @@ Use MacroDroid's Import function to import each export. After each import, check
 4. **02 - Network Monitor**
 5. **03 - Security Monitor**
 6. **04 - Security Escalation**
+7. **07 - Backup Manager**
 
 The numbers are the export filenames; the recommended installation order puts both controllers first. The two security macros form a first-stage photo alert and a separate three-attempt video escalation.
 
@@ -55,7 +56,7 @@ Add the MacroDroid Quick Settings tiles to Android's Quick Settings panel using 
 - **Master Control** toggles `g_master_enabled`. Turn this off to pause dependent automations.
 - **Notifications** toggles `g_notifications_enabled`. This controls optional on-device notifications; it does not turn off security email delivery.
 
-After adding the tiles, test each one by switching it on and off and confirming that the corresponding global value and tile state stay synchronized.
+After adding the tiles, test each one by switching it on and off and confirming that the corresponding global value and tile state stay synchronized. Backup Manager uses Quick Settings Tile 3 as a non-toggle tile; long-press it to create a manual backup.
 
 ## 4. Review permissions
 
@@ -103,3 +104,9 @@ Security emails can contain a photo, device name, timestamp, GPS coordinates, Wi
 If an alert does not arrive, check internet access, the SMTP host/port/STARTTLS setting, App Password, recipient, MacroDroid background access and the relevant permissions. If a photo or video is missing, check camera permission, storage access and the saved path under `MacroDroid/intruders`.
 
 If a macro imports but does not run, check that it is enabled, its master/security constraints are true, required permissions are granted and the trigger is supported by the installed MacroDroid/Android version. Schema validation alone does not confirm runtime compatibility.
+
+## 7. Configure Backup Manager
+
+Create `Download/MacroDroid/Backups` in your file manager, then grant MacroDroid **All Files Access**. Import **07 - Backup Manager** and add its **Backup Manager** Quick Settings tile (Tile 3) to the panel. Long-press the tile for a manual backup; automatic backups run every Sunday at 3:00 AM. Confirm that a timestamped `.mdr` file appears in the folder before relying on the feature. The export includes **all macros on the device**, not just Essentials.
+
+The current export is unencrypted and may contain sensitive macro settings, including SMTP credentials. Keep the backup in private local storage, protect it with your device's security, and do not upload it to a public repository or share it. Test restore only with care: importing an export can add or change macros and settings.
