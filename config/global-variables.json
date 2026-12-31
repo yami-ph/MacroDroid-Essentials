@@ -97,6 +97,27 @@
       "default": "Normal",
       "purpose": "Human-readable overall automation status.",
       "status": "reserved"
+    },
+    {
+      "name": "g_mobile_data_enabled",
+      "type": "Boolean",
+      "default": false,
+      "purpose": "Cached state of the mobile-data enabled/disabled switch, independent of active transport.",
+      "status": "active"
+    },
+    {
+      "name": "g_network_available",
+      "type": "Boolean",
+      "default": false,
+      "purpose": "Cached result of the MacroDroid internet-connectivity check.",
+      "status": "active"
+    },
+    {
+      "name": "public_ip",
+      "type": "String",
+      "default": "Unavailable",
+      "purpose": "Public IP address returned by the Security Monitor HTTPS lookup for use in the security alert.",
+      "status": "active"
     }
   ],
   "notes": [
@@ -104,6 +125,7 @@
     "Defaults apply only when a variable is genuinely absent and the user approves creation.",
     "Never reset an existing variable to its manifest default during migration.",
     "A same-name variable with a different type is a conflict and must not be replaced automatically.",
-    "Variables marked reserved are retained in the contract for future compatibility; do not create them during initial setup unless a selected feature requires them."
+    "Variables marked reserved are retained in the contract for future compatibility; do not create them during initial setup unless a selected feature requires them.",
+    "The current six-macro export set uses 14 shared globals: 10 active and 4 reserved. The public_ip global is populated by Security Monitor and is not a credential."
   ]
 }
