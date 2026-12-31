@@ -1,6 +1,6 @@
 # Gmail SMTP and security-alert email setup
 
-This guide shows how to configure an outgoing Gmail SMTP connection for a MacroDroid email action and reuse the [Failed Login Security Alert HTML template](templates/failed-login-security-alert.html).
+This guide shows how to configure an outgoing Gmail SMTP connection for a MacroDroid email action and reuse the matching [Failed Login Security Alert HTML template](templates/failed-login-security-alert.html) and [Security Escalation HTML template](templates/security-escalation-alert.html). Both templates use the same white-card visual theme and a white outer email background; neither forces a gray page background.
 
 The values below include a configuration successfully tested by the project maintainer on one Android device. They are a working example, not a guarantee for every account, MacroDroid release or network.
 
@@ -57,7 +57,7 @@ A Gmail filter can match the alias (for example, `to:username+macrodroid@gmail.c
 2. Open the Security Monitor macro and edit its email/photo-upload action.
 3. Select the Email delivery option and enable HTML formatting.
 4. Enter the sender, recipient alias and SMTP settings above.
-5. Paste the HTML from [the reusable template](templates/failed-login-security-alert.html) into the email body.
+5. For **03 - Security Monitor**, paste the [Failed Login Security Alert template](templates/failed-login-security-alert.html). For **04 - Security Escalation**, paste the [Security Escalation template](templates/security-escalation-alert.html). The matching templates share the same typography, card layout, red security accent and footer; the outer email background is white, not gray.
 6. Set a clear subject, for example **Security alert: failed device unlock**.
 7. Confirm the action attaches the photo captured by the preceding camera action. The HTML template does not itself attach a file.
 8. Save the macro and send a harmless test message to an inbox you control. Verify the sender, recipient, HTML rendering, map link and photo attachment.
@@ -77,6 +77,10 @@ The template includes these MacroDroid Magic Text values:
 | Map destination | `{last_loc_link}` |
 
 Check each Magic Text item in the installed MacroDroid version's picker if it is unavailable or behaves differently on a target device.
+
+## Security Escalation template
+
+The escalation template is intentionally separate because it describes three failed unlock attempts and the attached 30-second SD-quality MP4. It uses the same visual system as the first-stage photo alert. The HTML only describes the attachment; MacroDroid's Send Email action must still attach the recorded MP4 using its configured attachment path.
 
 ## Public IP lookup used by the template
 
