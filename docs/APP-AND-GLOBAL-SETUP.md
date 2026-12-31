@@ -14,7 +14,7 @@ Items are intentionally manual because settings and permission labels vary acros
 
 ## Shared global variables
 
-`config/global-variables.json` defines the shared 11-variable contract. Seven variables are active in the current five-macro set; four are reserved for future modules and should not be created until a selected feature requires them.
+`config/global-variables.json` defines the shared 14-variable contract. Ten variables are active in the current six-macro set; four are reserved for future modules and should not be created until a selected feature requires them.
 
 | Name | Type | Status | Initial value |
 |---|---|---|
@@ -25,6 +25,9 @@ Items are intentionally manual because settings and permission labels vary acros
 | `g_charging` | Boolean | Active | `false` |
 | `g_wifi_connected` | Boolean | Active | `false` |
 | `g_network_type` | String | Active | `Unknown` |
+| `g_mobile_data_enabled` | Boolean | Active | `false` |
+| `g_network_available` | Boolean | Active | `false` |
+| `public_ip` | String | Active | `Unavailable` |
 | `g_last_alert_time` | Integer | Reserved | `0` (do not create yet) |
 | `g_last_backup_time` | Integer | Reserved | `0` (do not create yet) |
 | `g_last_security_event` | String | Active | empty |
@@ -40,4 +43,4 @@ Items are intentionally manual because settings and permission labels vary acros
 - Show conflicts for manual resolution; do not reset variables during migration.
 - Local variables are declared only in the macros that need them. They are not a separate global import collection.
 
-The manifests do not yet generate an importable MacroDroid export. Macro exports will be built and validated independently against the MacroDroid schema before being added.
+The six current macro exports are maintained in `macros/exports/` and are independently checked by the MacroDroid macro validator. The manifests remain setup references, not automatic installers.
