@@ -22,107 +22,149 @@
       "order": 1,
       "id": "shared-global-foundation",
       "kind": "manual-global-review",
-      "description": "Review and create only missing shared globals. Resolve same-name type conflicts manually; preserve all existing values."
+      "description": "Review the 14-variable shared contract. Create only missing active variables; resolve same-name type conflicts manually and preserve existing values."
     },
     {
       "order": 2,
-      "id": "04-master-automation-controller",
-      "macro": "04 Master Automation Controller",
+      "id": "05-master-automation-controller",
+      "macro": "05 - Master Automation Controller",
+      "file": "macros/exports/05_-_Master_Automation_Controller.macro",
       "description": "Install the master Quick Settings controller before enabling dependent automations."
     },
     {
       "order": 3,
-      "id": "05-notification-manager",
-      "macro": "05 Notification Manager",
-      "description": "Install the notification Quick Settings controller before enabling notification-producing macros."
+      "id": "06-notification-manager",
+      "macro": "06 - Notification Manager",
+      "file": "macros/exports/06_-_Notification_Manager.macro",
+      "description": "Install the optional-notification Quick Settings controller."
     },
     {
       "order": 4,
       "id": "01-battery-monitor",
-      "macro": "01 Battery Monitor",
+      "macro": "01 - Battery Monitor",
+      "file": "macros/exports/01_-_Battery_Monitor.macro",
       "description": "Install after the shared globals and master controller."
     },
     {
       "order": 5,
       "id": "02-network-monitor",
-      "macro": "02 Network Monitor",
+      "macro": "02 - Network Monitor",
+      "file": "macros/exports/02_-_Network_Monitor.macro",
       "description": "Install after the shared globals and master controller."
     },
     {
       "order": 6,
       "id": "03-security-monitor",
-      "macro": "03 Security Monitor",
-      "description": "Import only after safe configuration review; device verification is still pending."
+      "macro": "03 - Security Monitor",
+      "file": "macros/exports/03_-_Security_Monitor.macro",
+      "description": "Configure location, camera, email and file access before enabling; do not test by intentionally failing device unlocks."
+    },
+    {
+      "order": 7,
+      "id": "04-security-escalation",
+      "macro": "04 - Security Escalation",
+      "file": "macros/exports/04_-_Security_Escalation.macro",
+      "description": "Install after Security Monitor; configure the same trusted SMTP sender/recipient and verify video storage and attachment permissions."
     }
   ],
   "macros": [
     {
       "id": "01-battery-monitor",
-      "name": "01 Battery Monitor",
+      "name": "01 - Battery Monitor",
       "category": "Battery",
+      "verifiedOnDevice": true,
+      "exportValidated": true,
+      "reads": [
+        "g_master_enabled",
+        "g_charging"
+      ],
+      "writes": [
+        "g_charging"
+      ],
+      "triggers": [
+        "Battery-level changes",
+        "External power connected/disconnected",
+        "Battery-temperature events"
+      ],
+      "notes": [
+        "Tracks charging-session duration and peak temperature locally; announces 20%, 80% and 100% milestones and overheating/recovery."
+      ]
+    },
+    {
+      "id": "02-network-monitor",
+      "name": "02 - Network Monitor",
+      "category": "Connectivity",
       "verifiedOnDevice": true,
       "exportValidated": true,
       "reads": [
         "g_master_enabled"
       ],
       "writes": [
-        "g_charging"
-      ],
-      "triggers": [
-        "External power connected/disconnected",
-        "Battery level changed"
-      ],
-      "notes": [
-        "Passed current MacroDroid macro validation; device import verification remains a separate release check."
-      ]
-    },
-    {
-      "id": "02-network-monitor",
-      "name": "02 Network Monitor",
-      "category": "Connectivity",
-      "verifiedOnDevice": true,
-      "exportValidated": true,
-      "reads": [
-        "g_master_enabled",
-        "g_network_type"
-      ],
-      "writes": [
         "g_network_type",
-        "g_wifi_connected"
+        "g_wifi_connected",
+        "g_mobile_data_enabled",
+        "g_network_available"
       ],
       "triggers": [
+        "Wi-Fi connected/disconnected",
         "Network transport changed",
-        "Device boot"
+        "Device boot",
+        "10-second interval"
       ],
       "notes": [
-        "Passed current MacroDroid macro validation; device import verification remains a separate release check."
+        "Wi-Fi connection state, mobile-data switch state, active transport and internet reachability are separate values. Internet reachability may update after a delay."
       ]
     },
     {
       "id": "03-security-monitor",
-      "name": "03 Security Monitor",
+      "name": "03 - Security Monitor",
       "category": "Security",
       "verifiedOnDevice": false,
       "exportValidated": true,
       "reads": [
         "g_master_enabled",
-        "g_security_enabled"
+        "g_security_enabled",
+        "g_notifications_enabled"
       ],
       "writes": [
-        "g_last_security_event"
+        "g_last_security_event",
+        "public_ip"
       ],
       "triggers": [
-        "Failed device unlock attempt"
+        "One failed device unlock attempt within the configured five-minute window"
       ],
       "notifications": true,
       "reviewItems": [
-        "Corrected macro import/configuration check is pending; do not generate failed unlock attempts for testing.",
-        "Security alerts intentionally remain independent of g_notifications_enabled."
+        "Safe import/configuration check remains pending; do not generate failed unlock attempts for testing.",
+        "The optional on-device notification follows g_notifications_enabled; the security email is separate.",
+        "Review sender and recipient configuration before public distribution and before enabling email delivery."
       ]
     },
     {
-      "id": "04-master-automation-controller",
-      "name": "04 Master Automation Controller",
+      "id": "04-security-escalation",
+      "name": "04 - Security Escalation",
+      "category": "Security",
+      "verifiedOnDevice": true,
+      "exportValidated": true,
+      "reads": [
+        "g_master_enabled",
+        "g_security_enabled",
+        "g_notifications_enabled"
+      ],
+      "writes": [],
+      "triggers": [
+        "Three failed device unlock attempts within five minutes"
+      ],
+      "notifications": true,
+      "notes": [
+        "A Last Run Time constraint prevents another run for 300 seconds.",
+        "The exported video setting is SD quality; the macro records a 30-second MP4 and sends it as an attachment.",
+        "Video attachment was confirmed working on the maintainer's device; this does not replace target-device permission checks."
+      ]
+    },
+    {
+      "id": "05-master-automation-controller",
+      "name": "05 - Master Automation Controller",
       "category": "System",
       "verifiedOnDevice": true,
       "exportValidated": true,
@@ -131,12 +173,12 @@
         "g_master_enabled"
       ],
       "triggers": [
-        "Quick Settings Tile 1"
+        "Master Control Quick Settings tile on/off"
       ]
     },
     {
-      "id": "05-notification-manager",
-      "name": "05 Notification Manager",
+      "id": "06-notification-manager",
+      "name": "06 - Notification Manager",
       "category": "System",
       "verifiedOnDevice": true,
       "exportValidated": true,
@@ -145,7 +187,7 @@
         "g_notifications_enabled"
       ],
       "triggers": [
-        "Quick Settings Tile 2"
+        "Notifications Quick Settings tile on/off"
       ]
     }
   ],
@@ -156,47 +198,51 @@
       "readBy": [
         "01-battery-monitor",
         "02-network-monitor",
-        "03-security-monitor"
+        "03-security-monitor",
+        "04-security-escalation"
       ],
       "writtenBy": [
-        "04-master-automation-controller"
+        "05-master-automation-controller"
       ]
     },
     {
       "name": "g_security_enabled",
       "currentStatus": "active",
       "readBy": [
-        "03-security-monitor"
+        "03-security-monitor",
+        "04-security-escalation"
       ],
       "writtenBy": [],
       "notes": [
-        "No dedicated security toggle controller in the current five-macro set."
+        "No dedicated security-toggle controller is included in the six-macro collection."
       ]
     },
     {
       "name": "g_notifications_enabled",
       "currentStatus": "active",
-      "readBy": [],
+      "readBy": [
+        "03-security-monitor",
+        "04-security-escalation"
+      ],
       "writtenBy": [
-        "05-notification-manager"
+        "06-notification-manager"
       ],
       "notes": [
-        "Controls optional notifications; critical Security Monitor alerts are independent."
+        "Controls optional security notifications; security email delivery is independent."
       ]
     },
     {
       "name": "g_battery_saver_active",
       "currentStatus": "reserved",
       "readBy": [],
-      "writtenBy": [],
-      "notes": [
-        "No writer confirmed in the current five-macro set."
-      ]
+      "writtenBy": []
     },
     {
       "name": "g_charging",
       "currentStatus": "active",
-      "readBy": [],
+      "readBy": [
+        "01-battery-monitor"
+      ],
       "writtenBy": [
         "01-battery-monitor"
       ]
@@ -212,9 +258,23 @@
     {
       "name": "g_network_type",
       "currentStatus": "active",
-      "readBy": [
+      "readBy": [],
+      "writtenBy": [
         "02-network-monitor"
-      ],
+      ]
+    },
+    {
+      "name": "g_mobile_data_enabled",
+      "currentStatus": "active",
+      "readBy": [],
+      "writtenBy": [
+        "02-network-monitor"
+      ]
+    },
+    {
+      "name": "g_network_available",
+      "currentStatus": "active",
+      "readBy": [],
       "writtenBy": [
         "02-network-monitor"
       ]
@@ -223,19 +283,13 @@
       "name": "g_last_alert_time",
       "currentStatus": "reserved",
       "readBy": [],
-      "writtenBy": [],
-      "notes": [
-        "No writer or reader confirmed in the current five-macro set."
-      ]
+      "writtenBy": []
     },
     {
       "name": "g_last_backup_time",
       "currentStatus": "reserved",
       "readBy": [],
-      "writtenBy": [],
-      "notes": [
-        "No writer or reader confirmed in the current five-macro set."
-      ]
+      "writtenBy": []
     },
     {
       "name": "g_last_security_event",
@@ -246,19 +300,33 @@
       ]
     },
     {
+      "name": "public_ip",
+      "currentStatus": "active",
+      "readBy": [
+        "03-security-monitor"
+      ],
+      "writtenBy": [
+        "03-security-monitor"
+      ],
+      "notes": [
+        "Public IP string used in the security alert; not a credential."
+      ]
+    },
+    {
       "name": "g_automation_status",
       "currentStatus": "reserved",
       "readBy": [],
       "writtenBy": [],
       "notes": [
-        "No writer or reader confirmed in the current five-macro set."
+        "Retained for compatibility; not part of the active six-macro contract."
       ]
     }
   ],
   "releaseBlockers": [
-    "Expand global-variable preservation testing across additional variable types and supported MacroDroid import paths before distributing an importable globals package.",
-    "Decide whether reserved globals remain in the shared contract or are assigned to future modules.",
-    "Import and safely inspect the corrected Security Monitor on-device; do not induce failed unlock attempts."
+    "Review and configure the sender and recipient addresses in both security exports before distributing them publicly; do not include SMTP passwords or App Passwords.",
+    "Safely import and inspect Security Monitor on the target device; do not induce failed unlock attempts.",
+    "Expand global-variable preservation checks to additional variable types and supported MacroDroid import paths before distributing an importable globals package.",
+    "Resolve any same-name global type conflicts manually and preserve all existing values."
   ],
   "globalVariableImportVerification": {
     "date": "2026-12-30",
