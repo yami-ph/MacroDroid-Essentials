@@ -101,7 +101,7 @@ The Security Monitor email attaches a photo and includes device/location informa
 
 Security emails can contain a photo, device name, timestamp, GPS coordinates, Wi-Fi name and public IP address. Keep the recipient private and protect the mailbox with strong authentication.
 
-If an alert does not arrive, check internet access, the SMTP host/port/STARTTLS setting, App Password, recipient, MacroDroid background access and the relevant permissions. If a photo or video is missing, check camera permission, storage access and the saved path under `MacroDroid/intruders`.
+If an alert does not arrive, check internet access, the SMTP host/port/STARTTLS setting, App Password, recipient, MacroDroid background access and the relevant permissions. Security Monitor and Security Escalation create `MacroDroid/intruders` before saving evidence; if a photo or video is missing, check camera permission, All Files Access and the saved file path.
 
 If a macro imports but does not run, check that it is enabled, its master/security constraints are true, required permissions are granted and the trigger is supported by the installed MacroDroid/Android version. Schema validation alone does not confirm runtime compatibility.
 
