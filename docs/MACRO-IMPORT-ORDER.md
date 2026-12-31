@@ -1,8 +1,8 @@
 # Macro collection dependency and import order
 
-The current foundation contains six macros. Five have recorded device behavior checks: Battery Monitor, Network Monitor, both Quick Settings controllers and Security Escalation (including its video attachment). Security Monitor still needs a safe import/configuration check on the target device.
+The current foundation contains seven macros. Five have recorded device behavior checks: Battery Monitor, Network Monitor, both Quick Settings controllers and Security Escalation (including its video attachment). Security Monitor still needs a safe import/configuration check on the target device.
 
-All six complete `.macro` exports passed the current MacroDroid macro validator, including export structure, feature class types, control-flow balance and declared variable references. Schema validation does not prove device import behavior, permissions or runtime behavior.
+All seven complete `.macro` exports passed the current MacroDroid macro validator, including export structure, feature class types, control-flow balance and declared variable references. Schema validation does not prove device import behavior, permissions or runtime behavior.
 
 ## Recommended installation order
 
@@ -14,7 +14,8 @@ All six complete `.macro` exports passed the current MacroDroid macro validator,
 6. Import **02 - Network Monitor**.
 7. Configure and import **03 - Security Monitor**.
 8. Import **04 - Security Escalation** after Security Monitor.
-9. Review every macro's enabled state, category, triggers, actions, constraints and global references before enabling the collection.
+9. Import **07 - Backup Manager** after creating its destination folder and reviewing All Files Access.
+10. Review every macro's enabled state, category, triggers, actions, constraints and global references before enabling the collection.
 
 The two controllers are installed first so the user can control the master and optional-notification switches before enabling the monitors. Security Escalation is installed after Security Monitor because it is the second stage of the security workflow.
 
@@ -28,6 +29,7 @@ The two controllers are installed first so the user can control the master and o
 | 04 Security Escalation | Security | g_master_enabled, g_security_enabled, g_notifications_enabled | — | Video and attachment tested |
 | 05 Master Automation Controller | System | — | g_master_enabled | Tested |
 | 06 Notification Manager | System | — | g_notifications_enabled | Tested |
+| 07 Backup Manager | System | — | — | Device test pending |
 
 ## Global-variable preservation
 
@@ -50,3 +52,7 @@ The tested Gmail example is `smtp.gmail.com:587` with STARTTLS enabled. Both sec
 - Safely import and inspect Security Monitor on the target device; do not induce failed unlock attempts.
 - Expand global-variable preservation checks to additional variable types and supported import paths. The completed Add test is recorded in [the target-device verification record](DEVICE-VERIFICATION.md).
 - Resolve same-name global type conflicts manually; preserve existing macro customizations and do not silently replace same-name macros.
+
+## Backup Manager
+
+**07 - Backup Manager** exports every macro currently stored in MacroDroid, including macros outside Essentials. It runs every Sunday at 3:00 AM and can also be run manually by long-pressing its Quick Settings tile (Tile 3). The destination is `Download/MacroDroid/Backups`; create this folder before enabling the macro and grant MacroDroid All Files Access. Each export uses a timestamped `.mdr` filename so earlier backups are retained. The current export is unencrypted and may contain SMTP credentials or other sensitive macro settings. Keep it local and private; do not upload it to a public repository or share it. See [Backup and restore guide](BACKUP-RESTORE.md).
