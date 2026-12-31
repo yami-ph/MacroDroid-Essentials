@@ -1,50 +1,52 @@
 # Macro collection dependency and import order
 
-The current foundation contains five macros with a dependency map checked against the exported macro JSON. Four macros have confirmed device behavior. The corrected Security Monitor still needs a safe import/configuration check.
+The current foundation contains six macros. Five have recorded device behavior checks: Battery Monitor, Network Monitor, both Quick Settings controllers and Security Escalation (including its video attachment). Security Monitor still needs a safe import/configuration check on the target device.
 
-All five complete `.macro` exports have passed the current MacroDroid macro validator, including export structure, feature class types, control-flow balance and variable references. Device import verification is still separate; do not treat this repository as a finished import package.
+All six complete `.macro` exports passed the current MacroDroid macro validator, including export structure, feature class types, control-flow balance and declared variable references. Schema validation does not prove device import behavior, permissions or runtime behavior.
 
 ## Recommended installation order
 
 1. Back up MacroDroid.
-2. Review the shared global-variable contract and create only missing variables after conflict review.
-3. Import the Master Automation Controller and Notification Manager.
-4. Import Battery Monitor and Network Monitor.
-5. Review the corrected Security Monitor configuration before enabling it. Do not test it by intentionally failing device unlocks.
-6. Verify every macro's enabled state, category, trigger/action configuration and global references before enabling the collection.
+2. Review the 14-variable shared global contract. Create only missing active variables after conflict review; preserve existing values and types.
+3. Import **05 - Master Automation Controller** and add its Quick Settings tile.
+4. Import **06 - Notification Manager** and add its Quick Settings tile.
+5. Import **01 - Battery Monitor**.
+6. Import **02 - Network Monitor**.
+7. Configure and import **03 - Security Monitor**.
+8. Import **04 - Security Escalation** after Security Monitor.
+9. Review every macro's enabled state, category, triggers, actions, constraints and global references before enabling the collection.
 
-The controllers are installed before their dependent automations so the user can control the master and notification switches before enabling the monitors.
-
-## Security Monitor email setup
-
-The reusable failed-login HTML body is maintained separately at [the security-alert email template](templates/failed-login-security-alert.html). Follow the [Gmail SMTP and security-alert email setup guide](EMAIL-SETUP.md) to configure the sender, recipient alias, SMTP authentication, public-IP lookup and photo attachment.
-
-The documented Gmail example (`smtp.gmail.com:587`, STARTTLS enabled) was confirmed working by the maintainer on one device. Do not copy personal account addresses or credentials into distributable exports. The HTML body includes a clickable map link; verify the link and attached photo independently with a harmless test email.
+The two controllers are installed first so the user can control the master and optional-notification switches before enabling the monitors. Security Escalation is installed after Security Monitor because it is the second stage of the security workflow.
 
 ## Current macro dependency map
 
-| Macro | Category | Reads | Writes | Device status |
+| Macro | Category | Shared globals read | Shared globals written | Device status |
 |---|---|---|---|---|
-| 01 Battery Monitor | Battery | g_master_enabled | g_charging | Tested |
-| 02 Network Monitor | Connectivity | g_master_enabled, g_network_type | g_network_type, g_wifi_connected | Tested |
-| 03 Security Monitor | Security | g_master_enabled, g_security_enabled | g_last_security_event | Corrected import check pending |
-| 04 Master Automation Controller | System | — | g_master_enabled | Tested |
-| 05 Notification Manager | System | — | g_notifications_enabled | Tested |
+| 01 Battery Monitor | Battery | g_master_enabled, g_charging | g_charging | Tested |
+| 02 Network Monitor | Connectivity | g_master_enabled | g_network_type, g_wifi_connected, g_mobile_data_enabled, g_network_available | Tested |
+| 03 Security Monitor | Security | g_master_enabled, g_security_enabled, g_notifications_enabled | g_last_security_event, public_ip | Safe import/configuration check pending |
+| 04 Security Escalation | Security | g_master_enabled, g_security_enabled, g_notifications_enabled | — | Video and attachment tested |
+| 05 Master Automation Controller | System | — | g_master_enabled | Tested |
+| 06 Notification Manager | System | — | g_notifications_enabled | Tested |
 
 ## Global-variable preservation
 
 - Back up MacroDroid before changing the global-variable set.
 - Review existing variables by exact name and type.
-- Create only missing variables after review.
+- Create only missing active variables after review.
 - Never assume importing a macro or same-name variable preserves or merges existing values.
 - A target-device test on 2026-12-30 confirmed that `g_test_import_preserve` (Integer, value `731942`) remained present with the same value after importing the nine-macro ZIP using **Add**. This verifies only that variable and import path; test other types and import modes before distributing a globals package.
 - Do not overwrite or change the type/value of an existing user variable as part of setup.
 
+## Security email setup
+
+The reusable failed-login HTML body is maintained separately at [the security-alert email template](../templates/failed-login-security-alert.html). Follow the [Gmail SMTP and security-alert email setup guide](EMAIL-SETUP.md) to configure the sender, recipient alias, SMTP authentication, public-IP lookup and photo attachment.
+
+The tested Gmail example is `smtp.gmail.com:587` with STARTTLS enabled. Personal sender/recipient addresses must be configured privately on the target device; never publish SMTP passwords or App Passwords. The Security Monitor email includes a clickable map link and a captured photo. Security Escalation sends a separate email with its 30-second MP4 attached.
+
 ## Release blockers
 
-- Expand global-variable preservation checks to additional variable types and supported import paths. The completed Add test is recorded in [the target-device verification record](DEVICE-VERIFICATION.md); never assume untested import modes preserve values.
-- Security Monitor requires both g_master_enabled and g_security_enabled. Its critical security alerts intentionally remain independent of g_notifications_enabled.
-- Determine which future modules will use currently reserved globals such as g_battery_saver_active, g_last_alert_time, g_last_backup_time and g_automation_status.
-- Preserve existing macro customizations and do not silently replace same-name macros.
-
-Each macro must include its MacroDroid category, declare its global dependencies and be tested on the target device before a collection release.
+- Review and configure personal sender/recipient addresses in both security exports before public distribution.
+- Safely import and inspect Security Monitor on the target device; do not induce failed unlock attempts.
+- Expand global-variable preservation checks to additional variable types and supported import paths. The completed Add test is recorded in [the target-device verification record](DEVICE-VERIFICATION.md).
+- Resolve same-name global type conflicts manually; preserve existing macro customizations and do not silently replace same-name macros.
