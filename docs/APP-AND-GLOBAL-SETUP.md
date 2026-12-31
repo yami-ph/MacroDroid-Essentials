@@ -14,7 +14,7 @@ Items are intentionally manual because settings and permission labels vary acros
 
 ## Shared global variables
 
-`config/global-variables.json` defines the shared 14-variable contract. Ten variables are active in the current six-macro set; four are reserved for future modules and should not be created until a selected feature requires them.
+`config/global-variables.json` defines the shared 14-variable contract. Ten variables are active in the current seven-macro set; four are reserved for future modules and should not be created until a selected feature requires them.
 
 | Name | Type | Status | Initial value |
 |---|---|---|
@@ -43,4 +43,4 @@ Items are intentionally manual because settings and permission labels vary acros
 - Show conflicts for manual resolution; do not reset variables during migration.
 - Local variables are declared only in the macros that need them. They are not a separate global import collection.
 
-The six current macro exports are maintained in `macros/exports/` and are independently checked by the MacroDroid macro validator. The manifests remain setup references, not automatic installers.
+The seven current macro exports are maintained in `macros/exports/` and are independently checked by the MacroDroid macro validator. The manifests remain setup references, not automatic installers.
