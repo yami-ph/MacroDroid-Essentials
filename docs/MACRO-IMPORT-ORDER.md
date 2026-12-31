@@ -42,7 +42,7 @@ The two controllers are installed first so the user can control the master and o
 
 The reusable failed-login HTML body is maintained separately at [the security-alert email template](../templates/failed-login-security-alert.html). Follow the [Gmail SMTP and security-alert email setup guide](EMAIL-SETUP.md) to configure the sender, recipient alias, SMTP authentication, public-IP lookup and photo attachment.
 
-The tested Gmail example is `smtp.gmail.com:587` with STARTTLS enabled. Personal sender/recipient addresses must be configured privately on the target device; never publish SMTP passwords or App Passwords. The Security Monitor email includes a clickable map link and a captured photo. Security Escalation sends a separate email with its 30-second MP4 attached.
+The tested Gmail example is `smtp.gmail.com:587` with STARTTLS enabled. Both security exports now use the literal placeholders `[SENDER_EMAIL]` and `[RECIPIENT_EMAIL]`. Replace them in each Send Email action with the intended addresses before enabling. Never publish SMTP passwords or App Passwords. The Security Monitor email includes a clickable map link and a captured photo. Security Escalation sends a separate email with its 30-second SD-quality MP4 attached. SD is intentional because the SMTP service has a 10 MB limit; the previously tested file was about 8.3 MB, so check the actual file size on the target device.
 
 ## Release blockers
 
