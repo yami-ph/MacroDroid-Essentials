@@ -6,13 +6,13 @@
 
 - Automatic schedule: every Sunday at 3:00 AM.
 - Manual run: long-press the Backup Manager Quick Settings tile (Tile 3).
-- Destination: `Download/MacroDroid/Backups`.
+- Destination: `Download/MacroDroid/Backups` (created automatically if missing).
 - Filename: `MacroDroid_Backup_YYYY-MM-DD_HH-MM.mdr` (MacroDroid date/time magic text).
 - Earlier timestamped files are retained; the macro does not rotate or delete backups.
 
 ## One-time setup
 
-1. Create `Download/MacroDroid/Backups` using your file manager.
+1. Grant MacroDroid **All Files Access**. Backup Manager now creates `Download/MacroDroid/Backups` automatically before exporting; you no longer need to create the folder manually.
 2. Grant MacroDroid **All Files Access** in Android special app access settings.
 3. Import [07 - Backup Manager](../macros/exports/07_-_Backup_Manager.macro).
 4. Add its Backup Manager Quick Settings tile (Tile 3) to Android's Quick Settings panel.
