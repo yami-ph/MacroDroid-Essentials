@@ -72,7 +72,7 @@ Keep MacroDroid allowed to run in the background if your Android device offers a
 
 ## 5. Configure security email
 
-Both security macros use separate email actions. Configure the sender, recipient and SMTP authentication privately in MacroDroid before enabling them.
+Both security macros use separate email actions. Each export contains explicit placeholders: replace `[SENDER_EMAIL]` and `[RECIPIENT_EMAIL]` in the corresponding Send Email action with your own addresses before enabling either macro. The repository intentionally does not publish personal email addresses or SMTP credentials.
 
 The maintainer-tested Gmail example is:
 
@@ -85,7 +85,7 @@ The maintainer-tested Gmail example is:
 
 Follow the [Gmail SMTP setup guide](EMAIL-SETUP.md) for the App Password instructions and safe test procedure. Never put the App Password in a macro export, repository, screenshot or support message.
 
-The Security Monitor email attaches a photo and includes device/location information. Security Escalation attaches a 30-second MP4. Send only to an inbox you control.
+The Security Monitor email attaches a photo and includes device/location information. Security Escalation attaches a 30-second SD-quality MP4. SD is intentional: the SMTP service has a 10 MB attachment/message limit, and the previously tested video attachment was about 8.3 MB. Keep the recorded file comfortably below the provider's limit because MIME encoding adds overhead. Send only to an inbox you control.
 
 ## 6. Safe verification
 
