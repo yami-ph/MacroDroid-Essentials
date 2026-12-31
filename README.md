@@ -7,7 +7,7 @@ A portable, offline-first setup toolkit for preparing and deploying MacroDroid c
 - Non-rooted Android with **Shizuku (recommended advanced path)**
 - Rooted Android
 
-> **Project status:** Working foundation release candidate. The browser wizard provides guided checklists, manifest reviews and a local setup-profile export. It does not grant permissions, pair Shizuku, execute privileged operations, create globals, or import macros automatically. The five-macro collection remains subject to the release checks in the macro import guide.
+> **Project status:** Working foundation release candidate. The browser wizard provides guided checklists, manifest reviews and a local setup-profile export. It does not grant permissions, pair Shizuku, execute privileged operations, create globals, or import macros automatically. The six-macro collection remains subject to the release checks in the macro import guide.
 
 ## Start here
 
@@ -18,7 +18,7 @@ Open [the project homepage](index.html) or [START-HERE.html](START-HERE.html), t
 - Guided Standard, Shizuku and Root preparation paths.
 - Local checklists for MacroDroid settings, shared globals, integrations and migration inventory.
 - Privacy-conscious JSON setup-profile export.
-- Five foundation macro dependency map and documented manual import order.
+- Six-macro dependency map and documented manual import order.
 - Offline validation tests and GitHub Actions CI.
 
 The wizard records setup progress; it does not apply settings or create variables on the device.
@@ -26,8 +26,8 @@ The wizard records setup progress; it does not apply settings or create variable
 ## Initial setup manifests
 
 - [MacroDroid application configuration](config/app-configuration.json) — version/license, app behavior, notification channels, Android access review and backup.
-- [Shared global variables](config/global-variables.json) — the 11-variable Essentials contract with safe migration rules.
-- [Manifest setup guide](docs/APP-AND-GLOBAL-SETUP.md) — explains manual review, import order and conflict handling.
+- [Shared global variables](config/global-variables.json) — the 14-variable Essentials contract with safe migration rules.
+- [Manifest setup guide](docs/APP-AND-GLOBAL-SETUP.md) and [beginner setup guide](docs/SETUP-GUIDE.md) — explains manual review, import order and conflict handling.
 - [Integrations manifest](config/integrations.json) and [integration setup guide](docs/INTEGRATIONS.md) — email, cloud storage, plugins and webhooks with credential-safety rules.
 - [Gmail SMTP and security-alert email guide](docs/EMAIL-SETUP.md) — reusable failed-login HTML template, Gmail App Password setup, plus-addressing, public-IP lookup and tested STARTTLS configuration.
 - [Android capability matrix](config/android-capabilities.json) and [compatibility guide](docs/ANDROID-COMPATIBILITY.md) — API-level permission and background behavior.
@@ -81,7 +81,7 @@ See [docs/CI.md](docs/CI.md) for automated checks and [docs/TERMUX-CHECKPOINT.md
 
 ## Compatibility
 
-Recommended baseline: MacroDroid version 6 and newer. Pro is not a project-wide requirement; license-dependent features will be identified individually. All five current macro exports have passed MacroDroid macro validation; device import behavior and Android permission compatibility still require target-device verification.
+Recommended baseline: MacroDroid version 6 and newer. Pro is not a project-wide requirement; license-dependent features will be identified individually. All six current macro exports have passed MacroDroid macro validation; device import behavior and Android permission compatibility still require target-device verification.
 
 ## Project status
 
