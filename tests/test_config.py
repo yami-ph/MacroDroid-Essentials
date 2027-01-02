@@ -211,7 +211,7 @@ class ConfigTests(unittest.TestCase):
                 self.assertIn(name, expected, f"{export_path.name}: undeclared global {name}")
                 contract = expected[name]
                 self.assertEqual(
-                    variable.get("variableType"),
+                    variable.get("m_type"),
                     type_codes[contract["type"]],
                     f"{export_path.name}: type mismatch for {name}",
                 )
