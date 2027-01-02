@@ -17,80 +17,131 @@
     "neverChangeExistingTypes": true,
     "requireConflictReview": true,
     "preserveExistingValues": true,
-    "backupBeforeImport": true
+    "backupBeforeImport": true,
+    "reservedVariablePolicy": "Keep reserved entries in the shared contract for future compatibility, but do not create them until an enabled feature requires them."
   },
   "variables": [
     {
       "name": "g_master_enabled",
       "type": "Boolean",
       "default": true,
-      "purpose": "Global master switch for Essentials automations."
+      "purpose": "Global master switch for Essentials automations.",
+      "status": "active"
     },
     {
       "name": "g_security_enabled",
       "type": "Boolean",
       "default": true,
-      "purpose": "Enables or disables security-related automations independently."
+      "purpose": "Enables or disables security-related automations independently.",
+      "status": "active"
     },
     {
       "name": "g_notifications_enabled",
       "type": "Boolean",
       "default": true,
-      "purpose": "Controls optional Essentials-generated notifications."
+      "purpose": "Controls optional Essentials-generated notifications.",
+      "status": "active"
     },
     {
       "name": "g_battery_saver_active",
       "type": "Boolean",
       "default": false,
-      "purpose": "Cached battery-saver state for shared automation decisions."
+      "purpose": "Cached battery-saver state for shared automation decisions.",
+      "status": "reserved"
     },
     {
       "name": "g_charging",
       "type": "Boolean",
       "default": false,
-      "purpose": "Cached charging/external-power state."
+      "purpose": "Cached charging/external-power state.",
+      "status": "active"
     },
     {
       "name": "g_wifi_connected",
       "type": "Boolean",
       "default": false,
-      "purpose": "Cached Wi-Fi connectivity state."
+      "purpose": "Cached Wi-Fi connectivity state.",
+      "status": "active"
     },
     {
       "name": "g_network_type",
       "type": "String",
       "default": "Unknown",
-      "purpose": "Cached active network transport label."
+      "purpose": "Cached active network transport label.",
+      "status": "active"
     },
     {
       "name": "g_last_alert_time",
       "type": "Integer",
       "default": 0,
-      "purpose": "Unix timestamp of the most recent Essentials alert; zero means unset."
+      "purpose": "Unix timestamp of the most recent Essentials alert; zero means unset.",
+      "status": "reserved"
     },
     {
       "name": "g_last_backup_time",
       "type": "Integer",
       "default": 0,
-      "purpose": "Unix timestamp of the most recent verified backup; zero means unset."
+      "purpose": "Unix timestamp of the most recent verified backup; zero means unset.",
+      "status": "reserved"
     },
     {
       "name": "g_last_security_event",
       "type": "String",
       "default": "",
-      "purpose": "Description and timestamp of the latest recorded security event."
+      "purpose": "Description and timestamp of the latest recorded security event.",
+      "status": "active"
     },
     {
       "name": "g_automation_status",
       "type": "String",
       "default": "Normal",
-      "purpose": "Human-readable overall automation status."
+      "purpose": "Human-readable overall automation status.",
+      "status": "reserved"
+    },
+    {
+      "name": "g_mobile_data_enabled",
+      "type": "Boolean",
+      "default": false,
+      "purpose": "Cached state of the mobile-data enabled/disabled switch, independent of active transport.",
+      "status": "active"
+    },
+    {
+      "name": "g_network_available",
+      "type": "Boolean",
+      "default": false,
+      "purpose": "Cached result of the MacroDroid internet-connectivity check.",
+      "status": "active"
+    },
+    {
+      "name": "public_ip",
+      "type": "String",
+      "default": "Unavailable",
+      "purpose": "Public IP address returned by the Security Monitor HTTPS lookup for use in the security alert.",
+      "status": "active"
+    },
+    {
+      "name": "default_path",
+      "type": "String",
+      "default": "",
+      "purpose": "User-configured writable base directory used by shared file and backup actions. Set it to the MacroDroid root directory and include a trailing slash before enabling dependent macros.",
+      "status": "active"
+    },
+    {
+      "name": "g_speech_muted",
+      "type": "Boolean",
+      "default": false,
+      "purpose": "Suppresses spoken Essentials alerts when enabled.",
+      "status": "active"
     }
   ],
   "notes": [
     "These are shared globals; local variables belong inside the macros that use them.",
     "Defaults apply only when a variable is genuinely absent and the user approves creation.",
     "Never reset an existing variable to its manifest default during migration.",
-    "A same-name variable with a different type is a conflict and must not be replaced automatically."
+    "A same-name variable with a different type is a conflict and must not be replaced automatically.",
+    "Variables marked reserved are retained in the contract for future compatibility; do not create them during initial setup unless a selected feature requires them.",
+    "The current seven-macro export set uses 16 shared globals: 12 active and 4 reserved.",
+    "Configure default_path as a valid writable MacroDroid directory before enabling macros that use shared file paths.",
+    "public_ip is a shared Action Block output used for alert content; it is not a direct macro SetVariableAction dependency."
   ]
 }

@@ -28,7 +28,7 @@ For manual mail configuration, obtain server names, ports and security requireme
 - Test the expected failure behavior without sending repeated unwanted messages.
 - Remove populated account settings and secrets before exporting macros.
 
-Provider-specific setup guides for Gmail, Microsoft Outlook / Microsoft 365 and custom IMAP/SMTP are planned. Their server settings and authentication requirements must be verified against current provider documentation before publication.
+See the [Gmail SMTP and security-alert email setup guide](EMAIL-SETUP.md) for a reusable HTML failed-login alert template, Gmail App Password guidance, plus-addressing, public-IP lookup and a device-tested SMTP example. The maintainer confirmed Gmail delivery with smtp.gmail.com on port 587 and STARTTLS enabled on one device. This is a scoped device result, not universal provider certification. Outlook / Microsoft 365 and custom IMAP/SMTP guides remain future work.
 
 ## Cloud storage
 

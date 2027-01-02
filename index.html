@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1020">
+  <meta name="description" content="MacroDroid Essentials: seven Android automation macros, six reusable Action Blocks and a careful manual setup guide.">
+  <title>MacroDroid Essentials — Setup and documentation</title>
+  <link rel="stylesheet" href="site.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="topbar">
+    <a class="brand" href="index.html" aria-label="MacroDroid Essentials home"><span class="brand-mark">M</span><span>MacroDroid <b>Essentials</b></span></a>
+    <nav aria-label="Main navigation">
+      <a href="START-HERE.html">Start here</a>
+      <a href="https://github.com/yami-ph/MacroDroid-Essentials/blob/feat/macro-export-verification/docs/MACRO-IMPORT-ORDER.md">Import order</a>
+      <a href="wizard/index.html">Setup wizard</a>
+      <a class="nav-cta" href="START-HERE.html">Start here <span aria-hidden="true">↗</span></a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="pulse"></span> MACRODROID 6+ · MANUAL SETUP</p>
+        <h1>Seven macros.<br><span>One clear setup.</span></h1>
+        <p class="lede">A practical, safety-conscious Android automation collection for battery and network monitoring, security alerts, notifications, master controls and backups.</p>
+        <div class="hero-actions">
+          <a class="button primary" href="START-HERE.html">Start setup <span aria-hidden="true">→</span></a>
+          <a class="button secondary" href="wizard/index.html">Open setup wizard</a>
+        </div>
+        <p class="compat">MacroDroid version 6 and newer · Free or Pro, with feature-specific license checks.</p>
+      </div>
+      <aside class="hero-panel" aria-label="Project contents">
+        <div class="panel-top"><span class="dot"></span> PROJECT CONTENTS <span class="status">RELEASE CANDIDATE</span></div>
+        <div class="panel-main"><span class="check">✓</span><div><b>Seven macro exports</b><small>Numbered 01 through 07 in installation order.</small></div></div>
+        <div class="panel-main"><span class="check">✓</span><div><b>Six reusable Action Blocks</b><small>Five used by the core macros; one standalone utility.</small></div></div>
+        <div class="panel-main"><span class="check">✓</span><div><b>Manual setup bundle</b><small>Reproducible package and privacy checks.</small></div></div>
+        <div class="panel-foot">Official export-schema validation is passing, but the corrected Security Monitor device test, Action Block linkage and remaining safety checks are still pending. Do not treat the manifest as a verified downloadable package.</div>
+      </aside>
+    </section>
+
+    <section class="section" aria-labelledby="order-title">
+      <div class="section-heading"><p class="eyebrow">INSTALLATION ORDER</p><h2 id="order-title">Follow the filenames.</h2><p>Review shared globals first, then import the seven macros in numeric order. Their embedded Action Block definitions travel with the macros they support.</p></div>
+      <div class="cards">
+        <article class="info-card"><span class="number">01</span><h3>Battery Monitor</h3><p>Charging state, battery milestones and temperature alerts.</p></article>
+        <article class="info-card"><span class="number">02</span><h3>Network Monitor</h3><p>Wi-Fi, mobile data, network transport and reachability.</p></article>
+        <article class="info-card"><span class="number">03</span><h3>Security Monitor</h3><p>First-stage security evidence and alert workflow. Disabled by default.</p></article>
+        <article class="info-card"><span class="number">04</span><h3>Security Escalation</h3><p>Second-stage security workflow with video attachment. Disabled by default.</p></article>
+        <article class="info-card"><span class="number">05</span><h3>Master Automation Controller</h3><p>Quick Settings control for the master automation switch.</p></article>
+        <article class="info-card"><span class="number">06</span><h3>Notification Manager</h3><p>Quick Settings control for optional on-device notifications.</p></article>
+        <article class="info-card"><span class="number">07</span><h3>Backup Manager</h3><p>Manual and scheduled backup of all device macros. Disabled by default.</p></article>
+      </div>
+    </section>
+
+    <section class="section split">
+      <div><p class="eyebrow">SAFE BY DEFAULT</p><h2>Review first.<br>Enable when ready.</h2><p>Back up your existing MacroDroid configuration, review shared globals and permissions, and resolve conflicts before importing. Security Monitor, Security Escalation and Backup Manager remain disabled until you configure them.</p><a class="text-link" href="https://github.com/yami-ph/MacroDroid-Essentials/blob/feat/macro-export-verification/docs/MACRO-IMPORT-ORDER.md">Read the import and dependency guide →</a></div>
+      <div class="capability-list">
+        <div><span class="yes">✓</span><span><b>16 shared globals</b><small>12 active and 4 reserved</small></span></div>
+        <div><span class="yes">✓</span><span><b>Six Action Block exports</b><small>Embedded definitions plus optional standalone files</small></span></div>
+        <div><span class="yes">✓</span><span><b>Privacy-conscious exports</b><small>Public placeholders; no personal SMTP credentials</small></span></div>
+        <div><span class="no">—</span><span><b>Automatic device installation</b><small>Not provided; imports and permissions are manual</small></span></div>
+        <div><span class="no">—</span><span><b>Complete device certification</b><small>Remaining target-device checks are release blockers</small></span></div>
+      </div>
+    </section>
+
+    <section class="release-note">
+      <div><p class="eyebrow">BACKUP SAFETY</p><h2>Keep your backups private.</h2><p>Backup Manager exports every macro stored on the device, not just Essentials. Its .mdr output is unencrypted and may contain credentials or sensitive configuration. Never upload a real device backup to a public repository.</p></div>
+      <a class="button secondary" href="https://github.com/yami-ph/MacroDroid-Essentials/blob/feat/macro-export-verification/docs/BACKUP-RESTORE.md">Backup and restore guide →</a>
+    </section>
+
+    <section class="section resource-section">
+      <div class="section-heading"><p class="eyebrow">DOCUMENTATION</p><h2>Everything in one place.</h2></div>
+      <div class="resource-grid">
+        <a href="https://github.com/yami-ph/MacroDroid-Essentials/blob/feat/macro-export-verification/docs/SETUP-GUIDE.md"><b>Beginner setup guide</b><span>Prerequisites, globals, import order and safe verification.</span><span class="arrow">↗</span></a>
+        <a href="https://github.com/yami-ph/MacroDroid-Essentials/blob/feat/macro-export-verification/docs/MACRO-IMPORT-ORDER.md"><b>Macro import order</b><span>Dependencies, Action Blocks and release checks.</span><span class="arrow">↗</span></a>
+        <a href="https://github.com/yami-ph/MacroDroid-Essentials/blob/feat/macro-export-verification/docs/APP-AND-GLOBAL-SETUP.md"><b>App and global setup</b><span>Review shared variables and migration safety.</span><span class="arrow">↗</span></a>
+        <a href="https://github.com/yami-ph/MacroDroid-Essentials/blob/feat/macro-export-verification/docs/EMAIL-SETUP.md"><b>Security email setup</b><span>SMTP configuration and credential safety.</span><span class="arrow">↗</span></a>
+        <a href="https://github.com/yami-ph/MacroDroid-Essentials/blob/feat/macro-export-verification/docs/BACKUP-RESTORE.md"><b>Backup and restore</b><span>Backup destination, verification and restore cautions.</span><span class="arrow">↗</span></a>
+        <a href="https://github.com/yami-ph/MacroDroid-Essentials/blob/feat/macro-export-verification/docs/DEVICE-VERIFICATION.md"><b>Device verification</b><span>Observed results and outstanding tests.</span><span class="arrow">↗</span></a>
+        <a href="https://github.com/yami-ph/MacroDroid-Essentials/blob/feat/macro-export-verification/docs/SHIZUKU.md"><b>Shizuku guide</b><span>Startup, authorization and reboot recovery.</span><span class="arrow">↗</span></a>
+        <a href="https://github.com/yami-ph/MacroDroid-Essentials/blob/feat/macro-export-verification/docs/XIAOMI-HYPEROS.md"><b>Xiaomi / HyperOS notes</b><span>Background restrictions and autostart checks.</span><span class="arrow">↗</span></a>
+        <a href="https://github.com/yami-ph/MacroDroid-Essentials/blob/feat/macro-export-verification/docs/ROADMAP.md"><b>Roadmap</b><span>Completed work and release acceptance criteria.</span><span class="arrow">↗</span></a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer"><a class="brand" href="index.html"><span class="brand-mark">M</span><span>MacroDroid <b>Essentials</b></span></a><span>Manual setup · User-controlled · Open development</span><a href="https://github.com/yami-ph/MacroDroid-Essentials">View source on GitHub ↗</a></footer>
+</body>
+</html>
