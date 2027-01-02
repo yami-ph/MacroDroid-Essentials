@@ -211,8 +211,8 @@
         "Backup Manager Quick Settings tile long-press"
       ],
       "notes": [
-        "Exports all macros currently stored in MacroDroid, including macros outside Essentials, to a timestamped .mdr file under MacroDroid/Backups.",
-        "Requires MacroDroid All Files Access and the destination folder to exist. Export is unencrypted and may contain sensitive macro configuration or credentials; keep it private.",
+        "Exports all macros currently stored in MacroDroid, including macros outside Essentials, to a timestamped .mdr file under default_path/Backups.",
+        "Requires MacroDroid All Files Access and a writable default_path. AB-01 creates the Backups folder; the export is unencrypted and may contain sensitive macro configuration or credentials, so keep it private.",
         "Device import and runtime verification are pending."
       ],
       "description": "Install after setting default_path to the MacroDroid root with a trailing slash and reviewing All Files Access; exports all device macros, not only Essentials."
