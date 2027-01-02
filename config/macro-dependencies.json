@@ -370,11 +370,12 @@
     }
   ],
   "releaseBlockers": [
-    "Review and configure the sender and recipient addresses in both security exports before distributing them publicly; do not include SMTP passwords or App Passwords.",
-    "Safely import and inspect Security Monitor on the target device; do not induce failed unlock attempts.",
-    "Expand global-variable preservation checks to additional variable types and supported MacroDroid import paths before distributing an importable globals package.",
-    "Resolve any same-name global type conflicts manually and preserve all existing values.",
-    "Verify standalone and embedded Action Block import/linkage on the target device before release."
+    "Verify sender/recipient placeholders can be configured locally and SMTP delivery succeeds on the target device; never publish personal addresses or App Passwords.",
+    "Safely import and inspect Security Monitor and Security Escalation with both disabled; do not induce failed unlock attempts.",
+    "Verify Backup Manager import, All Files Access, default_path/Backups destination and a non-empty .mdr backup on-device.",
+    "Verify standalone and embedded Action Block import/linkage on the target device.",
+    "Expand global-variable preservation checks to additional variable types and supported import paths beyond the single disposable Integer variable tested through ZIP Add.",
+    "Resolve same-name global type conflicts manually and preserve existing values."
   ],
   "globalVariableImportVerification": {
     "date": "2026-12-30",

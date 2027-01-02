@@ -43,7 +43,7 @@ The seven macro exports embed the Action Blocks they call. Six standalone `.ablo
 | AB-05 — Collect Device Location | 03 | Returns fresh GPS coordinates, accuracy, timestamp and map link. |
 | AB-06 — Deliver Alert | 01 | Speaks alerts or displays a notification according to call and speech-mute state. |
 
-Standalone Action Block import and embedded dependency linkage still require target-device verification. Do not import duplicate copies if the corresponding Action Blocks are already present.
+AB-06 reads `g_speech_muted`. The optional Speech Mute companion macro is not part of the seven-macro release; `g_speech_muted` defaults to `false`. Standalone Action Block import and embedded dependency linkage still require target-device verification. Do not import duplicate copies if the corresponding Action Blocks are already present.
 ## Current macro dependency map
 
 | Macro | Category | Shared globals read | Shared globals written | Device status |

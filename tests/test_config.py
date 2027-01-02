@@ -238,15 +238,20 @@ class ConfigTests(unittest.TestCase):
     def test_action_block_exports_match_embedded_macro_dependencies(self):
         block_paths = sorted((ROOT / "action-blocks/exports").glob("*.ablock"))
         self.assertEqual(len(block_paths), 6)
+        dependencies = load_json("config/macro-dependencies.json")
+        coverage = {item["name"]: item for item in dependencies["actionBlockCoverage"]}
+        self.assertEqual(len(coverage), 6)
         standalone = {}
         for path in block_paths:
             block = json.loads(path.read_text(encoding="utf-8"))["macro"]
             guid = str(block["m_GUID"])
             self.assertNotIn(guid, standalone)
             standalone[guid] = block["m_name"]
-        dependencies = load_json("config/macro-dependencies.json")
-        self.assertEqual(len(dependencies["actionBlockCoverage"]), 6)
-        self.assertEqual({item["name"] for item in dependencies["actionBlockCoverage"]}, set(standalone.values()))
+            self.assertIn(block["m_name"], coverage)
+            self.assertEqual(coverage[block["m_name"]]["guid"], guid)
+            self.assertEqual(coverage[block["m_name"]]["file"], str(path.relative_to(ROOT)))
+
+        self.assertEqual(set(standalone.values()), set(coverage))
         for path in (ROOT / "macros/exports").glob("*.macro"):
             macro = json.loads(path.read_text(encoding="utf-8"))["macro"]
             embedded = {str(block["m_GUID"]): block for block in macro.get("exportedActionBlocks", [])}

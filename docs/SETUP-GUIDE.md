@@ -35,7 +35,7 @@ Six reusable Action Blocks are included. Five are called by the seven core macro
 | AB-05 — Collect Device Location | Security Monitor |
 | AB-06 — Deliver Alert | Battery Monitor |
 
-The macro exports contain embedded definitions for the Action Blocks they call. Standalone `.ablock` copies are provided under [action-blocks/exports](../action-blocks/exports/) for reuse and separate import. Verify import/linkage on the target device before relying on the collection; avoid creating duplicate Action Blocks with the same names.
+The macro exports contain embedded definitions for the Action Blocks they call. Standalone `.ablock` copies are provided under [action-blocks/exports](../action-blocks/exports/) for reuse and separate import. AB-06 reads `g_speech_muted`; the optional Speech Mute companion macro is outside the seven-macro release, and the default value `false` leaves speech enabled. Verify import/linkage on the target device before relying on the collection; avoid creating duplicate Action Blocks with the same names.
 
 ## 1. Review shared global variables
 
