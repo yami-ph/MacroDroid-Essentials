@@ -285,9 +285,7 @@
     {
       "name": "g_network_type",
       "currentStatus": "active",
-      "readBy": [
-        "AB-04"
-      ],
+      "readBy": [],
       "writtenBy": [
         "02-network-monitor"
       ],
@@ -346,12 +344,8 @@
     {
       "name": "public_ip",
       "currentStatus": "active",
-      "readBy": [
-        "03-security-monitor"
-      ],
-      "writtenBy": [
-        "AB-02"
-      ],
+      "readBy": [],
+      "writtenBy": [],
       "notes": [
         "Produced by AB-02 and mapped into Security Monitor's local alert data."
       ]
@@ -359,9 +353,7 @@
     {
       "name": "default_path",
       "currentStatus": "active",
-      "readBy": [
-        "AB-01"
-      ],
+      "readBy": [],
       "writtenBy": [],
       "notes": [
         "User-configured writable base directory used by AB-01 for security evidence and backup folders."
@@ -370,12 +362,8 @@
     {
       "name": "g_speech_muted",
       "currentStatus": "active",
-      "readBy": [
-        "AB-06"
-      ],
-      "writtenBy": [
-        "Optional companion: Speech Mute - Quick Settings Toggle"
-      ],
+      "readBy": [],
+      "writtenBy": [],
       "notes": [
         "AB-06 reads this flag. The speech-mute helper is optional and outside the seven-macro release; default false keeps spoken alerts enabled."
       ]
