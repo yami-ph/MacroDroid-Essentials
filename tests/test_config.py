@@ -193,7 +193,6 @@ class ConfigTests(unittest.TestCase):
 
     def test_exported_global_snapshots_match_manifest_defaults(self):
         manifest = load_json("config/global-variables.json")
-        dependencies = load_json("config/macro-dependencies.json")
         expected = {item["name"]: item for item in manifest["variables"]}
         type_codes = {"Boolean": 0, "Integer": 1, "String": 2, "Decimal": 3, "Dictionary": 4}
         value_fields = {
@@ -202,23 +201,25 @@ class ConfigTests(unittest.TestCase):
             "String": "m_stringValue",
             "Decimal": "m_decimalValue",
         }
+        export_paths = sorted((ROOT / "macros/exports").glob("*.macro"))
+        self.assertEqual(len(export_paths), 7)
 
-        for macro in dependencies["macros"]:
-            export = json.loads((ROOT / macro["file"]).read_text(encoding="utf-8"))
+        for export_path in export_paths:
+            export = json.loads(export_path.read_text(encoding="utf-8"))
             for variable in export.get("globalVariables", []):
                 name = variable.get("m_name")
-                self.assertIn(name, expected, f"{macro['name']}: undeclared global {name}")
+                self.assertIn(name, expected, f"{export_path.name}: undeclared global {name}")
                 contract = expected[name]
                 self.assertEqual(
                     variable.get("variableType"),
                     type_codes[contract["type"]],
-                    f"{macro['name']}: type mismatch for {name}",
+                    f"{export_path.name}: type mismatch for {name}",
                 )
                 if contract["type"] in value_fields:
                     self.assertEqual(
                         variable.get(value_fields[contract["type"]]),
                         contract["default"],
-                        f"{macro['name']}: exported snapshot for {name} differs from its safe default",
+                        f"{export_path.name}: exported snapshot for {name} differs from its safe default",
                     )
 
     def test_security_exports_keep_email_addresses_as_placeholders(self):
