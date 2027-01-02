@@ -2,6 +2,16 @@
 
 This guide walks through the seven MacroDroid Essentials macros on MacroDroid version 6 and newer. It is a manual setup process: the repository does not grant Android permissions, create globals or import macros automatically.
 
+## TL;DR
+
+1. Back up your existing MacroDroid configuration.
+2. Review the 16 shared globals (12 active, 4 reserved); preserve existing values and resolve type conflicts before importing.
+3. Import the seven macros in the order below, starting with the two controllers.
+4. Configure permissions, `default_path` and security email placeholders before enabling the relevant features.
+5. Verify each feature safely. Keep Security Monitor disabled during its initial review, and confirm Backup Manager creates a non-empty `.mdr` file.
+
+This is a manual setup guide; the repository does not configure your device automatically.
+
 Pro is not a project-wide requirement. Individual MacroDroid features may have separate license or Android-version requirements; follow any feature-specific prompt shown by your installed version.
 
 ## Before you begin
