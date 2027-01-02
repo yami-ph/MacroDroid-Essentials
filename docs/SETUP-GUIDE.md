@@ -8,7 +8,7 @@ This guide walks through the seven MacroDroid Essentials macros on MacroDroid ve
 2. Review the 16 shared globals (12 active, 4 reserved); preserve existing values and resolve type conflicts before importing.
 3. Import the seven macros in the order below, starting with the two controllers.
 4. Review the six reusable Action Blocks and configure permissions, `default_path` and security email placeholders before enabling the relevant features.
-5. Verify each feature safely. Keep Security Monitor disabled during its initial review, and confirm Backup Manager creates a non-empty `.mdr` file.
+5. Verify each feature safely. Keep Security Monitor, Security Escalation and Backup Manager disabled during review; confirm Backup Manager creates a non-empty `.mdr` file after configuration.
 
 This is a manual setup guide; the repository does not configure your device automatically.
 
@@ -36,6 +36,7 @@ Six reusable Action Blocks are included. Five are called by the seven core macro
 | AB-06 — Deliver Alert | Battery Monitor |
 
 The macro exports contain embedded definitions for the Action Blocks they call. Standalone `.ablock` copies are provided under [action-blocks/exports](../action-blocks/exports/) for reuse and separate import. Verify import/linkage on the target device before relying on the collection; avoid creating duplicate Action Blocks with the same names.
+
 ## 1. Review shared global variables
 
 The collection defines 16 shared globals: 12 active and 4 reserved. Before importing, compare the names and types in the manifest with the variables already present in MacroDroid.

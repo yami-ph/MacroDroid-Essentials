@@ -385,7 +385,8 @@
     "Review and configure the sender and recipient addresses in both security exports before distributing them publicly; do not include SMTP passwords or App Passwords.",
     "Safely import and inspect Security Monitor on the target device; do not induce failed unlock attempts.",
     "Expand global-variable preservation checks to additional variable types and supported MacroDroid import paths before distributing an importable globals package.",
-    "Resolve any same-name global type conflicts manually and preserve all existing values."
+    "Resolve any same-name global type conflicts manually and preserve all existing values.",
+    "Verify standalone and embedded Action Block import/linkage on the target device before release."
   ],
   "globalVariableImportVerification": {
     "date": "2026-12-30",

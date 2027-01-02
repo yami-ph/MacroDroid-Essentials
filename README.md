@@ -10,7 +10,7 @@ MacroDroid Essentials is a seven-macro Android automation collection for battery
 - **Setup:** Review shared globals and Action Blocks, then import the macros in the documented order.
 - **Permissions:** Grant only the access needed by the features you enable; configure security email separately.
 - **Safe defaults:** Security Monitor, Security Escalation and Backup Manager are disabled until you configure and enable them.
-- **Status:** All seven exports pass macro validation, but Security Monitor and Backup Manager still need target-device checks. Export validation does not guarantee runtime behavior.
+- **Status:** All seven macro exports pass validation. Security Monitor, Security Escalation and Backup Manager are disabled by default; Action Block linkage and remaining device checks are still pending.
 
 Start with the [beginner setup guide](docs/SETUP-GUIDE.md) or [macro import order](docs/MACRO-IMPORT-ORDER.md).
 
