@@ -75,3 +75,38 @@ This is a single-device verification, not broad compatibility certification. Res
 **Result:** Passed for this Gmail account and device configuration.
 
 **Limitations:** This verifies SMTP delivery only. It does not certify other Gmail accounts, providers, networks or MacroDroid versions. HTML rendering, Magic Text substitution, map-link navigation and photo attachment must be checked separately. Do not record or publish the sender's actual address, recipient address or App Password in repository files.
+
+
+## Macro and Action Block release checks — pending
+
+The public branch now contains seven sanitized macro exports and six standalone Action Block exports. Five Action Blocks are referenced by the core macros; the macro exports also carry embedded definitions. The following checks must be completed on the target device before release.
+
+### Safe import and linkage
+
+- [ ] Back up the current MacroDroid configuration to a private location.
+- [ ] Set `default_path` to the writable MacroDroid root directory with a trailing slash (for example, `/storage/emulated/0/MacroDroid/`).
+- [ ] Review/import AB-01 through AB-06. AB-03 is a standalone utility; the other five are used by the seven core macros. Avoid duplicate Action Blocks if embedded definitions have already been imported.
+- [ ] Import the seven macros in the documented order and confirm each ActionBlockAction reference resolves.
+- [ ] Confirm Security Monitor, Security Escalation and Backup Manager remain disabled during configuration review.
+
+### Non-destructive feature checks
+
+- [ ] Check AB-01 creates a harmless test subfolder under `default_path`.
+- [ ] Check AB-02 returns public-network information over HTTPS. Do not copy the actual public IP into logs or support messages.
+- [ ] Check AB-03 returns device information without recording personal device identifiers in the verification report.
+- [ ] Check AB-04 while changing Wi-Fi/mobile-data state; verify the shared network globals update as expected.
+- [ ] Check AB-05 obtains a fresh location only with location permission enabled. Do not record or publish coordinates.
+- [ ] Check AB-06 speech/notification behavior with a harmless test invocation; do not use failed-unlock triggers to test security macros.
+- [ ] Configure the sender and recipient placeholders locally, verify SMTP delivery, and keep addresses/App Passwords out of repository files.
+
+### Security and backup checks
+
+- [ ] Inspect Security Monitor permissions, location, camera, All Files Access, evidence path and email action while it remains disabled. Do not intentionally fail device unlocks.
+- [ ] Inspect Security Escalation permissions, video path and attachment action while it remains disabled. Do not intentionally fail device unlocks.
+- [ ] Grant Backup Manager All Files Access, verify `default_path/Backups`, enable it only after review, run its manual tile and confirm a non-empty timestamped `.mdr` file exists. Keep the backup private.
+
+### Expanded global-variable preservation
+
+The existing device result covers one disposable Integer global through ZIP **Add** only. Before release, repeat the non-destructive Add test with disposable Boolean, String and Integer variables (and Decimal if supported by the installed MacroDroid version), each holding a distinctive value. Confirm that each value and type remain unchanged after import.
+
+Do not test **Clear Existing and Import All** on the primary configuration. Test destructive import modes only in a disposable MacroDroid profile/device with a verified backup and restore path. Keep same-name type-conflict checks isolated to disposable variables.
