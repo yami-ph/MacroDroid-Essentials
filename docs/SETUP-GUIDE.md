@@ -14,7 +14,7 @@ Pro is not a project-wide requirement. Individual MacroDroid features may have s
 
 ## 1. Review shared global variables
 
-The collection uses 14 shared globals: 10 active and 4 reserved. Before importing, compare the names and types in the manifest with the variables already present in MacroDroid.
+The collection defines 16 shared globals: 12 active and 4 reserved. Before importing, compare the names and types in the manifest with the variables already present in MacroDroid.
 
 Active variables:
 
@@ -29,23 +29,25 @@ Active variables:
 | `g_network_available` | Boolean | Internet connectivity-check result |
 | `g_network_type` | String | Active network transport |
 | `g_last_security_event` | String | Latest failed-unlock event record |
-| `public_ip` | String | Public IP returned by the security lookup |
+| `public_ip` | String | Public IP returned by the shared security lookup action block |
+| `default_path` | String | User-configured writable base directory for shared file and backup actions |
+| `g_speech_muted` | Boolean | Suppresses spoken Essentials alerts when enabled |
 
 Four variables remain reserved: `g_battery_saver_active`, `g_last_alert_time`, `g_last_backup_time` and `g_automation_status`. The current Backup Manager does not use `g_last_backup_time`; do not create reserved variables unless a selected feature needs them.
 
-Create only missing active variables. If a same-name variable already exists with a different type, stop and resolve the conflict manually. Never reset an existing value just to match a default.
+Create only missing active variables. Configure `default_path` as a valid writable MacroDroid directory before enabling macros that use shared file paths. If a same-name variable already exists with a different type, stop and resolve the conflict manually. Never reset an existing value just to match a default.
 
 ## 2. Import the macros in order
 
 Use MacroDroid's Import function to import each export. After each import, check the macro name, category and enabled state. Do not replace an existing customized macro without reviewing the conflict.
 
-1. **05 - Master Automation Controller**
-2. **06 - Notification Manager**
-3. **01 - Battery Monitor**
-4. **02 - Network Monitor**
-5. **03 - Security Monitor**
-6. **04 - Security Escalation**
-7. **07 - Backup Manager**
+1. **05 - Master Automation Controller** (Quick Setting Tiles)
+2. **06 - Notification Manager** (Notifications)
+3. **01 - Battery Monitor** (Battery)
+4. **02 - Network Monitor** (Connectivity)
+5. **03 - Security Monitor** (Security)
+6. **04 - Security Escalation** (Security)
+7. **07 - Backup Manager** (Security)
 
 The numbers are the export filenames; the recommended installation order puts both controllers first. The two security macros form a first-stage photo alert and a separate three-attempt video escalation.
 
@@ -68,6 +70,7 @@ Grant only the permissions required by the macros you enable. Labels and prompts
 | Network Monitor | Wi-Fi/network state and mobile-data state access as requested by MacroDroid |
 | Security Monitor | Failed-unlock trigger support, location, camera, notifications and file access needed for the photo |
 | Security Escalation | Failed-unlock trigger support, camera and MacroDroid All Files Access for saving/attaching the MP4 |
+| Backup Manager | MacroDroid All Files Access and writable access to the MacroDroid/Backups destination |
 
 Keep MacroDroid allowed to run in the background if your Android device offers a battery/background restriction setting. Xiaomi/HyperOS devices may require additional background and autostart review; see the [Xiaomi guide](XIAOMI-HYPEROS.md).
 
@@ -95,7 +98,7 @@ The Security Monitor email attaches a photo and includes device/location informa
 - Check Battery Monitor while charging and unplugging; observe the charging-state global and milestone behavior without deliberately heating the device.
 - Toggle Wi-Fi and mobile data independently. Check `g_wifi_connected`, `g_mobile_data_enabled`, `g_network_type` and `g_network_available`. Internet reachability can update with a delay.
 - Test SMTP with a harmless test message and verify HTML rendering and attachments.
-- Do not intentionally fail device unlocks to test Security Monitor or Security Escalation. Use the existing safe configuration checks and only use an authorized, controlled test method if one is available.
+- Do not intentionally fail device unlocks to test Security Monitor or Security Escalation. Keep Security Monitor disabled during its safe import/configuration review. Use only an authorized, controlled test method if one is available.
 
 ## Privacy and troubleshooting
 
