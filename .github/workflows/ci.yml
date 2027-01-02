@@ -57,6 +57,24 @@ jobs:
       - name: Validate macro dependency manifest consistency
         run: python scripts/validate_macro_manifest.py
 
+      - name: Validate current macro exports
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          from zipfile import ZIP_DEFLATED, ZipFile
+
+          exports = sorted(Path("macros/exports").glob("*.macro"))
+          if len(exports) != 7:
+              raise SystemExit(f"[FAIL] Expected 7 macro exports, found {len(exports)}")
+          archive_path = Path("/tmp/macrodroid-essentials-macros.zip")
+          with ZipFile(archive_path, "w", compression=ZIP_DEFLATED) as archive:
+              for export in exports:
+                  archive.write(export, arcname=export.name)
+          print(f"[OK] Packaged {len(exports)} current macro exports for validation")
+          PY
+          python scripts/validate_macro_exports.py /tmp/macrodroid-essentials-macros.zip
+
+
       - name: Validate all configuration JSON files
         run: |
           find config -type f -name '*.json' -print0 | while IFS= read -r -d '' file; do
