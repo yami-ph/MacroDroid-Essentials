@@ -98,7 +98,7 @@ Grant only the permissions required by the macros you enable. Labels and prompts
 | Network Monitor | Wi-Fi/network state and mobile-data state access as requested by MacroDroid |
 | Security Monitor | Failed-unlock trigger support, location, camera, notifications and MacroDroid All Files Access for folder creation/photo storage |
 | Security Escalation | Failed-unlock trigger support, camera and MacroDroid All Files Access for folder creation and MP4 storage/attachment |
-| Backup Manager | MacroDroid All Files Access and writable access to the MacroDroid/Backups destination |
+| Backup Manager | MacroDroid All Files Access and writable access to the default_path/Backups destination |
 
 Keep MacroDroid allowed to run in the background if your Android device offers a battery/background restriction setting. Xiaomi/HyperOS devices may require additional background and autostart review; see the [Xiaomi guide](XIAOMI-HYPEROS.md).
 

@@ -214,7 +214,8 @@
         "Exports all macros currently stored in MacroDroid, including macros outside Essentials, to a timestamped .mdr file under MacroDroid/Backups.",
         "Requires MacroDroid All Files Access and the destination folder to exist. Export is unencrypted and may contain sensitive macro configuration or credentials; keep it private.",
         "Device import and runtime verification are pending."
-      ]
+      ],
+      "description": "Install after setting default_path to the MacroDroid root with a trailing slash and reviewing All Files Access; exports all device macros, not only Essentials."
     }
   ],
   "globalCoverage": [
