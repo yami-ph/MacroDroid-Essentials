@@ -2,6 +2,17 @@
 
 A portable, offline-first setup toolkit for preparing and deploying MacroDroid consistently across Android devices.
 
+## TL;DR
+
+MacroDroid Essentials is a seven-macro Android automation collection for battery and network monitoring, security alerts, notifications, master controls and backups.
+
+- **Requires:** MacroDroid 6+; Pro is not a project-wide requirement.
+- **Setup:** Review shared globals, then import the macros in the documented order.
+- **Permissions:** Grant only the access needed by the features you enable; configure security email separately.
+- **Status:** All seven exports pass macro validation, but Security Monitor and Backup Manager still need target-device checks. Export validation does not guarantee runtime behavior.
+
+Start with the [beginner setup guide](docs/SETUP-GUIDE.md) or [macro import order](docs/MACRO-IMPORT-ORDER.md).
+
 **Supported setup paths**
 - Standard non-rooted Android
 - Non-rooted Android with **Shizuku (recommended advanced path)**
