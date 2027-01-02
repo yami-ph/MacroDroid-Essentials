@@ -1,20 +1,20 @@
 # Macro collection dependency and import order
 
-The current foundation contains seven macros. Five have recorded device behavior checks: Battery Monitor, Network Monitor, both Quick Settings controllers and Security Escalation (including its video attachment). Security Monitor still needs a safe import/configuration check on the target device.
+The current foundation contains seven macros. Five have recorded device behavior checks: Battery Monitor, Network Monitor, both Quick Settings controllers and Security Escalation (including its video attachment). Security Monitor and Backup Manager still need device import/configuration checks.
 
 All seven complete `.macro` exports passed the current MacroDroid macro validator, including export structure, feature class types, control-flow balance and declared variable references. Schema validation does not prove device import behavior, permissions or runtime behavior.
 
 ## Recommended installation order
 
 1. Back up MacroDroid.
-2. Review the 14-variable shared global contract. Create only missing active variables after conflict review; preserve existing values and types.
+2. Review the 16-variable shared global contract (12 active, 4 reserved). Create only missing active variables after conflict review; preserve existing values and types.
 3. Import **05 - Master Automation Controller** and add its Quick Settings tile.
 4. Import **06 - Notification Manager** and add its Quick Settings tile.
 5. Import **01 - Battery Monitor**.
 6. Import **02 - Network Monitor**.
 7. Configure and import **03 - Security Monitor**.
 8. Import **04 - Security Escalation** after Security Monitor.
-9. Import **07 - Backup Manager** after reviewing and granting All Files Access; it creates its destination folders automatically.
+9. Import **07 - Backup Manager** after reviewing and granting All Files Access; verify its destination and a non-empty backup.
 10. Review every macro's enabled state, category, triggers, actions, constraints and global references before enabling the collection.
 
 The two controllers are installed first so the user can control the master and optional-notification switches before enabling the monitors. Security Escalation is installed after Security Monitor because it is the second stage of the security workflow.
@@ -23,13 +23,13 @@ The two controllers are installed first so the user can control the master and o
 
 | Macro | Category | Shared globals read | Shared globals written | Device status |
 |---|---|---|---|---|
-| 01 Battery Monitor | Battery | g_master_enabled, g_charging | g_charging | Tested |
-| 02 Network Monitor | Connectivity | g_master_enabled | g_network_type, g_wifi_connected, g_mobile_data_enabled, g_network_available | Tested |
-| 03 Security Monitor | Security | g_master_enabled, g_security_enabled, g_notifications_enabled | g_last_security_event, public_ip | Safe import/configuration check pending |
-| 04 Security Escalation | Security | g_master_enabled, g_security_enabled, g_notifications_enabled | — | Video and attachment tested |
-| 05 Master Automation Controller | System | — | g_master_enabled | Tested |
-| 06 Notification Manager | System | — | g_notifications_enabled | Tested |
-| 07 Backup Manager | System | — | — | Device test pending |
+| 01 Battery Monitor | Battery | g_charging, g_master_enabled | g_charging | Tested |
+| 02 Network Monitor | Connectivity | g_master_enabled | g_mobile_data_enabled, g_network_available, g_network_type, g_wifi_connected | Tested |
+| 03 Security Monitor | Security | g_master_enabled, g_notifications_enabled, g_security_enabled | g_last_security_event; public_ip is populated through the shared lookup action block | Safe import/configuration check pending |
+| 04 Security Escalation | Security | g_master_enabled, g_notifications_enabled, g_security_enabled | — | Video and attachment tested |
+| 05 Master Automation Controller | Quick Setting Tiles | — | g_master_enabled | Tested |
+| 06 Notification Manager | Notifications | — | g_notifications_enabled | Tested |
+| 07 Backup Manager | Security | g_notifications_enabled | — | Device test pending |
 
 ## Global-variable preservation
 
@@ -49,7 +49,8 @@ The tested Gmail example is `smtp.gmail.com:587` with STARTTLS enabled. Both sec
 ## Release blockers
 
 - Review and configure personal sender/recipient addresses in both security exports before public distribution.
-- Safely import and inspect Security Monitor on the target device; do not induce failed unlock attempts.
+- Safely import and inspect Security Monitor on the target device; keep it disabled during review and do not induce failed unlock attempts.
+- Import and verify Backup Manager permissions, destination and a non-empty backup on-device.
 - Expand global-variable preservation checks to additional variable types and supported import paths. The completed Add test is recorded in [the target-device verification record](DEVICE-VERIFICATION.md).
 - Resolve same-name global type conflicts manually; preserve existing macro customizations and do not silently replace same-name macros.
 
