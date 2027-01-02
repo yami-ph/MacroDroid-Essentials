@@ -156,6 +156,7 @@ class ConfigTests(unittest.TestCase):
         self.assertEqual((by_name["g_network_type"]["type"], by_name["g_network_type"]["default"]), ("String", "Unknown"))
         self.assertEqual((by_name["g_last_alert_time"]["type"], by_name["g_last_alert_time"]["default"]), ("Integer", 0))
         self.assertEqual((by_name["g_automation_status"]["type"], by_name["g_automation_status"]["default"]), ("String", "Normal"))
+        self.assertIn("trailing slash", by_name["default_path"]["purpose"])
 
     def test_wizard_exposes_manifest_review_and_safe_export(self):
         html = (ROOT / "wizard/index.html").read_text(encoding="utf-8")

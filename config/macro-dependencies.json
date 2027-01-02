@@ -405,7 +405,7 @@
         "04-security-escalation",
         "07-backup-manager"
       ],
-      "notes": "Creates the requested subfolder beneath default_path; used for security evidence and backups."
+      "notes": "Creates the requested subfolder beneath default_path; set default_path to the MacroDroid root directory with a trailing slash. Used for security evidence and backups."
     },
     {
       "id": "AB-02",

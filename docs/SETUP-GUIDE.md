@@ -60,7 +60,7 @@ Active variables:
 
 Four variables remain reserved: `g_battery_saver_active`, `g_last_alert_time`, `g_last_backup_time` and `g_automation_status`. The current Backup Manager does not use `g_last_backup_time`; do not create reserved variables unless a selected feature needs them.
 
-Create only missing active variables. Configure `default_path` as a valid writable MacroDroid directory before enabling macros that use shared file paths. If a same-name variable already exists with a different type, stop and resolve the conflict manually. Never reset an existing value just to match a default.
+Create only missing active variables. Set `default_path` to the writable MacroDroid root directory, including a trailing slash (for example, `/storage/emulated/0/MacroDroid/`), before enabling macros that use shared file paths. If a same-name variable already exists with a different type, stop and resolve the conflict manually. Never reset an existing value just to match a default.
 
 ## 2. Import the macros in order
 
@@ -96,8 +96,8 @@ Grant only the permissions required by the macros you enable. Labels and prompts
 |---|---|
 | Battery Monitor | Battery-state access and notification permission if notifications are desired |
 | Network Monitor | Wi-Fi/network state and mobile-data state access as requested by MacroDroid |
-| Security Monitor | Failed-unlock trigger support, location, camera, notifications and file access needed for the photo |
-| Security Escalation | Failed-unlock trigger support, camera and MacroDroid All Files Access for saving/attaching the MP4 |
+| Security Monitor | Failed-unlock trigger support, location, camera, notifications and MacroDroid All Files Access for folder creation/photo storage |
+| Security Escalation | Failed-unlock trigger support, camera and MacroDroid All Files Access for folder creation and MP4 storage/attachment |
 | Backup Manager | MacroDroid All Files Access and writable access to the MacroDroid/Backups destination |
 
 Keep MacroDroid allowed to run in the background if your Android device offers a battery/background restriction setting. Xiaomi/HyperOS devices may require additional background and autostart review; see the [Xiaomi guide](XIAOMI-HYPEROS.md).
@@ -132,12 +132,12 @@ The Security Monitor email attaches a photo and includes device/location informa
 
 Security emails can contain a photo, device name, timestamp, GPS coordinates, Wi-Fi name and public IP address. Keep the recipient private and protect the mailbox with strong authentication.
 
-If an alert does not arrive, check internet access, the SMTP host/port/STARTTLS setting, App Password, recipient, MacroDroid background access and the relevant permissions. Security Monitor and Security Escalation create `MacroDroid/intruders` before saving evidence; if a photo or video is missing, check camera permission, All Files Access and the saved file path.
+If an alert does not arrive, check internet access, the SMTP host/port/STARTTLS setting, App Password, recipient, MacroDroid background access and the relevant permissions. Security Monitor and Security Escalation create an `intruders` folder under `default_path` before saving evidence; if a photo or video is missing, check camera permission, All Files Access and the saved file path.
 
 If a macro imports but does not run, check that it is enabled, its master/security constraints are true, required permissions are granted and the trigger is supported by the installed MacroDroid/Android version. Schema validation alone does not confirm runtime compatibility.
 
 ## 7. Configure Backup Manager
 
-Grant MacroDroid **All Files Access**. Import **07 - Backup Manager** and add its **Backup Manager** Quick Settings tile (Tile 3) to the panel. The macro creates `MacroDroid/Backups` if it is missing. Long-press the tile for a manual backup; automatic backups run every Sunday at 3:00 AM. Confirm that a timestamped, non-empty `.mdr` file appears before relying on the feature. The export includes **all macros on the device**, not just Essentials.
+Grant MacroDroid **All Files Access**. Import **07 - Backup Manager** and add its **Backup Manager** Quick Settings tile (Tile 3) to the panel. The macro creates a `Backups` folder under `default_path`; set `default_path` to the MacroDroid root to use `MacroDroid/Backups`. Long-press the tile for a manual backup; automatic backups run every Sunday at 3:00 AM. Confirm that a timestamped, non-empty `.mdr` file appears before relying on the feature. The export includes **all macros on the device**, not just Essentials.
 
 The current export is unencrypted and may contain sensitive macro settings, including SMTP credentials. Keep the backup in private local storage, protect it with your device's security, and do not upload it to a public repository or share it. Test restore only with care: importing an export can add or change macros and settings.

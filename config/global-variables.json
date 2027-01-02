@@ -123,7 +123,7 @@
       "name": "default_path",
       "type": "String",
       "default": "",
-      "purpose": "User-configured writable base directory used by shared file and backup actions. Configure and verify this path before enabling dependent macros.",
+      "purpose": "User-configured writable base directory used by shared file and backup actions. Set it to the MacroDroid root directory and include a trailing slash before enabling dependent macros.",
       "status": "active"
     },
     {
