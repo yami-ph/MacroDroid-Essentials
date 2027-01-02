@@ -249,6 +249,12 @@ class ConfigTests(unittest.TestCase):
         ]
         self.assertTrue(any("MacroDroid/Backups" in text for text in notifications))
         self.assertFalse(any("Download/MacroDroid/Backups" in text for text in notifications))
+        export_actions = [action for action in actions if action.get("m_fileName")]
+        self.assertEqual(len(export_actions), 1)
+        self.assertEqual(
+            export_actions[0]["m_fileName"],
+            "MacroDroid_Backup_{year}{month_digit}{dayofmonth}-{hour_0}{minute}",
+        )
 
 
 if __name__ == "__main__":
