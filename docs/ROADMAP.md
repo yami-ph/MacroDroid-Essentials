@@ -1,4 +1,13 @@
 # Roadmap
+# Roadmap
+
+## TL;DR — current status
+
+- **Working:** Offline homepage and setup wizard, seven-macro dependency manifest, export validation and hosted CI.
+- **Device-checked:** Shizuku recovery, MacroDroid shell execution, core controller/monitor behavior, Security Escalation video attachment and one scoped global-preservation test.
+- **Still pending:** Safe Security Monitor and Backup Manager device checks, broader global-preservation testing, and a distributable package with safe migration.
+- **Release note:** Passing tests and export validation do not certify device import, permissions or runtime behavior.
+
 
 ## M0 — Repository and web foundation
 - [x] Offline project homepage and responsive styling
