@@ -2,6 +2,14 @@
 
 The current foundation contains seven macros. Five have recorded device behavior checks: Battery Monitor, Network Monitor, both Quick Settings controllers and Security Escalation (including its video attachment). Security Monitor and Backup Manager still need device import/configuration checks.
 
+## TL;DR
+
+- Back up MacroDroid and review the **16 shared globals** (12 active, 4 reserved).
+- Import in this order: **05 Master Controller → 06 Notification Manager → 01 Battery → 02 Network → 03 Security Monitor → 04 Security Escalation → 07 Backup Manager**.
+- Configure security email placeholders and required permissions before enabling security features.
+- Keep Security Monitor disabled during initial inspection; verify Backup Manager creates a non-empty backup.
+- All seven exports pass macro validation, but that does **not** prove successful device import or runtime behavior.
+
 All seven complete `.macro` exports passed the current MacroDroid macro validator, including export structure, feature class types, control-flow balance and declared variable references. Schema validation does not prove device import behavior, permissions or runtime behavior.
 
 ## Recommended installation order
