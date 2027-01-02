@@ -33,7 +33,7 @@ class MacroManifestConsistencyTests(unittest.TestCase):
 
     def test_stale_reader_is_rejected(self):
         data = copy.deepcopy(self.dependencies)
-        data["globalCoverage"][0]["readBy"].append("05-notification-manager")
+        data["globalCoverage"][0]["readBy"].append("06-notification-manager")
         errors = validate_manifests(data, self.globals_manifest)
         self.assertTrue(any("readBy mismatch" in e for e in errors))
 

@@ -55,7 +55,12 @@ const globals=[
  ["g_last_alert_time","Integer","0","reserved"],
  ["g_last_backup_time","Integer","0","reserved"],
  ["g_last_security_event","String",'"" (empty)',"active"],
- ["g_automation_status","String","Normal","reserved"]
+ ["g_automation_status","String","Normal","reserved"],
+ ["g_mobile_data_enabled","Boolean","false","active"],
+ ["g_network_available","Boolean","false","active"],
+ ["public_ip","String","Unavailable","active"],
+ ["default_path","String",'"" (configure before enabling dependent macros)',"active"],
+ ["g_speech_muted","Boolean","false","active"]
 ];
 const integrationTasks=[
  ["email_provider","Choose an email provider and supported sign-in method","Prefer provider-supported OAuth or official sign-in"],

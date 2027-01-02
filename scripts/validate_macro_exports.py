@@ -16,22 +16,20 @@ EXPECTED_TRIGGER_TYPES = {
     "01-battery-monitor": {
         "BatteryLevelTrigger": 1,
         "ExternalPowerTrigger": 2,
+        "BatteryTemperatureTrigger": 3,
     },
     "02-network-monitor": {
+        "WifiConnectionTrigger": 2,
         "NetworkTransportChangeTrigger": 1,
         "BootTrigger": 1,
+        "RegularIntervalTrigger": 1,
     },
-    "03-security-monitor": {
-        "FailedLoginTrigger": 1,
-    },
-    "04-master-automation-controller": {
-        "QuickSettingsTileTrigger": 2,
-    },
-    "05-notification-manager": {
-        "QuickSettingsTileTrigger": 2,
-    },
+    "03-security-monitor": {"FailedLoginTrigger": 1},
+    "04-security-escalation": {"FailedLoginTrigger": 1},
+    "05-master-automation-controller": {"QuickSettingsTileTrigger": 2},
+    "06-notification-manager": {"QuickSettingsTileTrigger": 2},
+    "07-backup-manager": {"TimerTrigger": 1, "QuickSettingsTileTrigger": 1},
 }
-
 
 
 def normalize_macro_name(value):
@@ -51,14 +49,19 @@ def collect_dependencies(node, reads, writes):
     if isinstance(node, dict):
         class_type = node.get("m_classType")
 
-        if class_type == "SetVariableAction":
-            target = variable_name(node.get("m_variable"))
+        if class_type in ("SetVariableAction", "ConnectivityCheckAction"):
+            field = (
+                "variable"
+                if class_type == "ConnectivityCheckAction"
+                else "m_variable"
+            )
+            target = variable_name(node.get(field))
             if target and target.startswith("g_"):
                 writes.add(target)
 
-            # The direct m_variable is the assignment target, not a read.
+            # These fields are output/assignment targets, not reads.
             for key, value in node.items():
-                if key != "m_variable":
+                if key != field:
                     collect_dependencies(value, reads, writes)
             return
 
@@ -194,7 +197,7 @@ def validate_archive(archive_path, manifest_path=MANIFEST):
 
     for normalized_name, expected in expected_by_name.items():
         if normalized_name not in found:
-            errors.append(f"missing export: {expected["name"]}")
+            errors.append(f"missing export: {expected['name']}")
             continue
 
         entry, export = found[normalized_name]
@@ -226,7 +229,8 @@ def main():
             print(f"  - {error}")
         return 1
 
-    print("[SUCCESS] All five macro exports match the dependency manifest.")
+    macro_count = len(json.loads(MANIFEST.read_text(encoding="utf-8"))["macros"])
+    print(f"[SUCCESS] All {macro_count} macro exports match the dependency manifest.")
     return 0
 
 

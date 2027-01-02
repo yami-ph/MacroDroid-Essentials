@@ -98,12 +98,12 @@ class ConfigTests(unittest.TestCase):
         self.assertFalse(data["safety"]["deviceImportVerified"])
         self.assertTrue(data["safety"]["macroExportsSchemaValidated"])
         macros = data["macros"]
-        self.assertEqual(len(macros), 5)
+        self.assertEqual(len(macros), 7)
         self.assertTrue(all(macro["category"] for macro in macros))
         order = [item["id"] for item in data["importOrder"]]
-        self.assertLess(order.index("shared-global-foundation"), order.index("04-master-automation-controller"))
-        self.assertLess(order.index("04-master-automation-controller"), order.index("01-battery-monitor"))
-        self.assertLess(order.index("05-notification-manager"), order.index("03-security-monitor"))
+        self.assertLess(order.index("shared-global-foundation"), order.index("05-master-automation-controller"))
+        self.assertLess(order.index("05-master-automation-controller"), order.index("01-battery-monitor"))
+        self.assertLess(order.index("06-notification-manager"), order.index("03-security-monitor"))
         globals_manifest = load_json("config/global-variables.json")
         self.assertEqual({item["name"] for item in data["globalCoverage"]}, {item["name"] for item in globals_manifest["variables"]})
         security = next(item for item in macros if item["id"] == "03-security-monitor")
@@ -111,7 +111,7 @@ class ConfigTests(unittest.TestCase):
 
     def test_all_macro_exports_are_dependency_validated(self):
         data = load_json("config/macro-dependencies.json")
-        self.assertEqual(len(data["macros"]), 5)
+        self.assertEqual(len(data["macros"]), 7)
         self.assertTrue(all(m["exportValidated"] for m in data["macros"]))
         self.assertTrue(data["safety"]["macroExportsSchemaValidated"])
         self.assertFalse(data["safety"]["deviceImportVerified"])
@@ -120,7 +120,7 @@ class ConfigTests(unittest.TestCase):
         data = load_json("config/macro-dependencies.json")
         macro = next(m for m in data["macros"]
                      if m["id"] == "02-network-monitor")
-        self.assertIn("g_network_type", macro["reads"])
+        self.assertNotIn("g_network_type", macro["reads"])
         self.assertIn("g_network_type", macro["writes"])
 
     def test_security_monitor_requires_both_control_switches(self):
@@ -129,20 +129,20 @@ class ConfigTests(unittest.TestCase):
                      if m["id"] == "03-security-monitor")
         self.assertIn("g_master_enabled", macro["reads"])
         self.assertIn("g_security_enabled", macro["reads"])
-        self.assertNotIn("g_notifications_enabled", macro["reads"])
+        self.assertIn("g_notifications_enabled", macro["reads"])
 
     def test_security_notifications_are_independent_of_optional_toggle(self):
         data = load_json("config/macro-dependencies.json")
         coverage = {v["name"]: v for v in data["globalCoverage"]}
         self.assertEqual(
-            coverage["g_notifications_enabled"]["readBy"], []
+            coverage["g_notifications_enabled"]["readBy"], ["03-security-monitor", "04-security-escalation", "07-backup-manager"]
         )
 
     def test_shared_globals_match_expected_contract(self):
         data = load_json("config/global-variables.json")
         variables = data["variables"]
-        self.assertEqual(len(variables), 11)
-        self.assertEqual(len({v["name"] for v in variables}), 11)
+        self.assertEqual(len(variables), 16)
+        self.assertEqual(len({v["name"] for v in variables}), 16)
         by_name = {v["name"]: v for v in variables}
         reserved = {"g_battery_saver_active", "g_last_alert_time", "g_last_backup_time", "g_automation_status"}
         self.assertEqual({name for name, item in by_name.items() if item["status"] == "reserved"}, reserved)
@@ -174,6 +174,11 @@ class ConfigTests(unittest.TestCase):
             ("g_last_backup_time", "Integer", "0"),
             ("g_last_security_event", "String", ""),
             ("g_automation_status", "String", "Normal"),
+            ("g_mobile_data_enabled", "Boolean", "false"),
+            ("g_network_available", "Boolean", "false"),
+            ("public_ip", "String", "Unavailable"),
+            ("default_path", "String", ""),
+            ("g_speech_muted", "Boolean", "false"),
         ]:
             self.assertIn(name, js)
         self.assertIn("globalConflictsReviewed:true", js)

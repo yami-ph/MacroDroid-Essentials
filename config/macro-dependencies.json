@@ -22,7 +22,7 @@
       "order": 1,
       "id": "shared-global-foundation",
       "kind": "manual-global-review",
-      "description": "Review the 14-variable shared contract. Create only missing active variables; resolve same-name type conflicts manually and preserve existing values."
+      "description": "Review the 16-variable shared contract (12 active, 4 reserved). Create only missing active variables; resolve same-name type conflicts manually and preserve existing values. Configure default_path before enabling path-dependent macros."
     },
     {
       "order": 2,
@@ -82,8 +82,8 @@
       "verifiedOnDevice": true,
       "exportValidated": true,
       "reads": [
-        "g_master_enabled",
-        "g_charging"
+        "g_charging",
+        "g_master_enabled"
       ],
       "writes": [
         "g_charging"
@@ -107,10 +107,10 @@
         "g_master_enabled"
       ],
       "writes": [
-        "g_network_type",
-        "g_wifi_connected",
         "g_mobile_data_enabled",
-        "g_network_available"
+        "g_network_available",
+        "g_network_type",
+        "g_wifi_connected"
       ],
       "triggers": [
         "Wi-Fi connected/disconnected",
@@ -130,12 +130,11 @@
       "exportValidated": true,
       "reads": [
         "g_master_enabled",
-        "g_security_enabled",
-        "g_notifications_enabled"
+        "g_notifications_enabled",
+        "g_security_enabled"
       ],
       "writes": [
-        "g_last_security_event",
-        "public_ip"
+        "g_last_security_event"
       ],
       "triggers": [
         "One failed device unlock attempt within the configured five-minute window"
@@ -155,8 +154,8 @@
       "exportValidated": true,
       "reads": [
         "g_master_enabled",
-        "g_security_enabled",
-        "g_notifications_enabled"
+        "g_notifications_enabled",
+        "g_security_enabled"
       ],
       "writes": [],
       "triggers": [
@@ -172,7 +171,7 @@
     {
       "id": "05-master-automation-controller",
       "name": "05 - Master Automation Controller",
-      "category": "System",
+      "category": "Quick Setting Tiles",
       "verifiedOnDevice": true,
       "exportValidated": true,
       "reads": [],
@@ -186,7 +185,7 @@
     {
       "id": "06-notification-manager",
       "name": "06 - Notification Manager",
-      "category": "System",
+      "category": "Notifications",
       "verifiedOnDevice": true,
       "exportValidated": true,
       "reads": [],
@@ -200,10 +199,12 @@
     {
       "id": "07-backup-manager",
       "name": "07 - Backup Manager",
-      "category": "System",
+      "category": "Security",
       "verifiedOnDevice": false,
       "exportValidated": true,
-      "reads": [],
+      "reads": [
+        "g_notifications_enabled"
+      ],
       "writes": [],
       "triggers": [
         "Every Sunday at 3:00 AM",
@@ -247,13 +248,14 @@
       "currentStatus": "active",
       "readBy": [
         "03-security-monitor",
-        "04-security-escalation"
+        "04-security-escalation",
+        "07-backup-manager"
       ],
       "writtenBy": [
         "06-notification-manager"
       ],
       "notes": [
-        "Controls optional security notifications; security email delivery is independent."
+        "Read by Security Monitor, Security Escalation and Backup Manager; written by Notification Manager. The security email remains separate from optional on-device notifications."
       ]
     },
     {
@@ -286,22 +288,9 @@
       "readBy": [],
       "writtenBy": [
         "02-network-monitor"
-      ]
-    },
-    {
-      "name": "g_mobile_data_enabled",
-      "currentStatus": "active",
-      "readBy": [],
-      "writtenBy": [
-        "02-network-monitor"
-      ]
-    },
-    {
-      "name": "g_network_available",
-      "currentStatus": "active",
-      "readBy": [],
-      "writtenBy": [
-        "02-network-monitor"
+      ],
+      "notes": [
+        "Directly written by Network Monitor; also written by the auxiliary Network Transport Tracker and populated through AB-04."
       ]
     },
     {
@@ -328,19 +317,6 @@
       ]
     },
     {
-      "name": "public_ip",
-      "currentStatus": "active",
-      "readBy": [
-        "03-security-monitor"
-      ],
-      "writtenBy": [
-        "03-security-monitor"
-      ],
-      "notes": [
-        "Public IP string used in the security alert; not a credential."
-      ]
-    },
-    {
       "name": "g_automation_status",
       "currentStatus": "reserved",
       "readBy": [],
@@ -348,6 +324,43 @@
       "notes": [
         "Retained for compatibility; not part of the active six-macro contract."
       ]
+    },
+    {
+      "name": "g_mobile_data_enabled",
+      "currentStatus": "active",
+      "readBy": [],
+      "writtenBy": [
+        "02-network-monitor"
+      ]
+    },
+    {
+      "name": "g_network_available",
+      "currentStatus": "active",
+      "readBy": [],
+      "writtenBy": [
+        "02-network-monitor"
+      ]
+    },
+    {
+      "name": "public_ip",
+      "currentStatus": "active",
+      "readBy": [],
+      "writtenBy": [],
+      "notes": [
+        "Produced by AB-02 Collect Public Network Information and mapped to a Security Monitor local variable; not a direct macro global read/write."
+      ]
+    },
+    {
+      "name": "default_path",
+      "currentStatus": "active",
+      "readBy": [],
+      "writtenBy": []
+    },
+    {
+      "name": "g_speech_muted",
+      "currentStatus": "active",
+      "readBy": [],
+      "writtenBy": []
     }
   ],
   "releaseBlockers": [
@@ -370,5 +383,66 @@
     },
     "result": "passed",
     "scope": "The existing disposable Integer global remained present with the same value after this Add import. This does not verify Clear Existing and Import All, other variable types, other MacroDroid versions or every import path."
-  }
+  },
+  "actionBlockCoverage": [
+    {
+      "id": "AB-01",
+      "name": "Ensure MacroDroid Subfolder",
+      "globals": [
+        "default_path"
+      ],
+      "usedBy": [
+        "03-security-monitor",
+        "04-security-escalation"
+      ],
+      "notes": "Uses the configured default_path for security-event file paths."
+    },
+    {
+      "id": "AB-02",
+      "name": "Collect Public Network Information",
+      "globals": [
+        "public_ip"
+      ],
+      "usedBy": [
+        "03-security-monitor"
+      ],
+      "notes": "HTTP response populates the Action Block output; Security Monitor maps the output to a local variable."
+    },
+    {
+      "id": "AB-04",
+      "name": "Collect Network States",
+      "globals": [
+        "g_network_type"
+      ],
+      "usedBy": [
+        "02-network-monitor"
+      ],
+      "notes": "Collects/returns network transport state."
+    },
+    {
+      "id": "AB-06",
+      "name": "Deliver Alert",
+      "globals": [
+        "g_speech_muted"
+      ],
+      "usedBy": [
+        "01-battery-monitor"
+      ],
+      "notes": "Reads g_speech_muted through an Action Block constraint; Battery Monitor invokes this block multiple times."
+    }
+  ],
+  "auxiliaryCoverage": [
+    {
+      "name": "g_network_type",
+      "writtenBy": [
+        "Network Transport Tracker"
+      ]
+    },
+    {
+      "name": "g_speech_muted",
+      "writtenBy": [
+        "Speech Mute - Quick Settings Toggle"
+      ]
+    }
+  ]
 }
