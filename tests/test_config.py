@@ -195,32 +195,19 @@ class ConfigTests(unittest.TestCase):
         manifest = load_json("config/global-variables.json")
         expected = {item["name"]: item for item in manifest["variables"]}
         type_codes = {"Boolean": 0, "Integer": 1, "String": 2, "Decimal": 3, "Dictionary": 4}
-        value_fields = {
-            "Boolean": "m_booleanValue",
-            "Integer": "m_intValue",
-            "String": "m_stringValue",
-            "Decimal": "m_decimalValue",
-        }
-        export_paths = sorted((ROOT / "macros/exports").glob("*.macro"))
-        self.assertEqual(len(export_paths), 7)
-
-        for export_path in export_paths:
-            export = json.loads(export_path.read_text(encoding="utf-8"))
+        value_fields = {"Boolean": "m_booleanValue", "Integer": "m_intValue", "String": "m_stringValue", "Decimal": "m_decimalValue"}
+        paths = sorted((ROOT / "macros/exports").glob("*.macro"))
+        paths += sorted((ROOT / "action-blocks/exports").glob("*.ablock"))
+        self.assertEqual(len(paths), 13)
+        for path in paths:
+            export = json.loads(path.read_text(encoding="utf-8"))
             for variable in export.get("globalVariables", []):
                 name = variable.get("m_name")
-                self.assertIn(name, expected, f"{export_path.name}: undeclared global {name}")
+                self.assertIn(name, expected, f"{path.name}: undeclared global {name}")
                 contract = expected[name]
-                self.assertEqual(
-                    variable.get("m_type"),
-                    type_codes[contract["type"]],
-                    f"{export_path.name}: type mismatch for {name}",
-                )
+                self.assertEqual(variable.get("m_type"), type_codes[contract["type"]])
                 if contract["type"] in value_fields:
-                    self.assertEqual(
-                        variable.get(value_fields[contract["type"]]),
-                        contract["default"],
-                        f"{export_path.name}: exported snapshot for {name} differs from its safe default",
-                    )
+                    self.assertEqual(variable.get(value_fields[contract["type"]]), contract["default"], f"{path.name}: {name}")
 
     def test_security_exports_keep_email_addresses_as_placeholders(self):
         for relative in (
@@ -238,24 +225,71 @@ class ConfigTests(unittest.TestCase):
             self.assertEqual(email_actions[0].get("m_emailAddress"), "[RECIPIENT_EMAIL]")
 
     def test_backup_manager_notification_matches_export_destination(self):
-        export = json.loads(
-            (ROOT / "macros/exports/07_-_Backup_Manager.macro").read_text(encoding="utf-8")
-        )
+        export = json.loads((ROOT / "macros/exports/07_-_Backup_Manager.macro").read_text(encoding="utf-8"))
         actions = export["macro"]["m_actionList"]
-        notifications = [
-            action.get("m_notificationText", "")
-            for action in actions
-            if action.get("m_notificationText")
-        ]
-        self.assertTrue(any("MacroDroid/Backups" in text for text in notifications))
-        self.assertFalse(any("Download/MacroDroid/Backups" in text for text in notifications))
-        export_actions = [action for action in actions if action.get("m_fileName")]
-        self.assertEqual(len(export_actions), 1)
-        self.assertEqual(
-            export_actions[0]["m_fileName"],
-            "MacroDroid_Backup_{year}{month_digit}{dayofmonth}-{hour_0}{minute}",
-        )
+        exports = [a for a in actions if a.get("m_classType") == "ExportMacrosAction"]
+        self.assertEqual(len(exports), 1)
+        self.assertEqual(exports[0].get("m_fileName"), "MacroDroid_Backup_{year}{month_digit}{dayofmonth}-{hour_0}{minute}")
+        notifications = [a.get("m_notificationText", "") for a in actions]
+        self.assertTrue(any("Backups" in value for value in notifications))
+        self.assertFalse(any("Download" in value for value in notifications))
 
+    def test_action_block_exports_match_embedded_macro_dependencies(self):
+        block_paths = sorted((ROOT / "action-blocks/exports").glob("*.ablock"))
+        self.assertEqual(len(block_paths), 6)
+        standalone = {}
+        for path in block_paths:
+            block = json.loads(path.read_text(encoding="utf-8"))["macro"]
+            guid = str(block["m_GUID"])
+            self.assertNotIn(guid, standalone)
+            standalone[guid] = block["m_name"]
+        dependencies = load_json("config/macro-dependencies.json")
+        self.assertEqual(len(dependencies["actionBlockCoverage"]), 6)
+        self.assertEqual({item["name"] for item in dependencies["actionBlockCoverage"]}, set(standalone.values()))
+        for path in (ROOT / "macros/exports").glob("*.macro"):
+            macro = json.loads(path.read_text(encoding="utf-8"))["macro"]
+            embedded = {str(block["m_GUID"]): block for block in macro.get("exportedActionBlocks", [])}
+            for action in macro.get("m_actionList", []):
+                if action.get("m_classType") == "ActionBlockAction":
+                    guid = str(action["actionBlockId"])
+                    self.assertIn(guid, embedded, path.name)
+                    self.assertIn(guid, standalone, path.name)
+                    self.assertEqual(embedded[guid]["m_name"], action["actionBlockName"])
+
+    def test_exported_local_variable_snapshots_are_neutral(self):
+        paths = list((ROOT / "macros/exports").glob("*.macro")) + list((ROOT / "action-blocks/exports").glob("*.ablock"))
+        fields = {0: ("m_booleanValue", False), 1: ("m_intValue", 0), 2: ("m_stringValue", ""), 3: ("m_decimalValue", 0)}
+        def inspect(node, source):
+            if isinstance(node, dict):
+                values = node.get("localVariables")
+                if isinstance(values, list):
+                    for variable in values:
+                        if variable.get("m_name") == "folder_name":
+                            self.assertEqual(variable.get("m_stringValue"), "Backups", source)
+                        elif variable.get("m_type") in fields:
+                            field, expected = fields[variable["m_type"]]
+                            self.assertEqual(variable.get(field), expected, f"{source}: {variable.get('m_name')}")
+                        elif variable.get("m_type") == 4:
+                            self.assertEqual(variable.get("dictionary", {}).get("entries", []), [], source)
+                for value in node.values():
+                    inspect(value, source)
+            elif isinstance(node, list):
+                for value in node:
+                    inspect(value, source)
+        for path in paths:
+            inspect(json.loads(path.read_text(encoding="utf-8")), path.name)
+
+    def test_public_exports_contain_no_personal_email_or_ipv4_values(self):
+        paths = list((ROOT / "macros/exports").glob("*.macro")) + list((ROOT / "action-blocks/exports").glob("*.ablock"))
+        for path in paths:
+            content = path.read_text(encoding="utf-8")
+            self.assertNotRegex(content, r"[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}", path.name)
+            self.assertNotRegex(content, r"(?<!\d)(?:\d{1,3}\.){3}\d{1,3}(?!\d)", path.name)
+
+    def test_security_and_backup_macros_are_disabled_by_default(self):
+        for filename in ("03_-_Security_Monitor.macro", "04_-_Security_Escalation.macro", "07_-_Backup_Manager.macro"):
+            export = json.loads((ROOT / "macros/exports" / filename).read_text(encoding="utf-8"))
+            self.assertFalse(export["macro"]["m_enabled"], filename)
 
 if __name__ == "__main__":
     unittest.main()

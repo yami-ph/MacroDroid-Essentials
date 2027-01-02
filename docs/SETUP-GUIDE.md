@@ -7,7 +7,7 @@ This guide walks through the seven MacroDroid Essentials macros on MacroDroid ve
 1. Back up your existing MacroDroid configuration.
 2. Review the 16 shared globals (12 active, 4 reserved); preserve existing values and resolve type conflicts before importing.
 3. Import the seven macros in the order below, starting with the two controllers.
-4. Configure permissions, `default_path` and security email placeholders before enabling the relevant features.
+4. Review the six reusable Action Blocks and configure permissions, `default_path` and security email placeholders before enabling the relevant features.
 5. Verify each feature safely. Keep Security Monitor disabled during its initial review, and confirm Backup Manager creates a non-empty `.mdr` file.
 
 This is a manual setup guide; the repository does not configure your device automatically.
@@ -17,11 +17,25 @@ Pro is not a project-wide requirement. Individual MacroDroid features may have s
 ## Before you begin
 
 - Install MacroDroid v6 or newer and open it once.
-- Download or open the seven `.macro` files from [macros/exports](../macros/exports/).
+- Download or open the seven `.macro` files from [macros/exports](../macros/exports/) and the six standalone `.ablock` files from [action-blocks/exports](../action-blocks/exports/).
 - Back up your existing MacroDroid configuration.
 - Review [the shared global-variable manifest](../config/global-variables.json) and [the dependency map](../config/macro-dependencies.json).
 - Decide which security email address should receive alerts. Keep your SMTP App Password private.
 
+## Action Block exports
+
+Six reusable Action Blocks are included. Five are called by the seven core macros; AB-03 is a standalone device-information utility.
+
+| Action Block | Used by |
+|---|---|
+| AB-01 — Ensure MacroDroid Subfolder | Security Monitor, Security Escalation, Backup Manager |
+| AB-02 — Collect Public Network Information | Security Monitor |
+| AB-03 — Collect Local Device Information | Standalone reusable utility |
+| AB-04 — Collect Network States | Network Monitor |
+| AB-05 — Collect Device Location | Security Monitor |
+| AB-06 — Deliver Alert | Battery Monitor |
+
+The macro exports contain embedded definitions for the Action Blocks they call. Standalone `.ablock` copies are provided under [action-blocks/exports](../action-blocks/exports/) for reuse and separate import. Verify import/linkage on the target device before relying on the collection; avoid creating duplicate Action Blocks with the same names.
 ## 1. Review shared global variables
 
 The collection defines 16 shared globals: 12 active and 4 reserved. Before importing, compare the names and types in the manifest with the variables already present in MacroDroid.

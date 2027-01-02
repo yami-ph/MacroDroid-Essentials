@@ -43,6 +43,8 @@
 
 ## M3 — Macro suite integration
 - [x] Draft import-order/dependency manifest aligned with the current seven-macro collection
+- [x] Add six reusable Action Block exports and embedded macro dependencies
+- [ ] Verify standalone and embedded Action Block import/linkage on the target device
 - [x] Custom dependency validation for exported macro JSON
 - [x] Validate all seven complete macro exports with the current MacroDroid macro validator
 - [ ] Verify Security Monitor import/configuration safely on-device
@@ -64,7 +66,7 @@
 
 The homepage and browser wizard are usable as an offline guide. The wizard builds checklists and exports a local profile; it does not configure Android or MacroDroid automatically. The macro dependency map is documentation and validation metadata, not a verified import archive.
 
-The current macro dependency manifest and export validator cover seven complete macro exports. All seven exports pass the current schema/structure and dependency checks, and the regression suite and hosted CI pass. These checks do not certify device import, permissions or runtime behavior.
+The current macro dependency manifest and export validator cover seven complete macro exports and six reusable Action Blocks. All seven macro exports pass the current schema/structure and dependency checks. Standalone Action Block exports and embedded links are regression-tested; target-device import/linkage remains pending. These checks do not certify device import, permissions or runtime behavior.
 
 Shizuku's wireless-debugging startup, post-reboot recovery and MacroDroid shell execution have been exercised on one Xiaomi/Redmi Android 16 device. A disposable Integer global was also confirmed to retain its value through one ZIP Add import. These are scoped target-device checks, not broad compatibility certification.
 

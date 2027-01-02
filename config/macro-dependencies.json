@@ -387,48 +387,77 @@
   "actionBlockCoverage": [
     {
       "id": "AB-01",
-      "name": "Ensure MacroDroid Subfolder",
+      "name": "AB-01 - Ensure MacroDroid Subfolder",
+      "file": "action-blocks/exports/AB-01_-_Ensure_MacroDroid_Subfolder.ablock",
+      "guid": "-7913611745499803804",
       "globals": [
         "default_path"
       ],
       "usedBy": [
         "03-security-monitor",
-        "04-security-escalation"
+        "04-security-escalation",
+        "07-backup-manager"
       ],
-      "notes": "Uses the configured default_path for security-event file paths."
+      "notes": "Creates the requested subfolder beneath default_path; used for security evidence and backups."
     },
     {
       "id": "AB-02",
-      "name": "Collect Public Network Information",
+      "name": "AB-02 - Collect Public Network Information",
+      "file": "action-blocks/exports/AB-02_-_Collect_Public_Network_Information.ablock",
+      "guid": "-7635449915020146970",
       "globals": [
         "public_ip"
       ],
       "usedBy": [
         "03-security-monitor"
       ],
-      "notes": "HTTP response populates the Action Block output; Security Monitor maps the output to a local variable."
+      "notes": "Returns public IP, IP-derived city/country and country flag; IP-derived location is approximate, not GPS."
+    },
+    {
+      "id": "AB-03",
+      "name": "AB-03 - Collect Local Device Information",
+      "file": "action-blocks/exports/AB-03_-_Collect_Local_Device_Information.ablock",
+      "guid": "-9029446831562460000",
+      "globals": [],
+      "usedBy": [],
+      "notes": "Reusable standalone device-information collector; not currently called by the seven core macros."
     },
     {
       "id": "AB-04",
-      "name": "Collect Network States",
+      "name": "AB-04 - Collect Network States",
+      "file": "action-blocks/exports/AB-04_-_Collect_Network_States.ablock",
+      "guid": "112233445566771",
       "globals": [
         "g_network_type"
       ],
       "usedBy": [
         "02-network-monitor"
       ],
-      "notes": "Collects/returns network transport state."
+      "notes": "Collects Wi-Fi, mobile-data and reachability state and returns the current transport label."
+    },
+    {
+      "id": "AB-05",
+      "name": "AB-05 - Collect Device Location",
+      "file": "action-blocks/exports/AB-05_-_Collect_Device_Location.ablock",
+      "guid": "-5765301244269266000",
+      "globals": [],
+      "usedBy": [
+        "03-security-monitor"
+      ],
+      "notes": "Returns fresh GPS coordinates, accuracy, timestamp and a Google Maps link."
     },
     {
       "id": "AB-06",
-      "name": "Deliver Alert",
+      "name": "AB-06 - Deliver Alert",
+      "file": "action-blocks/exports/AB-06_-_Deliver_Alert.ablock",
+      "guid": "-5269908515752613545",
       "globals": [
         "g_speech_muted"
       ],
       "usedBy": [
         "01-battery-monitor"
       ],
-      "notes": "Reads g_speech_muted through an Action Block constraint; Battery Monitor invokes this block multiple times."
+      "notes": "Speaks alerts when permitted and falls back to a notification during calls."
     }
   ],
   "auxiliaryCoverage": [

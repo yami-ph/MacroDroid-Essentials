@@ -4,10 +4,10 @@ A portable, offline-first setup toolkit for preparing and deploying MacroDroid c
 
 ## TL;DR
 
-MacroDroid Essentials is a seven-macro Android automation collection for battery and network monitoring, security alerts, notifications, master controls and backups.
+MacroDroid Essentials is a seven-macro Android automation collection for battery and network monitoring, security alerts, notifications, master controls and backups. It also includes six reusable Action Blocks.
 
 - **Requires:** MacroDroid 6+; Pro is not a project-wide requirement.
-- **Setup:** Review shared globals, then import the macros in the documented order.
+- **Setup:** Review shared globals and Action Blocks, then import the macros in the documented order.
 - **Permissions:** Grant only the access needed by the features you enable; configure security email separately.
 - **Status:** All seven exports pass macro validation, but Security Monitor and Backup Manager still need target-device checks. Export validation does not guarantee runtime behavior.
 
@@ -30,6 +30,7 @@ Open [the project homepage](index.html) or [START-HERE.html](START-HERE.html), t
 - Local checklists for MacroDroid settings, shared globals, integrations and migration inventory.
 - Privacy-conscious JSON setup-profile export.
 - Seven-macro dependency map and documented manual import order.
+- Six reusable Action Block exports, including the five used by the core macros.
 - Offline validation tests and GitHub Actions CI.
 
 The wizard records setup progress; it does not apply settings or create variables on the device.
@@ -43,7 +44,8 @@ The wizard records setup progress; it does not apply settings or create variable
 - [Gmail SMTP and security-alert email guide](docs/EMAIL-SETUP.md) — reusable failed-login HTML template, Gmail App Password setup, plus-addressing, public-IP lookup and tested STARTTLS configuration.
 - [Android capability matrix](config/android-capabilities.json) and [compatibility guide](docs/ANDROID-COMPATIBILITY.md) — API-level permission and background behavior.
 - [Device inventory schema](config/device-inventory.schema.json) and [inventory guide](docs/INVENTORY.md) — privacy-minimized, read-only migration planning.
-- [Macro dependency manifest](config/macro-dependencies.json) and [import-order guide](docs/MACRO-IMPORT-ORDER.md) — seven-macro ordering, dependency checks and release blockers.
+- [Macro dependency manifest](config/macro-dependencies.json) and [import-order guide](docs/MACRO-IMPORT-ORDER.md) — seven-macro ordering, six Action Blocks, dependency checks and release blockers.
+- [Standalone Action Block exports](action-blocks/exports/) — six reusable blocks; the macro exports also carry embedded copies of the blocks they call.
 - [Shizuku guide](docs/SHIZUKU.md) and [Xiaomi HyperOS/MIUI notes](docs/XIAOMI-HYPEROS.md) — setup, reboot and manufacturer-specific checks.
 - [Target-device verification record](docs/DEVICE-VERIFICATION.md) — observed Shizuku startup, reboot recovery and MacroDroid execution results.
 
@@ -62,6 +64,7 @@ The wizard records setup progress; it does not apply settings or create variable
 - `index.html`, `site.css` — project homepage.
 - `wizard/` — browser-based setup experience.
 - `config/` — capability, application setup and global-variable manifests.
+- `macros/exports/` and `action-blocks/exports/` — seven macros and six reusable Action Blocks.
 - `scripts/` — read-only diagnostics and local checkpoint.
 - `docs/` — installation, security, recovery, CI and setup guidance.
 - `tests/` — offline validation.
@@ -92,7 +95,7 @@ See [docs/CI.md](docs/CI.md) for automated checks and [docs/TERMUX-CHECKPOINT.md
 
 ## Compatibility
 
-Recommended baseline: MacroDroid version 6 and newer. Pro is not a project-wide requirement; license-dependent features will be identified individually. All seven current macro exports have passed MacroDroid macro validation; device import behavior and Android permission compatibility still require target-device verification.
+Recommended baseline: MacroDroid version 6 and newer. Pro is not a project-wide requirement; license-dependent features will be identified individually. All seven current macro exports pass MacroDroid macro validation. Six standalone Action Block exports are included, and the macro exports contain embedded definitions for the blocks they call. Device import/linkage and Android permission compatibility still require target-device verification.
 
 ## Project status
 

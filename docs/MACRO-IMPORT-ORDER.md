@@ -27,6 +27,20 @@ All seven complete `.macro` exports passed the current MacroDroid macro validato
 
 The two controllers are installed first so the user can control the master and optional-notification switches before enabling the monitors. Security Escalation is installed after Security Monitor because it is the second stage of the security workflow.
 
+## Reusable Action Block dependencies
+
+The seven macro exports embed the Action Blocks they call. Six standalone `.ablock` exports are also included under [action-blocks/exports](../action-blocks/exports/).
+
+| Action Block | Used by | Purpose |
+|---|---|---|
+| AB-01 — Ensure MacroDroid Subfolder | 03, 04, 07 | Creates a requested subfolder under `default_path`. |
+| AB-02 — Collect Public Network Information | 03 | Returns public IP and IP-derived city, country and flag. |
+| AB-03 — Collect Local Device Information | Optional standalone utility | Returns local device details; not called by the current seven macros. |
+| AB-04 — Collect Network States | 02 | Collects Wi-Fi, mobile-data and internet-reachability state. |
+| AB-05 — Collect Device Location | 03 | Returns fresh GPS coordinates, accuracy, timestamp and map link. |
+| AB-06 — Deliver Alert | 01 | Speaks alerts or displays a notification according to call and speech-mute state. |
+
+Standalone Action Block import and embedded dependency linkage still require target-device verification. Do not import duplicate copies if the corresponding Action Blocks are already present.
 ## Current macro dependency map
 
 | Macro | Category | Shared globals read | Shared globals written | Device status |
