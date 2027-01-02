@@ -26,52 +26,52 @@
     },
     {
       "order": 2,
-      "id": "05-master-automation-controller",
-      "macro": "05 - Master Automation Controller",
-      "file": "macros/exports/05_-_Master_Automation_Controller.macro",
-      "description": "Install the master Quick Settings controller before enabling dependent automations."
-    },
-    {
-      "order": 3,
-      "id": "06-notification-manager",
-      "macro": "06 - Notification Manager",
-      "file": "macros/exports/06_-_Notification_Manager.macro",
-      "description": "Install the optional-notification Quick Settings controller."
-    },
-    {
-      "order": 4,
       "id": "01-battery-monitor",
       "macro": "01 - Battery Monitor",
       "file": "macros/exports/01_-_Battery_Monitor.macro",
-      "description": "Install after the shared globals and master controller."
+      "description": "First macro in numeric filename order; uses the shared globals and embedded AB-06 definition."
     },
     {
-      "order": 5,
+      "order": 3,
       "id": "02-network-monitor",
       "macro": "02 - Network Monitor",
       "file": "macros/exports/02_-_Network_Monitor.macro",
-      "description": "Install after the shared globals and master controller."
+      "description": "Second macro in numeric filename order; uses the shared globals and embedded AB-04 definition."
     },
     {
-      "order": 6,
+      "order": 4,
       "id": "03-security-monitor",
       "macro": "03 - Security Monitor",
       "file": "macros/exports/03_-_Security_Monitor.macro",
-      "description": "Configure location, camera, email and file access before enabling; do not test by intentionally failing device unlocks."
+      "description": "Keep disabled while reviewing location, camera, file and email settings; embeds the Action Blocks it calls."
     },
     {
-      "order": 7,
+      "order": 5,
       "id": "04-security-escalation",
       "macro": "04 - Security Escalation",
       "file": "macros/exports/04_-_Security_Escalation.macro",
-      "description": "Install after Security Monitor; configure the same trusted SMTP sender/recipient and verify video storage and attachment permissions."
+      "description": "Install after Security Monitor as the second stage of the security workflow; keep disabled during configuration review."
+    },
+    {
+      "order": 6,
+      "id": "05-master-automation-controller",
+      "macro": "05 - Master Automation Controller",
+      "file": "macros/exports/05_-_Master_Automation_Controller.macro",
+      "description": "Install in numeric order and add its Quick Settings tile before enabling dependent automations."
+    },
+    {
+      "order": 7,
+      "id": "06-notification-manager",
+      "macro": "06 - Notification Manager",
+      "file": "macros/exports/06_-_Notification_Manager.macro",
+      "description": "Install in numeric order and add its optional-notification Quick Settings tile."
     },
     {
       "order": 8,
       "id": "07-backup-manager",
       "macro": "07 - Backup Manager",
       "file": "macros/exports/07_-_Backup_Manager.macro",
-      "description": "Install after creating MacroDroid/Backups and reviewing All Files Access; exports all device macros, not only Essentials."
+      "description": "Install after setting default_path to the MacroDroid root with a trailing slash and reviewing All Files Access; exports all device macros, not only Essentials."
     }
   ],
   "macros": [
