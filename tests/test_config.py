@@ -191,5 +191,64 @@ class ConfigTests(unittest.TestCase):
         self.assertIn('recommendedMacroDroid:"6+"', js)
         self.assertIn("version 6 or newer", js)
 
+    def test_exported_global_snapshots_match_manifest_defaults(self):
+        manifest = load_json("config/global-variables.json")
+        dependencies = load_json("config/macro-dependencies.json")
+        expected = {item["name"]: item for item in manifest["variables"]}
+        type_codes = {"Boolean": 0, "Integer": 1, "String": 2, "Decimal": 3, "Dictionary": 4}
+        value_fields = {
+            "Boolean": "m_booleanValue",
+            "Integer": "m_intValue",
+            "String": "m_stringValue",
+            "Decimal": "m_decimalValue",
+        }
+
+        for macro in dependencies["macros"]:
+            export = json.loads((ROOT / macro["file"]).read_text(encoding="utf-8"))
+            for variable in export.get("globalVariables", []):
+                name = variable.get("m_name")
+                self.assertIn(name, expected, f"{macro['name']}: undeclared global {name}")
+                contract = expected[name]
+                self.assertEqual(
+                    variable.get("variableType"),
+                    type_codes[contract["type"]],
+                    f"{macro['name']}: type mismatch for {name}",
+                )
+                if contract["type"] in value_fields:
+                    self.assertEqual(
+                        variable.get(value_fields[contract["type"]]),
+                        contract["default"],
+                        f"{macro['name']}: exported snapshot for {name} differs from its safe default",
+                    )
+
+    def test_security_exports_keep_email_addresses_as_placeholders(self):
+        for relative in (
+            "macros/exports/03_-_Security_Monitor.macro",
+            "macros/exports/04_-_Security_Escalation.macro",
+        ):
+            export = json.loads((ROOT / relative).read_text(encoding="utf-8"))
+            actions = export["macro"]["m_actionList"]
+            email_actions = [
+                action for action in actions
+                if "m_emailAddress" in action or "m_fromEmailAddress" in action
+            ]
+            self.assertEqual(len(email_actions), 1, relative)
+            self.assertEqual(email_actions[0].get("m_fromEmailAddress"), "[SENDER_EMAIL]")
+            self.assertEqual(email_actions[0].get("m_emailAddress"), "[RECIPIENT_EMAIL]")
+
+    def test_backup_manager_notification_matches_export_destination(self):
+        export = json.loads(
+            (ROOT / "macros/exports/07_-_Backup_Manager.macro").read_text(encoding="utf-8")
+        )
+        actions = export["macro"]["m_actionList"]
+        notifications = [
+            action.get("m_notificationText", "")
+            for action in actions
+            if action.get("m_notificationText")
+        ]
+        self.assertTrue(any("MacroDroid/Backups" in text for text in notifications))
+        self.assertFalse(any("Download/MacroDroid/Backups" in text for text in notifications))
+
+
 if __name__ == "__main__":
     unittest.main()
