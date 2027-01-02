@@ -1,38 +1,37 @@
 # Macro collection dependency and import order
 
-The current foundation contains seven macros. Five have recorded device behavior checks: Battery Monitor, Network Monitor, both Quick Settings controllers and Security Escalation (including its video attachment). Security Monitor and Backup Manager still need device import/configuration checks.
+The collection contains seven macros and six reusable Action Blocks. Import order follows the numeric macro filenames so that the guide, package contents and file names are easy to follow.
 
 ## TL;DR
 
 - Back up MacroDroid and review the **16 shared globals** (12 active, 4 reserved).
-- Import in this order: **05 Master Controller → 06 Notification Manager → 01 Battery → 02 Network → 03 Security Monitor → 04 Security Escalation → 07 Backup Manager**.
+- Review/create only the missing active globals first; preserve existing values and resolve type conflicts manually.
+- Import macros in numeric order: **01 → 02 → 03 → 04 → 05 → 06 → 07**.
+- Macro exports embed the Action Block definitions they call. The six standalone Action Block files are optional reusable copies, not a separate prerequisite.
 - Configure security email placeholders and required permissions before enabling security features.
-- Keep Security Monitor disabled during initial inspection; verify Backup Manager creates a non-empty backup.
+- Keep Security Monitor, Security Escalation and Backup Manager disabled during initial inspection.
 - All seven exports pass macro validation, but that does **not** prove successful device import or runtime behavior.
-
-All seven complete `.macro` exports passed the current MacroDroid macro validator, including export structure, feature class types, control-flow balance and declared variable references. Schema validation does not prove device import behavior, permissions or runtime behavior.
 
 ## Recommended installation order
 
-1. Back up MacroDroid.
-2. Review the 16-variable shared global contract (12 active, 4 reserved). Create only missing active variables after conflict review; preserve existing values and types.
-3. Import **05 - Master Automation Controller** and add its Quick Settings tile.
-4. Import **06 - Notification Manager** and add its Quick Settings tile.
-5. Import **01 - Battery Monitor**.
-6. Import **02 - Network Monitor**.
-7. Configure and import **03 - Security Monitor**.
-8. Import **04 - Security Escalation** after Security Monitor.
-9. Import **07 - Backup Manager** after reviewing and granting All Files Access; verify its destination and a non-empty backup.
-10. Review every macro's enabled state, category, triggers, actions, constraints and global references before enabling the collection.
+1. **Back up MacroDroid.** Keep the backup private and confirm that it is non-empty.
+2. **Review shared globals.** Compare the 16-variable contract (12 active, 4 reserved) with existing variables. Create only missing active variables; resolve same-name type conflicts manually and preserve existing values. Set `default_path` to the writable MacroDroid root with a trailing slash before enabling path-dependent macros.
+3. **01 - Battery Monitor.** Import `01_-_Battery_Monitor.macro`.
+4. **02 - Network Monitor.** Import `02_-_Network_Monitor.macro`.
+5. **03 - Security Monitor.** Import `03_-_Security_Monitor.macro`; keep disabled while reviewing location, camera, file and email settings.
+6. **04 - Security Escalation.** Import `04_-_Security_Escalation.macro`; keep disabled while reviewing video storage and email settings.
+7. **05 - Master Automation Controller.** Import `05_-_Master_Automation_Controller.macro` and add its Quick Settings tile.
+8. **06 - Notification Manager.** Import `06_-_Notification_Manager.macro` and add its Quick Settings tile.
+9. **07 - Backup Manager.** Import `07_-_Backup_Manager.macro` after reviewing All Files Access and the `default_path/Backups` destination.
+10. **Review the complete setup.** Check every macro's enabled state, category, triggers, actions, constraints and global references before enabling the collection.
 
-The two controllers are installed first so the user can control the master and optional-notification switches before enabling the monitors. Security Escalation is installed after Security Monitor because it is the second stage of the security workflow.
+The sequence is deliberately numeric. MacroDroid does not require the master and notification controller macros to be imported first for the other macros' Action Block definitions to resolve: each macro export carries embedded definitions for the Action Blocks it calls. However, keep dependent macros disabled until the master/notification controls have been installed and checked. Security Escalation remains after Security Monitor because it is the second stage of the security workflow.
 
 **Safe import defaults:** Security Monitor, Security Escalation and Backup Manager are disabled in the public exports. Leave them disabled while reviewing permissions, security email settings and backup destination; enable them only after verification.
 
+## Action Block dependencies
 
-## Reusable Action Block dependencies
-
-The seven macro exports embed the Action Blocks they call. Six standalone `.ablock` exports are also included under [action-blocks/exports](../action-blocks/exports/).
+Six standalone `.ablock` exports are included under [action-blocks/exports](../action-blocks/exports/). Macro exports embed the definitions they call, so standalone imports are optional and should not create duplicate Action Blocks.
 
 | Action Block | Used by | Purpose |
 |---|---|---|
@@ -43,18 +42,19 @@ The seven macro exports embed the Action Blocks they call. Six standalone `.ablo
 | AB-05 — Collect Device Location | 03 | Returns fresh GPS coordinates, accuracy, timestamp and map link. |
 | AB-06 — Deliver Alert | 01 | Speaks alerts or displays a notification according to call and speech-mute state. |
 
-AB-06 reads `g_speech_muted`. The optional Speech Mute companion macro is not part of the seven-macro release; `g_speech_muted` defaults to `false`. Standalone Action Block import and embedded dependency linkage still require target-device verification. Do not import duplicate copies if the corresponding Action Blocks are already present.
+AB-06 reads `g_speech_muted`. The optional Speech Mute companion macro is not part of the seven-macro release; `g_speech_muted` defaults to `false`. Verify embedded and standalone Action Block import/linkage on the target device. Do not import duplicate copies if the corresponding Action Blocks are already present.
+
 ## Current macro dependency map
 
 | Macro | Category | Shared globals read | Shared globals written | Device status |
 |---|---|---|---|---|
 | 01 Battery Monitor | Battery | g_charging, g_master_enabled | g_charging | Tested |
 | 02 Network Monitor | Connectivity | g_master_enabled | g_mobile_data_enabled, g_network_available, g_network_type, g_wifi_connected | Tested |
-| 03 Security Monitor | Security | g_master_enabled, g_notifications_enabled, g_security_enabled | g_last_security_event; public_ip is populated through the shared lookup action block | Safe import/configuration check pending |
+| 03 Security Monitor | Security | g_master_enabled, g_notifications_enabled, g_security_enabled | g_last_security_event; public_ip is populated through the shared lookup Action Block | Safe import/configuration check pending |
 | 04 Security Escalation | Security | g_master_enabled, g_notifications_enabled, g_security_enabled | — | Video and attachment tested |
 | 05 Master Automation Controller | Quick Setting Tiles | — | g_master_enabled | Tested |
 | 06 Notification Manager | Notifications | — | g_notifications_enabled | Tested |
-| 07 Backup Manager | Security | g_notifications_enabled | — | Device test pending |
+| 07 Backup Manager | Backup | g_notifications_enabled | — | Device test pending |
 
 ## Global-variable preservation
 
@@ -69,13 +69,14 @@ AB-06 reads `g_speech_muted`. The optional Speech Mute companion macro is not pa
 
 The reusable failed-login HTML body is maintained separately at [the security-alert email template](../templates/failed-login-security-alert.html). Follow the [Gmail SMTP and security-alert email setup guide](EMAIL-SETUP.md) to configure the sender, recipient alias, SMTP authentication, public-IP lookup and photo attachment.
 
-The tested Gmail example is `smtp.gmail.com:587` with STARTTLS enabled. Both security exports now use the literal placeholders `[SENDER_EMAIL]` and `[RECIPIENT_EMAIL]`. Replace them in each Send Email action with the intended addresses before enabling. Never publish SMTP passwords or App Passwords. The Security Monitor email includes a clickable map link and a captured photo. Security Escalation sends a separate email with its 30-second SD-quality MP4 attached. SD is intentional because the SMTP service has a 10 MB limit; the previously tested file was about 8.3 MB, so check the actual file size on the target device.
+The tested Gmail example is `smtp.gmail.com:587` with STARTTLS enabled. Both security exports use the literal placeholders `[SENDER_EMAIL]` and `[RECIPIENT_EMAIL]`. Replace them in each Send Email action with the intended addresses before enabling. Never publish SMTP passwords or App Passwords. The Security Monitor email includes a clickable map link and a captured photo. Security Escalation sends a separate email with its 30-second SD-quality MP4 attached. Keep the actual attachment comfortably below the provider's 10 MB limit because MIME encoding adds overhead.
 
 ## Release blockers
 
 - Review and configure personal sender/recipient addresses in both security exports before public distribution.
 - Safely import and inspect Security Monitor on the target device; keep it disabled during review and do not induce failed unlock attempts.
 - Import and verify Backup Manager permissions, destination and a non-empty backup on-device.
+- Verify standalone and embedded Action Block import/linkage on the target device.
 - Expand global-variable preservation checks to additional variable types and supported import paths. The completed Add test is recorded in [the target-device verification record](DEVICE-VERIFICATION.md).
 - Resolve same-name global type conflicts manually; preserve existing macro customizations and do not silently replace same-name macros.
 
