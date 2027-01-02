@@ -285,12 +285,14 @@
     {
       "name": "g_network_type",
       "currentStatus": "active",
-      "readBy": [],
+      "readBy": [
+        "AB-04"
+      ],
       "writtenBy": [
         "02-network-monitor"
       ],
       "notes": [
-        "Directly written by Network Monitor; also written by the auxiliary Network Transport Tracker and populated through AB-04."
+        "Network Monitor writes the transport label on Network Transport Change; AB-04 reads it when collecting network state."
       ]
     },
     {
@@ -344,23 +346,39 @@
     {
       "name": "public_ip",
       "currentStatus": "active",
-      "readBy": [],
-      "writtenBy": [],
+      "readBy": [
+        "03-security-monitor"
+      ],
+      "writtenBy": [
+        "AB-02"
+      ],
       "notes": [
-        "Produced by AB-02 Collect Public Network Information and mapped to a Security Monitor local variable; not a direct macro global read/write."
+        "Produced by AB-02 and mapped into Security Monitor's local alert data."
       ]
     },
     {
       "name": "default_path",
       "currentStatus": "active",
-      "readBy": [],
-      "writtenBy": []
+      "readBy": [
+        "AB-01"
+      ],
+      "writtenBy": [],
+      "notes": [
+        "User-configured writable base directory used by AB-01 for security evidence and backup folders."
+      ]
     },
     {
       "name": "g_speech_muted",
       "currentStatus": "active",
-      "readBy": [],
-      "writtenBy": []
+      "readBy": [
+        "AB-06"
+      ],
+      "writtenBy": [
+        "Optional companion: Speech Mute - Quick Settings Toggle"
+      ],
+      "notes": [
+        "AB-06 reads this flag. The speech-mute helper is optional and outside the seven-macro release; default false keeps spoken alerts enabled."
+      ]
     }
   ],
   "releaseBlockers": [
@@ -464,14 +482,16 @@
     {
       "name": "g_network_type",
       "writtenBy": [
-        "Network Transport Tracker"
-      ]
+        "02-network-monitor"
+      ],
+      "notes": "Written by the core Network Monitor; the separate Network Transport Tracker helper is not required by the seven-macro release."
     },
     {
       "name": "g_speech_muted",
       "writtenBy": [
-        "Speech Mute - Quick Settings Toggle"
-      ]
+        "Optional companion: Speech Mute - Quick Settings Toggle"
+      ],
+      "notes": "Optional companion helper outside the seven-macro release. Defaults to false; AB-06 still delivers notifications when speech is muted or a call is active."
     }
   ]
 }

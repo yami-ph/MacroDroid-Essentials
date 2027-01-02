@@ -27,6 +27,9 @@ All seven complete `.macro` exports passed the current MacroDroid macro validato
 
 The two controllers are installed first so the user can control the master and optional-notification switches before enabling the monitors. Security Escalation is installed after Security Monitor because it is the second stage of the security workflow.
 
+**Safe import defaults:** Security Monitor, Security Escalation and Backup Manager are disabled in the public exports. Leave them disabled while reviewing permissions, security email settings and backup destination; enable them only after verification.
+
+
 ## Reusable Action Block dependencies
 
 The seven macro exports embed the Action Blocks they call. Six standalone `.ablock` exports are also included under [action-blocks/exports](../action-blocks/exports/).

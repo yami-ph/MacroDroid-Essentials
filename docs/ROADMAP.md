@@ -1,11 +1,10 @@
 # Roadmap
-# Roadmap
 
 ## TL;DR — current status
 
 - **Working:** Offline homepage and setup wizard, seven-macro dependency manifest, export validation and hosted CI.
 - **Device-checked:** Shizuku recovery, MacroDroid shell execution, core controller/monitor behavior, Security Escalation video attachment and one scoped global-preservation test.
-- **Still pending:** Safe Security Monitor and Backup Manager device checks, broader global-preservation testing, and a distributable package with safe migration.
+- **Still pending:** Safe Security Monitor and Backup Manager device checks, Action Block import/linkage verification, broader global-preservation testing, and a distributable package with safe migration.
 - **Release note:** Passing tests and export validation do not certify device import, permissions or runtime behavior.
 
 
@@ -66,7 +65,7 @@
 
 The homepage and browser wizard are usable as an offline guide. The wizard builds checklists and exports a local profile; it does not configure Android or MacroDroid automatically. The macro dependency map is documentation and validation metadata, not a verified import archive.
 
-The current macro dependency manifest and export validator cover seven complete macro exports and six reusable Action Blocks. All seven macro exports pass the current schema/structure and dependency checks. Standalone Action Block exports and embedded links are regression-tested; target-device import/linkage remains pending. These checks do not certify device import, permissions or runtime behavior.
+The dependency manifest documents seven macro exports and six reusable Action Blocks. The export validator checks the seven macro exports; separate regression tests check the standalone Action Block files and embedded links. All seven macro exports pass the current schema/structure and dependency checks. Standalone Action Block exports and embedded links are regression-tested; target-device import/linkage remains pending. These checks do not certify device import, permissions or runtime behavior.
 
 Shizuku's wireless-debugging startup, post-reboot recovery and MacroDroid shell execution have been exercised on one Xiaomi/Redmi Android 16 device. A disposable Integer global was also confirmed to retain its value through one ZIP Add import. These are scoped target-device checks, not broad compatibility certification.
 

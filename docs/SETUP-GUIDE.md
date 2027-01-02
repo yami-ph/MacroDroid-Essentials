@@ -75,6 +75,9 @@ Use MacroDroid's Import function to import each export. After each import, check
 
 The numbers are the export filenames; the recommended installation order puts both controllers first. The two security macros form a first-stage photo alert and a separate three-attempt video escalation.
 
+The public Security Monitor, Security Escalation and Backup Manager exports are disabled by default. Keep them disabled while reviewing their permissions, paths and email configuration; enable each only after its checks pass.
+
+
 ## 3. Add the Quick Settings tiles
 
 Add the MacroDroid Quick Settings tiles to Android's Quick Settings panel using the panel's Edit option.
