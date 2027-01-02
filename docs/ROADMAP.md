@@ -50,7 +50,8 @@
 - [ ] Verify Backup Manager import, permissions and a non-empty backup on-device
 - [x] Verify global-variable import preservation for a disposable Integer variable using Add
 - [ ] Expand global-variable preservation checks to additional variable types and supported import paths
-- [ ] Package a distributable macro collection with safe global-variable migration
+- [x] Add a reproducible manual setup bundle with seven macros, six Action Blocks and setup guides
+- [ ] Complete target-device verification and broader global-variable preservation checks before a public release
 - [ ] Preserve existing user customizations
 
 ## M4 — Integrations and migration

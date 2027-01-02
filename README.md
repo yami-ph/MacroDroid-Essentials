@@ -32,6 +32,7 @@ Open [the project homepage](index.html) or [START-HERE.html](START-HERE.html), t
 - Privacy-conscious JSON setup-profile export.
 - Seven-macro dependency map and documented manual import order.
 - Six reusable Action Block exports, including the five used by the core macros.
+- Reproducible manual setup bundle generation.
 - Offline validation tests and GitHub Actions CI.
 
 The wizard records setup progress; it does not apply settings or create variables on the device.
@@ -73,6 +74,12 @@ The wizard records setup progress; it does not apply settings or create variable
 ## Development
 
 Requirements: Python 3.10+ for tests. The wizard uses plain HTML, CSS and JavaScript.
+
+Build a manual setup bundle (seven macros, six Action Blocks and setup guides):
+
+```sh
+python scripts/package_release_candidate.py
+```
 
 Run the local checkpoint:
 
