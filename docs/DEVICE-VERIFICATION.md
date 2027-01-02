@@ -85,8 +85,8 @@ The public branch now contains seven sanitized macro exports and six standalone 
 
 - [ ] Back up the current MacroDroid configuration to a private location.
 - [ ] Set `default_path` to the writable MacroDroid root directory with a trailing slash (for example, `/storage/emulated/0/MacroDroid/`).
-- [ ] Review/import AB-01 through AB-06. AB-03 is a standalone utility; the other five are used by the seven core macros. Avoid duplicate Action Blocks if embedded definitions have already been imported.
-- [ ] Import the seven macros in the documented order and confirm each ActionBlockAction reference resolves.
+- [ ] Import the seven macros in numeric order (01 through 07) and confirm each embedded ActionBlockAction reference resolves.
+- [ ] Optionally import standalone AB-01 through AB-06 only when testing/reusing the separate exports; AB-03 is a standalone utility. Avoid duplicate Action Blocks already supplied by embedded macro definitions.
 - [ ] Confirm Security Monitor, Security Escalation and Backup Manager remain disabled during configuration review.
 
 ### Non-destructive feature checks
