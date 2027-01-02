@@ -13,7 +13,7 @@
 
 ## M1 — Device and MacroDroid baseline
 - [x] MacroDroid version 6+ application-configuration manifest
-- [x] Shared 11-global-variable manifest
+- [x] Shared 16-global-variable contract (12 active, 4 reserved)
 - [x] Global-variable conflict and migration safety rules
 - [x] Wizard review for app configuration and shared globals
 - [ ] Verify setting labels and behavior across representative MacroDroid 6+ releases and license tiers
@@ -33,11 +33,13 @@
 - [ ] Dry-run, confirmation, execution and post-check contracts
 
 ## M3 — Macro suite integration
-- [x] Draft import-order/dependency manifest based on the five foundation macros
+- [x] Draft import-order/dependency manifest aligned with the current seven-macro collection
 - [x] Custom dependency validation for exported macro JSON
-- [x] Validate all five complete macro exports with the current MacroDroid macro validator
-- [ ] Verify corrected Security Monitor import/configuration safely on-device
+- [x] Validate all seven complete macro exports with the current MacroDroid macro validator
+- [ ] Verify Security Monitor import/configuration safely on-device
+- [ ] Verify Backup Manager import, permissions and a non-empty backup on-device
 - [x] Verify global-variable import preservation for a disposable Integer variable using Add
+- [ ] Expand global-variable preservation checks to additional variable types and supported import paths
 - [ ] Package a distributable macro collection with safe global-variable migration
 - [ ] Preserve existing user customizations
 
@@ -52,6 +54,8 @@
 ## Current working scope
 
 The homepage and browser wizard are usable as an offline guide. The wizard builds checklists and exports a local profile; it does not configure Android or MacroDroid automatically. The macro dependency map is documentation and validation metadata, not a verified import archive.
+
+The current macro dependency manifest and export validator cover seven complete macro exports. All seven exports pass the current schema/structure and dependency checks, and the regression suite and hosted CI pass. These checks do not certify device import, permissions or runtime behavior.
 
 Shizuku's wireless-debugging startup, post-reboot recovery and MacroDroid shell execution have been exercised on one Xiaomi/Redmi Android 16 device. A disposable Integer global was also confirmed to retain its value through one ZIP Add import. These are scoped target-device checks, not broad compatibility certification.
 
